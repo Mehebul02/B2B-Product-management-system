@@ -1,215 +1,178 @@
-"use client";
-import logo from "@/assets/logo/footerLogo.png";
-import { cn } from "@/lib/utils";
-import { Accordion, AccordionItem } from "@nextui-org/react";
-import Image from "next/image";
-import Link from "next/link";
-import { FaFacebookF } from "react-icons/fa6";
-import { IoLogoWhatsapp } from "react-icons/io5";
-import { MdMailOutline, MdOutlineCall } from "react-icons/md";
-import { PiBuildingOffice } from "react-icons/pi";
-import { RiHomeOfficeLine, RiLinkedinFill } from "react-icons/ri";
-import NavMenu from "../Navbar/NavMenu";
-import { usePathname } from "next/navigation";
+"use client"
 
-const thirdRow = [
-  {
-    title: "About Us",
-    link: "/about",
-  },
-  {
-    title: "Blog",
-    link: "/blogs",
-  },
-  {
-    title: "Reviews",
-    link: "/reviews",
-  },
-  // {
-  //   title: "Certification",
-  //   link: "/certification",
-  // },
-  {
-    title: "Careers",
-    link: "/career",
-  },
-  {
-    title: "Financing",
-    link: "/finance",
-  },
-  {
-    title: "Service Area",
-    link: "/service-area",
-  },
-];
-const forthRow = [
-  {
-    title: (
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=16555+South+Oak+Park+Ave,+Tinley+Park,+IL+60477"
-        target="_blank"
-      >
-        16555 South Oak Park Ave, Tinley Park, IL 60477
-      </a>
-    ),
-    icon: <PiBuildingOffice />,
-  },
-  {
-    title: "8200 Beckett Park Dr West Chester Township OH 45069",
-    icon: <RiHomeOfficeLine />,
-  },
+import { Row, Col, Typography } from "antd"
+import Container from "../Container"
+import Image from "next/image"
+import logo from "../../../assets/logo/logoo.png" // Update with your actual logo path
+import visaIcon from "../../../assets/logo/Frame 1171276790.png"
+import mastercardIcon from "../../../assets/logo/Frame 1171276791.png"
+import paypalIcon from "../../../assets/logo/Frame 1171276793.png"
+import dhlIcon from "../../../assets/logo/Frame 1171276798.png"
+import upsIcon from "../../../assets/logo/Frame 1171276799.png"
+import tntIcon from "../../../assets/logo/Frame 1171276800.png"
+import fedexIcon from "../../../assets/logo/Frame 1171276801.png"
+import dpdIcon from "../../../assets/logo/Frame 1171276802.png"
+import glsIcon from "../../../assets/logo/Frame 1171276803.png"
+import postIcon from "../../../assets/logo/Frame 1171276804.png"
 
-  {
-    title: <a href="tel:708-949-4553">708-949-4553</a>,
-    icon: <MdOutlineCall />,
-  },
-  {
-    title: <a href="mailto:info@arcroofs.com">info@arcroofs.com</a>,
-    icon: <MdMailOutline />,
-  },
-];
-const Footer = () => {
-  const pathname = usePathname();
+const { Title, Text, Link } = Typography
+
+export default function Footer() {
   return (
-    <div className="bg-[#1E2228] py-20">
-      <div className="container">
-        <div className=" grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="flex flex-col gap-6">
-            <div className="h-24 w-56 ">
-              <Image
-                src={logo}
-                className="object-contain"
-                height={400}
-                width={400}
-                alt="image"
-              />
-            </div>
-            <p className="text-gray-light text-base font-medium">
-              Restoring Homes After Storms and Seasons.
-            </p>
-            <div className="flex items-center gap-4">
-              <div className="bg-[#36607b] p-2 rounded-md text-white">
-                <FaFacebookF size={18} />
-              </div>
-              <div className="bg-[#36607b] p-2 rounded-md text-white">
-                <RiLinkedinFill size={20} />
-              </div>
-              <div className="bg-[#36607b] p-2 rounded-md text-white">
-                <IoLogoWhatsapp size={20} />
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className=" w-full text-base text-white">
-              <NavMenu className="flex-col mb-4" />
-              <div
-                className={cn("flex flex-col  gap-6  font-normal ps-3 mb-3")}
-              >
-                <Link href={"/gutters"}>
-                  <div
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary transition duration-200",
-                      pathname === "/gutters" &&
-                        "text-red-primary font-semibold"
-                    )}
-                  >
-                    Gutters
+    <div className="bg-slate-600"> {/* Full width background */}
+      <Container>
+        <footer className="text-white py-12 px-6">
+          <div className="max-w-7xl mx-auto">
+            <Row gutter={[32, 32]}>
+              {/* Logo and Description Section */}
+              <Col xs={24} md={24} lg={8} xl={8}>
+                <div className="space-y-6">
+                  {/* Logo */}
+                  <div className="bg-white rounded-lg px-4 py-3 inline-block">
+                    <Image 
+                      src={logo}
+                      alt="Foxline Logo"
+                      width={120} // Adjust as needed
+                      height={40} // Adjust as needed
+                      className="object-contain"
+                    />
                   </div>
-                </Link>
-                <Link href={"/window"}>
-                  <div
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary transition duration-200",
-                      pathname === "/window" && "text-red-primary font-semibold"
-                    )}
-                  >
-                    Windows
-                  </div>
-                </Link>
-                <Link href={"/commercial"}>
-                  <div
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary transition duration-200",
-                      pathname === "/commercial" &&
-                        "text-red-primary font-semibold"
-                    )}
-                  >
-                    Commercial
-                  </div>
-                </Link>
-              </div>
-              <div className="ps-1  w-full max-w-44">
-                <Accordion isCompact className="">
-                  <AccordionItem
-                    key="1"
-                    aria-label="Other Service"
-                    title={<span className="text-white">Pricing</span>}
-                  >
-                    <div className=" ps-1">
-                      <Link href={"/pricing-cost-calculator/roofing"}>
-                        <div
-                          // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded"
-                          className={cn(
-                            "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200"
-                          )}
-                        >
-                          Roof Cost Calculator
-                        </div>
-                      </Link>
-                      <Link href={"/pricing-cost-calculator/siding"}>
-                        <div
-                          // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 rounded"
-                          className={cn(
-                            "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200"
-                          )}
-                        >
-                          Siding Cost Calculator
-                        </div>
-                      </Link>
-                      <Link href={"/pricing-cost-calculator/window"}>
-                        <div
-                          // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 rounded"
-                          className={cn(
-                            "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200"
-                          )}
-                        >
-                          Window Cost Calculator
-                        </div>
-                      </Link>
-                    </div>
-                  </AccordionItem>
-                </Accordion>
-              </div>
-            </div>
-          </div>
-          <div>
-            {thirdRow?.map((item, i) => (
-              <Link href={item?.link} key={i}>
-                <div className="cursor-pointer text-white hover:text-red-primary pb-5 rounded">
-                  {item?.title}
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="text-white">
-            <h3 className="text-xl font-bold mb-6">
-              Get In Touch With us Today
-            </h3>
 
-            {forthRow?.map((item, i) => (
-              <div
-                key={i}
-                className="cursor-pointer text-gray-light hover:text-red-primary p-3 rounded flex items-start gap-2"
-              >
-                <div>{item?.icon}</div>
-                <p className="w-full -mt-1"> {item?.title}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+                  {/* Description paragraphs */}
+                  <div className="space-y-4">
+                    <Text className="text-white block leading-relaxed">
+                      Morem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac
+                      ali...
+                    </Text>
+
+                    <Text className="text-white block leading-relaxed">Morem ipsum dolor sit amet, consectetur elit.</Text>
+                  </div>
+                </div>
+              </Col>
+
+            {/* Contact Section */}
+<Col xs={24} sm={8} md={8} lg={5} xl={5}>
+  <div className="space-y-4">
+    <Title level={4} style={{ color: 'white' }} className="mb-4">
+      Contact
+    </Title>
+
+    <div className="space-y-3">
+      <div>
+        <Text style={{ color: 'white' }} className="block font-medium">Address:</Text>
+        <Text style={{ color: 'white' }} className="block text-sm leading-relaxed">
+          Foxline SRL RO36978681
+          <br />
+          J40/3392/2024
+          <br />
+          Sibiu 550321 Str. Stefan
+          <br />
+          Cel Mare 154 paul dordea
+        </Text>
+      </div>
+
+      <div>
+        <Text style={{ color: 'white' }} className="block font-medium">Email:</Text>
+        <Link href="mailto:paul.dordea@foxline.ro" style={{ color: 'white' }} className="text-sm">
+          paul.dordea@foxline.ro
+        </Link>
+      </div>
+
+      <div>
+        <Text style={{ color: 'white' }} className="block font-medium">Contact:</Text>
+        <Text style={{ color: 'white' }} className="block text-sm">0748 067 477</Text>
+        <Text style={{ color: 'white' }} className="block text-sm">0748 067 477</Text>
       </div>
     </div>
-  );
-};
+  </div>
+</Col>
 
-export default Footer;
+{/* Internal Links Section */}
+<Col xs={24} sm={8} md={8} lg={5} xl={5}>
+  <div className="space-y-4">
+    <Title level={4} style={{ color: 'white' }} className="mb-4">
+      Internal Links
+    </Title>
+
+    <div className="space-y-3">
+      <Link href="#" style={{ color: 'gray' }} className="block text-sm hover:text-gray-300">
+        My Profile
+      </Link>
+      <Link href="#" style={{ color: 'white' }} className="block text-sm hover:text-gray-300">
+        Offers
+      </Link>
+      <Link href="#" style={{ color: 'white' }} className="block text-sm hover:text-gray-300">
+        Orders
+      </Link>
+      <Link href="#" style={{ color: 'white' }} className="block text-sm hover:text-gray-300">
+        My Invoice
+      </Link>
+    </div>
+  </div>
+</Col>
+
+              {/* Payment & Transport Section */}
+              <Col xs={24} sm={8} md={8} lg={6} xl={6}>
+                <div className="space-y-6">
+                  {/* Payment Types */}
+                  <div>
+                    <Title level={4} style={{ color: 'white' }} className="mb-4">
+                      Payment Type
+                    </Title>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={visaIcon} alt="VISA" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={mastercardIcon} alt="Mastercard" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={paypalIcon} alt="PayPal" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={visaIcon} alt="VISA" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={mastercardIcon} alt="Mastercard" width={40} height={25} />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Transport Options */}
+                  <div>
+                    <Title level={4} style={{ color: 'white' }} className="mb-4">
+                      Transport Options
+                    </Title>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={dhlIcon} alt="DHL" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={upsIcon} alt="UPS" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={tntIcon} alt="TNT" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={fedexIcon} alt="FedEx" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={dpdIcon} alt="DPD" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={glsIcon} alt="GLS" width={40} height={25} />
+                      </div>
+                      <div className="bg-white rounded p-2 flex items-center justify-center">
+                        <Image src={postIcon} alt="POST" width={40} height={25} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Col>
+            </Row>
+          </div>
+        </footer>
+      </Container>
+    </div>
+  )
+}

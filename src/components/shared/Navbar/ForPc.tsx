@@ -1,169 +1,133 @@
 "use client";
-import React, { useState } from "react";
-import logo from "@/assets/logo/redTextLogo.png";
-import Image from "next/image";
+
 import Link from "next/link";
-import NavMenu from "./NavMenu";
-import { FaCaretDown } from "react-icons/fa6";
-import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import MyButton from "@/components/ui/MyButton/MyButton";
+import { Button, Space, Typography } from "antd";
+import logo from "../../../assets/logo/logoo.png"
+import {
+  UserOutlined,
+  PhoneOutlined,
+  MailOutlined,
+  ShoppingCartOutlined,
+  CloudOutlined,
+} from "@ant-design/icons";
+import { FaWhatsapp } from "react-icons/fa";
+import Container from "../Container";
 
-const ForPc = () => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [dropdownOpenPricing, setDropdownOpenPricing] = useState(false);
+const { Text } = Typography;
+
+const navLinks = [
+  { name: "Price-List", href: "/price-list" },
+  { name: "Saved Offer/Pos", href: "/saved-offers" },
+  { name: "Order", href: "/order" },
+];
+
+export default function ForPc() {
   const pathname = usePathname();
+
   return (
-    <div>
-      <div className="container hidden lg:flex py-3 items-center justify-between ">
-        <Link href={"/"} className="">
-          <div className="flex items-center gap-2 h-full w-28">
-            <Image
-              src={logo}
-              alt="Booksy.buzz"
-              width={400}
-              height={400}
-              className="rounded object-contain"
-            />
-          </div>
-        </Link>
-        <div className="flex items-center gap-5 text-base text-[#808080]">
-          <NavMenu className="lg:items-center" isShowBorder={true} />
-          {/* "Other Service" Dropdown  */}
-          <div
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
-            className="relative py-5 flex"
-          >
-            <div
-              // className="cursor-pointer  hover:text-red-primary transition duration-200 flex gap-3 items-center"
-
-              className={cn(
-                "cursor-pointer  hover:text-red-primary transition duration-200 flex gap-3 items-center",
-                pathname === "/gutter-fascia-soffit-repair-replacement" &&
-                  "text-red-primary ",
-                pathname === "/pressure-washing" && "text-red-primary "
-              )}
-            >
-              <p> Other Services</p>{" "}
-              <FaCaretDown className={cn(dropdownOpen && "rotate-180")} />
+    <Container className="hidden lg:block">
+      <nav className="w-full">
+        {/* Top section - white background */}
+        <div className="bg-white px-6 py-3 border-b border-gray-200">
+          <div className="flex items-center justify-between">
+            {/* Logo Image */}
+            <div className="flex items-center">
+              <img src={logo.src} alt="Foxline Logo" className="h-10 w-auto" />
             </div>
 
-            {/* Dropdown Menu */}
-            {dropdownOpen && (
-              <div className="absolute -left-1/2 top-14 mt-2 bg-white shadow-md rounded-md w-72 p-2 z-[999999]">
-                <Link href={"/gutters"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/gutters" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Gutter
-                  </div>
-                </Link>
-                <Link href={"/window"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/window" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Windows
-                  </div>
-                </Link>
-                <Link href={"/commercial"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/commercial" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Commercial
-                  </div>
-                </Link>
-              </div>
-            )}
-          </div>
-          <div className="h-5 border "></div>
-          <div
-            onMouseEnter={() => setDropdownOpenPricing(true)}
-            onMouseLeave={() => setDropdownOpenPricing(false)}
-            className="relative py-5 flex"
-          >
-            <div
-              // className="cursor-pointer  hover:text-red-primary transition duration-200 flex gap-3 items-center"
+            {/* Contact information */}
+            <Space size="large" className="text-sm ">
+              <Text strong className="text-[#4D148C]">Contact Your Agent:</Text>
 
-              className={cn(
-                "cursor-pointer  hover:text-red-primary transition duration-200 flex gap-3 items-center",
-                pathname === "/pricing" && "text-red-primary ",
-                pathname === "/pricing" && "text-red-primary "
-              )}
-            >
-              <p>Pricing</p>{" "}
-              <FaCaretDown
-                className={cn(dropdownOpenPricing && "rotate-180")}
-              />
-            </div>
+              <Space size="small">
+                <UserOutlined className="text-[#4D148C]" />
+                <Text className=" text-[#4D148C]">Paul Dordea</Text>
+              </Space>
 
-            {/* Dropdown Menu */}
-            {dropdownOpenPricing && (
-              <div className="absolute -left-1/2 top-14 mt-2 bg-white shadow-md rounded-md w-72 p-2 z-[999999]">
-                <Link href={"/pricing-cost-calculator/roofing"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/pricing-cost-calculator/roofing" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Roof Cost Calculator
-                  </div>
-                </Link>
-                <Link href={"/pricing-cost-calculator/siding"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/pricing-cost-calculator/siding" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Siding Cost Calculator
-                  </div>
-                </Link>
-                <Link href={"/pricing-cost-calculator/window"}>
-                  <div
-                    // className="cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 rounded"
-                    className={cn(
-                      "cursor-pointer hover:text-red-primary hover:bg-slate-100 p-2 mb-2 rounded transition duration-200",
-                      pathname === "/pricing-cost-calculator/window" &&
-                        "text-red-primary bg-slate-100 p-2 mb-2 rounded font-semibold"
-                    )}
-                  >
-                    Window Cost Calculator
-                  </div>
-                </Link>
-              </div>
-            )}
+              <Space size="small">
+                <PhoneOutlined className="text-[#4D148C]" />
+                <a href="tel:0788255255" className="text-[#4D148C] hover:underline">
+                  0788 255 255
+                </a>
+              </Space>
+
+              <Space size="small">
+                <FaWhatsapp className="text-[#4D148C]" />
+                <a
+                  href="https://wa.me/40788255255"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4D148C] hover:underline"
+                >
+                  0788 255 255
+                </a>
+              </Space>
+
+              <Space size="small">
+                <MailOutlined className="text-[#4D148C]" />
+                <a
+                  href="mailto:paul.dordea@foxline.ro"
+                  className="text-[#4D148C] hover:underline"
+                >
+                  paul.dordea@foxline.ro
+                </a>
+              </Space>
+            </Space>
           </div>
         </div>
 
-        <div className="">
-          <Link href={"/free-estimate"}>
-            <MyButton title="Free Estimate" />
-          </Link>
+        {/* Bottom section - purple background */}
+        <div className="bg-[#4D148C] px-6 py-4 rounded-lg">
+          <div className="flex items-center justify-between">
+            {/* FoxCloud logo and navigation */}
+            <div className="flex items-center space-x-8">
+              <Space size="small" align="center">
+                <Text className="text-white text-xl font-semibold">FoxCloud</Text>
+                <CloudOutlined className="text-white text-lg" />
+                <span className="text-white text-sm bg-purple-600 px-2 py-1 rounded">B2B</span>
+              </Space>
+
+              {/* Navigation links */}
+              <Space size="large">
+                {navLinks.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      className={`text-white hover:text-purple-200 transition-colors ${
+                        isActive ? "underline font-semibold" : ""
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  );
+                })}
+              </Space>
+            </div>
+
+            {/* Right side buttons */}
+            <Space size="middle">
+              <Button
+                type="default"
+                icon={<UserOutlined />}
+                className="bg-white text-purple-700 border-white hover:bg-purple-50 hover:text-purple-800 hover:border-purple-100"
+              >
+                My Profile
+              </Button>
+
+              <Button
+                type="default"
+                icon={<ShoppingCartOutlined />}
+                className="bg-white text-purple-700 border-white hover:bg-purple-50 hover:text-purple-800 hover:border-purple-100"
+              >
+                Add to Cart
+              </Button>
+            </Space>
+          </div>
         </div>
-      </div>
-    </div>
+      </nav>
+    </Container>
   );
-};
-
-export default ForPc;
+}
