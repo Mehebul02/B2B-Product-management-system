@@ -2,132 +2,154 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Space, Typography } from "antd";
-import logo from "../../../assets/logo/logoo.png"
+import { Button, Typography } from "antd";
 import {
   UserOutlined,
   PhoneOutlined,
   MailOutlined,
-  ShoppingCartOutlined,
-  CloudOutlined,
+  PlusOutlined,
 } from "@ant-design/icons";
 import { FaWhatsapp } from "react-icons/fa";
+import Image from "next/image";
+import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
 import Container from "../Container";
 
 const { Text } = Typography;
 
 const navLinks = [
   { name: "Price-List", href: "/price-list" },
-  { name: "Saved Offer/Pos", href: "/saved-offers" },
-  { name: "Order", href: "/order" },
+  { name: "Saved Order", href: "/saved-order" },
+  { name: "My Order", href: "/my-order" },
 ];
 
 export default function ForPc() {
   const pathname = usePathname();
 
-  return (
-    <Container className="hidden lg:block">
-      <nav className="w-full">
-        {/* Top section - white background */}
-        <div className="bg-white px-6 py-3 border-b border-gray-200">
-          <div className="flex items-center justify-between">
-            {/* Logo Image */}
-            <div className="flex items-center">
-              <img src={logo.src} alt="Foxline Logo" className="h-10 w-auto" />
+return (
+  <div className="hidden lg:block w-full">
+    <nav className="w-full">
+      {/* Top section - white background inside Container */}
+      <Container>
+        <div className="bg-white px-8 py-4">
+          <div className="flex items-center justify-between max-w-7xl mx-auto">
+            {/* Logo section */}
+            <div className="flex items-center justify-center ">
+              <Image
+                src={logo}
+                alt="MM Logo"
+                width={150}
+                height={150}
+                className="object-contain align-middle"
+              />
             </div>
 
             {/* Contact information */}
-            <Space size="large" className="text-sm ">
-              <Text strong className="text-[#4D148C]">Contact Your Agent:</Text>
-
-              <Space size="small">
-                <UserOutlined className="text-[#4D148C]" />
-                <Text className=" text-[#4D148C]">Paul Dordea</Text>
-              </Space>
-
-              <Space size="small">
-                <PhoneOutlined className="text-[#4D148C]" />
-                <a href="tel:0788255255" className="text-[#4D148C] hover:underline">
-                  0788 255 255
-                </a>
-              </Space>
-
-              <Space size="small">
-                <FaWhatsapp className="text-[#4D148C]" />
+            <div className="flex items-center space-x-8 text-sm">
+              <Text className="text-gray-700 font-medium">Contact Via:</Text>
+              <div className="flex items-center space-x-2">
+                <PhoneOutlined className="text-gray-600 text-base" />
                 <a
-                  href="https://wa.me/40788255255"
+                  href="tel:+441274288777"
+                  className="text-gray-700 hover:text-blue-600 font-medium"
+                >
+                  +44 1274 288777
+                </a>
+              </div>
+              <div className="flex items-center space-x-2">
+                <MailOutlined className="text-gray-600 text-base" />
+                <a
+                  href="mailto:sales@mmengservices.co.uk"
+                  className="text-gray-700 hover:text-blue-600 font-medium"
+                >
+                  sales@mmengservices.co.uk
+                </a>
+              </div>
+              <div className="flex items-center space-x-2">
+                <FaWhatsapp className="text-green-600 text-base" />
+                <a
+                  href="https://wa.me/441274288777"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#4D148C] hover:underline"
+                  className="text-gray-700 hover:text-green-600 font-medium"
                 >
-                  0788 255 255
+                  +44 1274 288777
                 </a>
-              </Space>
-
-              <Space size="small">
-                <MailOutlined className="text-[#4D148C]" />
-                <a
-                  href="mailto:paul.dordea@foxline.ro"
-                  className="text-[#4D148C] hover:underline"
-                >
-                  paul.dordea@foxline.ro
-                </a>
-              </Space>
-            </Space>
+              </div>
+            </div>
           </div>
         </div>
+      </Container>
 
-        {/* Bottom section - purple background */}
-        <div className="bg-[#4D148C] px-6 py-4 rounded-lg">
-          <div className="flex items-center justify-between">
-            {/* FoxCloud logo and navigation */}
-            <div className="flex items-center space-x-8">
-              <Space size="small" align="center">
-                <Text className="text-white text-xl font-semibold">FoxCloud</Text>
-                <CloudOutlined className="text-white text-lg" />
-                <span className="text-white text-sm bg-purple-600 px-2 py-1 rounded">B2B</span>
-              </Space>
-
-              {/* Navigation links */}
-              <Space size="large">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className={`text-white hover:text-purple-200 transition-colors ${
-                        isActive ? "underline font-semibold" : ""
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  );
-                })}
-              </Space>
+      {/* Bottom section - full width */}
+      <div className="bg-[#383538] px-8 py-4">
+        <div className="flex items-center justify-between max-w-7xl mx-auto">
+          {/* MMCONNECT branding and navigation */}
+          <div className="flex items-center space-x-12">
+            <div className="flex items-center space-x-3">
+              <Text className="text-white text-xl font-bold tracking-wide">
+                MMCONNECT
+              </Text>
+              <span className="text-white text-xs  px-2 py-1 rounded font-bold">
+                B2B
+              </span>
             </div>
 
-            {/* Right side buttons */}
-            <Space size="middle">
-              <Button
-                type="default"
-                icon={<UserOutlined />}
-                className="bg-white text-purple-700 border-white hover:bg-purple-50 hover:text-purple-800 hover:border-purple-100"
-              >
-                My Profile
-              </Button>
+            {/* Navigation links */}
+            <div className="flex items-center space-x-8">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`text-white hover:text-gray-300 transition-colors font-medium ${
+                      isActive ? "underline" : ""
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
 
-              <Button
-                type="default"
-                icon={<ShoppingCartOutlined />}
-                className="bg-white text-purple-700 border-white hover:bg-purple-50 hover:text-purple-800 hover:border-purple-100"
-              >
-                Add to Cart
-              </Button>
-            </Space>
+          {/* Right side buttons */}
+          <div className="flex items-center space-x-4">
+            <Button
+              icon={<PlusOutlined />}
+              className="bg-white text-gray-800 border-white hover:bg-gray-100 hover:text-gray-900 font-medium px-6 h-10 flex items-center"
+              style={{
+                borderRadius: "4px",
+                boxShadow: "none",
+              }}
+            >
+              Add to Cart
+            </Button>
+            <Button
+              icon={<UserOutlined />}
+              className="font-medium px-6 h-10 flex items-center text-white"
+              style={{
+                backgroundColor: "#dc2626",
+                borderColor: "#dc2626",
+                borderRadius: "4px",
+                boxShadow: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#b91c1c";
+                e.currentTarget.style.borderColor = "#b91c1c";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#dc2626";
+                e.currentTarget.style.borderColor = "#dc2626";
+              }}
+            >
+              My Profile
+            </Button>
           </div>
         </div>
-      </nav>
-    </Container>
-  );
+      </div>
+    </nav>
+  </div>
+);
+
 }

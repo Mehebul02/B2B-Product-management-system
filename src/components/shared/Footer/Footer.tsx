@@ -3,7 +3,7 @@
 import { Row, Col, Typography } from "antd"
 import Container from "../Container"
 import Image from "next/image"
-import logo from "../../../assets/logo/logoo.png" // Update with your actual logo path
+import logo from "../../../assets/logo/MM Engineering Services logo EDIT 1.png" // Update with your actual logo path
 import visaIcon from "../../../assets/logo/Frame 1171276790.png"
 import mastercardIcon from "../../../assets/logo/Frame 1171276791.png"
 import paypalIcon from "../../../assets/logo/Frame 1171276793.png"
@@ -19,7 +19,7 @@ const { Title, Text, Link } = Typography
 
 export default function Footer() {
   return (
-    <div className="bg-slate-600"> {/* Full width background */}
+    <div className="bg-[#383538]"> {/* Full width background */}
       <Container>
         <footer className="text-white py-12 px-6">
           <div className="max-w-7xl mx-auto">
@@ -31,7 +31,7 @@ export default function Footer() {
                   <div className="bg-white rounded-lg px-4 py-3 inline-block">
                     <Image 
                       src={logo}
-                      alt="Foxline Logo"
+                      alt="MM Logo"
                       width={120} // Adjust as needed
                       height={40} // Adjust as needed
                       className="object-contain"
@@ -95,7 +95,7 @@ export default function Footer() {
     </Title>
 
     <div className="space-y-3">
-      <Link href="#" style={{ color: 'gray' }} className="block text-sm hover:text-gray-300">
+      <Link href="#" style={{ color: 'white' }} className="block text-sm hover:text-gray-300">
         My Profile
       </Link>
       <Link href="#" style={{ color: 'white' }} className="block text-sm hover:text-gray-300">
