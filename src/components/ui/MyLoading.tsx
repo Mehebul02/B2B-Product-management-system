@@ -1,6 +1,6 @@
 "use client";
 import Lottie from "lottie-react";
-import blogLoading from "@/assets/BlogLoading.json";
+import blogLoading from "@/assets";
 import { useEffect, useState } from "react";
 
 const MyLoading = () => {

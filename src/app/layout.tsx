@@ -2,20 +2,20 @@ import ScrollToTopButton from "@/components/ui/ScrollToTopButton/ScrollToTopButt
 import { NextUiProvider } from "@/lib/providers/NextUIProvider";
 import ReduxProvider from "@/redux/ReduxProvider";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+// import { Inter } from "next/font/google";
 import { Roboto } from "next/font/google";
 
 import { Toaster } from "sonner";
 import "./globals.css";
 import FacebookPixel from "@/FacebookPixel";
 
-const inter = Inter({
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
+// const inter = Inter({
+//   weight: ["300", "400", "500", "600", "700"],
+//   style: ["normal", "italic"],
+//   subsets: ["latin"],
+//   display: "swap",
+//   variable: "--font-inter",
+// });
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700", "900"], // customize as needed
