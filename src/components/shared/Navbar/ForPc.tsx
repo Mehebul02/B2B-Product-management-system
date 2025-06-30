@@ -35,6 +35,7 @@ return (
           <div className="flex items-center justify-between ">
             {/* Logo section */}
             <div className="flex items-center justify-center ">
+             <Link href="/" >
               <Image
                 src={logo}
                 alt="MM Logo"
@@ -42,6 +43,7 @@ return (
                 height={150}
                 className="object-contain align-middle"
               />
+             </Link>
             </div>
 
             {/* Contact information */}

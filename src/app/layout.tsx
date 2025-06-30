@@ -10,11 +10,9 @@ import FacebookPixel from "@/FacebookPixel";
 
 
 const roboto = Roboto({
-  weight: ["300", "400", "500", "700", "900"], // customize as needed
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-roboto",
+    subsets: ["latin"],
+  weight: ["400", "500", "700"], 
+
 });
 
 
@@ -40,7 +38,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning={true}
-        className={`${roboto.variable} antialiased !bg-white`}
+        className={`${roboto.className} antialiased !bg-white`}
       >
         <NextUiProvider>
           <ReduxProvider>
