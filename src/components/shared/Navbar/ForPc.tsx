@@ -21,6 +21,7 @@ const navLinks = [
   { name: "Price-List", href: "/" },
   { name: "Saved Order", href: "/saveOrder" },
   { name: "My Order", href: "/myOrder" },
+  { name: "My Profile", href: "/myProfile" },
 ];
 
 export default function ForPc() {
