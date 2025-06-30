@@ -10,7 +10,7 @@ export default function UsageInstructionsPage() {
   const [showNotification, setShowNotification] = useState(true)
 
   return (
-    <div style={{ minHeight: "100vh", }}>
+    <div className="mb-6 px-4 py-12">
       <div >
         <Space direction="vertical" size="large" style={{ width: "100%" }}>
           {/* Removable Notification Box */}

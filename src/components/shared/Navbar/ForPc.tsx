@@ -7,7 +7,6 @@ import {
   UserOutlined,
   PhoneOutlined,
   MailOutlined,
- 
   ShoppingCartOutlined,
 } from "@ant-design/icons";
 import { FaWhatsapp } from "react-icons/fa";
@@ -133,11 +132,9 @@ return (
               className="font-medium bg-white px-6 h-10 flex items-center text-black"
               style={{
                 backgroundColor: "rgb(255, 255, 255)",
-             
                 borderRadius: "4px",
                 boxShadow: "none",
               }}
-             
             >
               My Profile
             </Button>
