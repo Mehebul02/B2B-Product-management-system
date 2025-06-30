@@ -21,8 +21,8 @@ export default function Footer() {
   return (
     <div className="bg-[#383538]"> {/* Full width background */}
       <Container>
-        <footer className="text-white py-12 px-6">
-          <div className="max-w-7xl mx-auto">
+        <footer className="text-white py-12 ">
+          <div className="">
             <Row gutter={[32, 32]}>
               {/* Logo and Description Section */}
               <Col xs={24} md={24} lg={8} xl={8}>

@@ -7,19 +7,20 @@ import {
   UserOutlined,
   PhoneOutlined,
   MailOutlined,
-  PlusOutlined,
+ 
+  ShoppingCartOutlined,
 } from "@ant-design/icons";
 import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
-import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
+import logo from "@/assets/logo/Mask group.png";
 import Container from "../Container";
 
 const { Text } = Typography;
 
 const navLinks = [
-  { name: "Price-List", href: "/price-list" },
-  { name: "Saved Order", href: "/saved-order" },
-  { name: "My Order", href: "/my-order" },
+  { name: "Price-List", href: "/" },
+  { name: "Saved Order", href: "/saveOrder" },
+  { name: "My Order", href: "/myOrder" },
 ];
 
 export default function ForPc() {
@@ -30,8 +31,8 @@ return (
     <nav className="w-full">
       {/* Top section - white background inside Container */}
       <Container>
-        <div className="bg-white px-8 py-4">
-          <div className="flex items-center justify-between max-w-7xl mx-auto">
+        <div className="bg-white  py-4">
+          <div className="flex items-center justify-between ">
             {/* Logo section */}
             <div className="flex items-center justify-center ">
               <Image
@@ -45,7 +46,7 @@ return (
 
             {/* Contact information */}
             <div className="flex items-center space-x-8 text-sm">
-              <Text className="text-gray-700 font-medium">Contact Via:</Text>
+              <Text className="text-gray-700 text-[20px] font-medium">Contact Via:</Text>
               <div className="flex items-center space-x-2">
                 <PhoneOutlined className="text-gray-600 text-base" />
                 <a
@@ -81,8 +82,8 @@ return (
       </Container>
 
       {/* Bottom section - full width */}
-      <div className="bg-[#383538] px-8 py-4">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
+      <div className="bg-[#222934]  py-4">
+        <div className="flex items-center justify-between max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
           {/* MMCONNECT branding and navigation */}
           <div className="flex items-center space-x-12">
             <div className="flex items-center space-x-3">
@@ -116,8 +117,8 @@ return (
           {/* Right side buttons */}
           <div className="flex items-center space-x-4">
             <Button
-              icon={<PlusOutlined />}
-              className="bg-white text-gray-800 border-white hover:bg-gray-100 hover:text-gray-900 font-medium px-6 h-10 flex items-center"
+              icon={<ShoppingCartOutlined className="text-xl" />}
+              className="bg-[#222934] text-white border-white hover:bg-gray-100 hover:text-gray-900 font-mediu  px-6 h-10 flex items-center"
               style={{
                 borderRadius: "4px",
                 boxShadow: "none",
@@ -127,21 +128,14 @@ return (
             </Button>
             <Button
               icon={<UserOutlined />}
-              className="font-medium px-6 h-10 flex items-center text-white"
+              className="font-medium bg-white px-6 h-10 flex items-center text-black"
               style={{
-                backgroundColor: "#dc2626",
-                borderColor: "#dc2626",
+                backgroundColor: "rgb(255, 255, 255)",
+             
                 borderRadius: "4px",
                 boxShadow: "none",
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#b91c1c";
-                e.currentTarget.style.borderColor = "#b91c1c";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#dc2626";
-                e.currentTarget.style.borderColor = "#dc2626";
-              }}
+             
             >
               My Profile
             </Button>

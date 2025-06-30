@@ -2,13 +2,11 @@ import ScrollToTopButton from "@/components/ui/ScrollToTopButton/ScrollToTopButt
 import { NextUiProvider } from "@/lib/providers/NextUIProvider";
 import ReduxProvider from "@/redux/ReduxProvider";
 import type { Metadata } from "next";
-
 import { Roboto } from "next/font/google";
 
 import { Toaster } from "sonner";
 import "./globals.css";
 import FacebookPixel from "@/FacebookPixel";
-
 
 
 const roboto = Roboto({

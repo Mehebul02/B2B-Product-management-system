@@ -1,5 +1,20 @@
+import BrandsSection from "@/components/brands-section/BrandsSection";
+import Container from "@/components/shared/Container";
+import UsageInstructionsPage from "@/components/usage-instruction/UsageInstruction";
+
+
 const HompPage = () => {
-  return <div className="container">Home page</div>;
+  return (
+    <div>
+     <Container>
+      <BrandsSection></BrandsSection>
+      <UsageInstructionsPage></UsageInstructionsPage>
+
+     </Container>
+    </div>
+
+  )
+  ;
 };
 
 export default HompPage;
