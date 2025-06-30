@@ -46,21 +46,21 @@ export default function BrandsPage() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen px-4 py-12">
-      <div className="max-w-[1400px] mx-auto">
+    <div className=" px-4 py-12">
+      <div className="">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <h1 className="text-4xl font-bold">
             Our <span className="text-red-600">Brands</span>
           </h1>
         </div>
 
         {/* Brand Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-6">
           {brandsData.map((brand) => (
             <div
               key={brand.id}
-              className="relative bg-white rounded-xl shadow-md p-4 overflow-hidden flex flex-col justify-between"
+              className="relative bg-white rounded-xl shadow-md p-4 overflow-hidden flex flex-col justify-between border border-[#A9A9A9]"
               onMouseEnter={() => setHoveredCard(brand.id)}
               onMouseLeave={() => setHoveredCard(null)}
             >
@@ -96,7 +96,7 @@ export default function BrandsPage() {
                     type="primary"
                     size="small"
                     icon={<DownloadOutlined />}
-                    className="!bg-gray-900 !border-gray-900 !text-white text-xs px-3 py-0.5 rounded-md h-7 w-fit"
+                    className="!bg-gray-900 !border-gray-900 !text-white text-xs px-3 py-0.5 rounded-md h-7 w-fit mt-2 shadow-[#0000001A]"
                   >
                     Price List
                   </Button>

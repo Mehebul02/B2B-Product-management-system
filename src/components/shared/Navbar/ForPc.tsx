@@ -7,7 +7,6 @@ import {
   UserOutlined,
   PhoneOutlined,
   MailOutlined,
- 
   ShoppingCartOutlined,
 } from "@ant-design/icons";
 import { FaWhatsapp } from "react-icons/fa";
@@ -36,6 +35,7 @@ return (
           <div className="flex items-center justify-between ">
             {/* Logo section */}
             <div className="flex items-center justify-center ">
+             <Link href="/" >
               <Image
                 src={logo}
                 alt="MM Logo"
@@ -43,6 +43,7 @@ return (
                 height={150}
                 className="object-contain align-middle"
               />
+             </Link>
             </div>
 
             {/* Contact information */}
@@ -132,11 +133,9 @@ return (
               className="font-medium bg-white px-6 h-10 flex items-center text-black"
               style={{
                 backgroundColor: "rgb(255, 255, 255)",
-             
                 borderRadius: "4px",
                 boxShadow: "none",
               }}
-             
             >
               My Profile
             </Button>
