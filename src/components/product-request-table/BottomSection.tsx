@@ -30,30 +30,30 @@ const BottomSection: React.FC<BottomSectionProps> = ({ dataSource, setDataSource
     return (
        <div
         style={{
-          padding: "16px 24px",
-          background: "#fafafa",
+          paddingTop: "16px",
+         
           borderTop: "1px solid #d9d9d9",
         }}
       >
         <Space>
-          <Button
-            type="primary"
+          <Button className='bg-[#222934] text-white p-4 !hover:bg-[#222934] hover:text-black  rounded-md'
+           
             size="small"
             icon={<PlusOutlined />}
             onClick={() => addRows(1)}
           >
             1 Row
           </Button>
-          <Button
-            type="primary"
+          <Button className='bg-[#222934] text-white p-4 !hover:bg-[#222934]  rounded-md'
+          
             size="small"
             icon={<PlusOutlined />}
             onClick={() => addRows(10)}
           >
             10 Rows
           </Button>
-          <Button
-            type="primary"
+          <Button className='bg-[#222934] text-white p-4 !hover:bg-[#222934]  rounded-md'
+            
             size="small"
             icon={<PlusOutlined />}
             onClick={() => addRows(50)}

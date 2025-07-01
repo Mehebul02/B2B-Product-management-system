@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
+import { IoIosArrowDown } from "react-icons/io";
 
 import { useState } from "react"
 import {
@@ -236,98 +237,130 @@ export default function QuotationTable() {
 
       {/* Responsive Top Control Section */}
       <div
-        style={{
-          padding: "16px 24px",
-         
-          borderBottom: "1px solid #d9d9d9",
-        }}
-      >
-        <Row gutter={[16, 16]} justify={"space-between"}  align="bottom" wrap>
-          <Col xs={24} sm={24} md={16}>
-            <Row gutter={[16, 8]} wrap>
-  {/* Download Quotation */}
-  <Col xs={24} sm={12} md={8}>
-    <Space direction="vertical" size={8}>
-      <Text style={{ color: "#222934", fontSize: 16 }} strong>
-        Download Quotation
-      </Text>
-      <Space wrap>
-        <Button size="small" icon={<DownloadOutlined />}>
-          XLS
-        </Button>
-        <Button size="small" icon={<FileTextOutlined />}>
-          PDF
-        </Button>
-      </Space>
-    </Space>
-  </Col>
+  style={{
+    padding: "16px 24px",
+    borderBottom: "1px solid #d9d9d9",
+  }}
+>
+  <Row gutter={[8, 8]} justify="space-between" align="bottom" wrap>
+    <Col xs={24} sm={24} md={16}>
+      <Row gutter={[16, 8]} wrap>
+        <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-start' }}>
+{/* Download Quotation */}
+        <Col >
+          <Space direction="vertical" size={8}>
+            <Text style={{ color: "#222934", fontSize: 16 }} strong>
+              Download Quotation
+            </Text>
+            <Space wrap>
+              <Button size="small" icon={<DownloadOutlined />}>
+                XLS
+              </Button>
+              <Button size="small" icon={<FileTextOutlined />}>
+                PDF
+              </Button>
+            </Space>
+          </Space>
+        </Col>
 
-  {/* Select Currency */}
-  <Col xs={24} sm={12} md={8}>
-    <Space direction="vertical" size={8}>
-      <Text style={{ color: "#222934", fontSize: 16 }} strong>
-        Select Currency
-      </Text>
-      <Button.Group size="small">
-        <Button
-          style={{
-            background: "#222934",
-            borderColor: "#00698C",
-            fontSize: "12px",
-            color: "#fff",
-          }}
-          type="primary"
-        >
-          EUR
-        </Button>
-        <Button>GBP</Button>
-        <Button>USD</Button>
-      </Button.Group>
-    </Space>
-  </Col>
+        {/* Select Currency */}
+        <Col >
+          <Space direction="vertical" size={8}>
+            <Text style={{ color: "#222934", fontSize: 16 }} strong>
+              Select Currency
+            </Text>
+            <Button.Group size="small">
+              <Button
+                style={{
+                  background: "#222934",
+                  borderColor: "#00698C",
+                  fontSize: "12px",
+                  color: "#fff",
+                }}
+                type="primary"
+              >
+                EUR
+              </Button>
+              <Button>GBP</Button>
+              <Button>USD</Button>
+            </Button.Group>
+          </Space>
+        </Col>
 
-  {/* Action Buttons */}
-  <Col xs={24} sm={24} md={8}>
-    <Space direction="vertical" size={8}>
-      <Text></Text>
-      <Space wrap>
-        <Button className="!p-6 !text-[17px] "
-          type="primary"
-          icon={<SendOutlined />}
-          style={{
-            background: "#222934",
-            borderColor: "#434343",
-              color: "#fffff",
-          }}
-        >
-          Request Quote
-        </Button>
-        <Button className="!p-6 !text-[17px] "
-          type="primary"
-          icon={<MdAddCircleOutline />}
-          style={{
-            background: "#faad14",
-            borderColor: "#faad14",
-            color: "#222934",
-          
-          }}
-        >
-          Add to Cart
-        </Button>
-      </Space>
-    </Space>
-  </Col>
-</Row>
-
-          </Col>
-
-          <Col xs={24} sm={24} md={8} style={{ textAlign: "right" }}>
-            <Button danger type="text" onClick={() => setDataSource([])}>
-              Clear All Rows
+        {/* Action Buttons - Fixed */}
+        <Col >
+        <Text></Text>
+          <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-start', marginTop: '12px' }}>
+            
+            <Button 
+              className="!p-6 !text-[17px]"
+              type="primary"
+              icon={<SendOutlined />}
+              style={{
+                background: "#222934",
+                borderColor: "#434343",
+                color: "#ffffff",
+                flex: 1,
+                minWidth: 0
+              }}
+            >
+              Request Quote
             </Button>
-          </Col>
-        </Row>
-      </div>
+            <Button 
+              className="!p-6 !text-[17px]"
+              type="primary"
+              icon={<MdAddCircleOutline />}
+              style={{
+                background: "#faad14",
+                borderColor: "#faad14",
+                color: "#222934",
+                flex: 1,
+                minWidth: 0
+              }}
+            >
+              Add to Cart
+            </Button>
+          </div>
+        </Col>
+        </div>
+      </Row>
+    </Col>
+
+    <Col xs={24} sm={24} md={8} style={{ 
+  display: 'flex', 
+  justifyContent: 'flex-end', 
+  gap: '16px',
+  alignItems: 'center'
+}}>
+  <Button 
+    type="text"
+    style={{
+      color: '#222934',
+      fontSize: '16px',
+      fontWeight: 'medium',
+      padding: '4px 8px',
+      height: 'auto',
+      border:'1px solid #00698C'
+    }}
+  >
+    Sort by Price
+    <IoIosArrowDown/>
+  </Button>
+  <Button 
+    danger 
+    type="text" 
+    onClick={() => setDataSource([])}
+    style={{
+      padding: '4px 8px',
+      height: 'auto',
+      border:'1px solid red'
+    }}
+  >
+    Clear All Rows
+  </Button>
+</Col>
+  </Row>
+</div>
 
       {/* Table with horizontal scroll */}
    <div style={{ overflowX: "auto", width: "100%" }}>
