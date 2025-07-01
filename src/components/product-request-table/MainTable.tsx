@@ -16,13 +16,14 @@ import {
   DownloadOutlined,
   FileTextOutlined,
   SendOutlined,
-  ShoppingCartOutlined,
-  
+
 } from "@ant-design/icons"
 import type { ColumnsType } from "antd/es/table"
 import { LuDelete } from "react-icons/lu"
 import BottomSection from "./BottomSection"
 import { ProductRow } from "@/types"
+
+import { MdAddCircleOutline } from "react-icons/md"
 
 const { Title, Text } = Typography
 
@@ -51,12 +52,9 @@ const productList = [
   },
 ]
 
-
-const allBrands = Array.from(
-  new Set(productList.map((p) => p.brand))
-).filter(Boolean) as string[]
-
-
+const allBrands = Array.from(new Set(productList.map((p) => p.brand))).filter(
+  Boolean
+) as string[]
 
 export default function QuotationTable() {
   const [dataSource, setDataSource] = useState<ProductRow[]>([
@@ -75,8 +73,6 @@ export default function QuotationTable() {
       isProductValid: undefined,
     },
   ])
-
- 
 
   const deleteRow = (key: string) => {
     setDataSource(dataSource.filter((row) => row.key !== key))
@@ -122,31 +118,27 @@ export default function QuotationTable() {
           }
         }
 
-
         if (field === "quantity") {
           return { ...row, quantity: String(value) }
         }
+
         return { ...row, [field]: value }
       })
     )
   }
 
   const columns: ColumnsType<ProductRow> = [
-    { title: "#", dataIndex: "id", width: 50, align: "center" ,},
+    { title: "#", dataIndex: "id", width: 50, align: "center" },
     {
       title: "Brand",
       dataIndex: "brand",
       width: 150,
       render: (text, record) => {
         if (record.isProductValid === false) {
-
           return (
             <Select
               size="small"
-              style={{
-                width: "100%", 
-              
-              }}
+              style={{ width: "100%" }}
               placeholder="Select brand"
               value={text || undefined}
               onChange={(value) => updateRow(record.key, "brand", value)}
@@ -170,8 +162,9 @@ export default function QuotationTable() {
         <Input
           value={text}
           size="small"
-         
-          onChange={(e) => updateRow(record.key, "productName", e.target.value)}
+          onChange={(e) =>
+            updateRow(record.key, "productName", e.target.value)
+          }
           style={{
             backgroundColor:
               record.isProductValid === false
@@ -179,13 +172,12 @@ export default function QuotationTable() {
                 : record.isProductValid
                   ? "#f6ffed"
                   : undefined,
-            border: '1px solid transparent',
-            padding: '4px 11px',
+            border: "1px solid transparent",
+            padding: "4px 11px",
           }}
         />
       ),
     },
-
     {
       title: "Quantity",
       dataIndex: "quantity",
@@ -194,8 +186,11 @@ export default function QuotationTable() {
         <Input
           value={text}
           size="small"
-          style={{ textAlign: "center" , border: '1px solid transparent', 
-    padding: '4px 11px', }}
+          style={{
+            textAlign: "center",
+            border: "1px solid transparent",
+            padding: "4px 11px",
+          }}
           onChange={(e) => updateRow(record.key, "quantity", e.target.value)}
           placeholder="0"
         />
@@ -225,67 +220,108 @@ export default function QuotationTable() {
   ]
 
   return (
-    <div style={{ background: "#fff" }}>
+    <div style={{ background: "#fff", paddingBottom: 24 }}>
       <div
         style={{
           background: "#e6f7ff",
           padding: "12px 24px",
-          borderBottom: "1px solid #d9d9d9",
+          borderRadius: "8px ",
+          marginBottom: 16,
         }}
       >
-        <Title level={4} style={{ margin: 0, color: "#1890ff" }}>
+        <Title level={4} style={{ margin: 0, color: "#00698C" }}>
           Total: 882.** EUR ({dataSource.length} Rows)
         </Title>
       </div>
 
+      {/* Responsive Top Control Section */}
       <div
         style={{
           padding: "16px 24px",
-          background: "#fafafa",
+         
           borderBottom: "1px solid #d9d9d9",
         }}
       >
-        <Row justify="space-between" align="middle">
-          <Col>
-            <Space size="large">
-              <Space>
-                <Text strong>Download Quotation</Text>
-                <Button size="small" icon={<DownloadOutlined />}>
-                  XLS
-                </Button>
-                <Button size="small" icon={<FileTextOutlined />}>
-                  PDF
-                </Button>
-              </Space>
-              <Space>
-                <Text strong>Select Currency</Text>
-                <Button.Group size="small">
-                  <Button type="primary">EUR</Button>
-                  <Button>GBP</Button>
-                  <Button>USD</Button>
-                </Button.Group>
-              </Space>
-              <Button
-                type="primary"
-                icon={<SendOutlined />}
-                style={{ background: "#434343", borderColor: "#434343" }}
-              >
-                Request Quote
-              </Button>
-              <Button
-                type="primary"
-                icon={<ShoppingCartOutlined />}
-                style={{
-                  background: "#faad14",
-                  borderColor: "#faad14",
-                  color: "#000",
-                }}
-              >
-                Add to Cart
-              </Button>
-            </Space>
+        <Row gutter={[16, 16]} justify={"space-between"}  align="bottom" wrap>
+          <Col xs={24} sm={24} md={16}>
+            <Row gutter={[16, 8]} wrap>
+  {/* Download Quotation */}
+  <Col xs={24} sm={12} md={8}>
+    <Space direction="vertical" size={8}>
+      <Text style={{ color: "#222934", fontSize: 16 }} strong>
+        Download Quotation
+      </Text>
+      <Space wrap>
+        <Button size="small" icon={<DownloadOutlined />}>
+          XLS
+        </Button>
+        <Button size="small" icon={<FileTextOutlined />}>
+          PDF
+        </Button>
+      </Space>
+    </Space>
+  </Col>
+
+  {/* Select Currency */}
+  <Col xs={24} sm={12} md={8}>
+    <Space direction="vertical" size={8}>
+      <Text style={{ color: "#222934", fontSize: 16 }} strong>
+        Select Currency
+      </Text>
+      <Button.Group size="small">
+        <Button
+          style={{
+            background: "#222934",
+            borderColor: "#00698C",
+            fontSize: "12px",
+            color: "#fff",
+          }}
+          type="primary"
+        >
+          EUR
+        </Button>
+        <Button>GBP</Button>
+        <Button>USD</Button>
+      </Button.Group>
+    </Space>
+  </Col>
+
+  {/* Action Buttons */}
+  <Col xs={24} sm={24} md={8}>
+    <Space direction="vertical" size={8}>
+      <Text></Text>
+      <Space wrap>
+        <Button className="!p-6 !text-[17px] "
+          type="primary"
+          icon={<SendOutlined />}
+          style={{
+            background: "#222934",
+            borderColor: "#434343",
+              color: "#fffff",
+          }}
+        >
+          Request Quote
+        </Button>
+        <Button className="!p-6 !text-[17px] "
+          type="primary"
+          icon={<MdAddCircleOutline />}
+          style={{
+            background: "#faad14",
+            borderColor: "#faad14",
+            color: "#222934",
+          
+          }}
+        >
+          Add to Cart
+        </Button>
+      </Space>
+    </Space>
+  </Col>
+</Row>
+
           </Col>
-          <Col>
+
+          <Col xs={24} sm={24} md={8} style={{ textAlign: "right" }}>
             <Button danger type="text" onClick={() => setDataSource([])}>
               Clear All Rows
             </Button>
@@ -293,18 +329,23 @@ export default function QuotationTable() {
         </Row>
       </div>
 
-      <Table
-        columns={columns}
-        dataSource={dataSource}
-        pagination={false}
-        size="small"
-        scroll={{ x: 1200 }}
-        bordered
-      />
-{/* bottom section  */}
+      {/* Table with horizontal scroll */}
+   <div style={{ overflowX: "auto", width: "100%" }}>
+  <Table
+    columns={columns}
+    dataSource={dataSource}
+    pagination={false}
+    size="small"
+    scroll={{ x: "max-content" }}
+    bordered
+    style={{ minWidth: "900px" }}
+  />
+</div>
 
-<BottomSection dataSource={dataSource} setDataSource={setDataSource}/>
-      
+
+
+      {/* Bottom section */}
+      <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
     </div>
   )
 }
