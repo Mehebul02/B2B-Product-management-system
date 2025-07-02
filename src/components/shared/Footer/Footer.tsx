@@ -4,7 +4,7 @@ import { Row, Col, Typography } from "antd"
 import Container from "../Container"
 import Image from "next/image"
 import logo from "../../../assets/logo/MM Engineering Services logo EDIT 1.png" // Update with your actual logo path
-import { paymentType } from "@/assets"
+import { paymentType, transportOptions } from "@/assets"
 
 const { Title, Text, Link } = Typography
 
@@ -95,7 +95,7 @@ export default function Footer() {
                     <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
                       Orders
                     </Link>
-                    <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
+                    <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[15px]  font-roboto font-[300] text-[#FFF]">
                       My Invoice
                     </Link>
                   </div>
@@ -110,18 +110,18 @@ export default function Footer() {
                     <Title level={4} style={{ color: 'white' }} className="block font-[400] font-roboto text-[18px]">
                       Payment Type
                     </Title>
-                    <div className="w-full mt-6">
-                      <Image src={paymentType} alt="Payment Type" width={400} height={400} />
+                    <div className="w-full mt-6 mb-6">
+                      <Image src={paymentType} alt="Payment Type" width={400} height={400} className="!mb-6" />
                     </div>
                   </div>
 
                   {/* Transport Options */}
-                  <div>
-                    <Title level={4} style={{ color: 'white' }} className="block font-[400] font-roboto text-[18px]">
+                  <div className="!mt-12">
+                    <Title level={4} style={{ color: 'white', marginTop: '20px' }} className="block font-[400] font-roboto text-[18px] ">
                       Transport Options
                     </Title>
-                    <div className="w-full mt-6">
-                      <Image src={paymentType} alt="Payment Type" width={400} height={400} />
+                    <div className="w-full ">
+                      <Image src={transportOptions} alt="Payment Type" width={400} height={400} />
                     </div>
                   </div>
                 </div>
