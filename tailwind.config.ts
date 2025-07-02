@@ -11,7 +11,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        inter: ["var(--font-inter)"],
+        roboto: ['var(--font-roboto)', 'sans-serif'],
       },
       colors: {
         "gray-light": "#f1f1f1",

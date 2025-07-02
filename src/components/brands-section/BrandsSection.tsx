@@ -16,7 +16,7 @@ interface Brand {
 
 const brandsData: Brand[] = [
   { id: 1, name: "ABB", logo: image1, availabilityDate: "Avail. till - 23 April, 2023" },
-  { id: 2, name: "AECO", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 2, name: "AECO", logo: image1, availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 3, name: "Aventics", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 4, name: "AB", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 5, name: "Adhintech", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
@@ -46,10 +46,10 @@ export default function BrandsPage() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <div className=" px-4 py-12">
+    <div className=" px-4 py-12 font-roboto">
       <div className="">
         {/* Header */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-6 font-roboto">
           <h1 className="text-4xl font-bold">
             Our <span className="text-red-600">Brands</span>
           </h1>
@@ -96,7 +96,7 @@ export default function BrandsPage() {
                     type="primary"
                     size="small"
                     icon={<DownloadOutlined />}
-                    className="!bg-gray-900 !border-gray-900 !text-white text-xs px-3 py-0.5 rounded-md h-7 w-fit mt-2 shadow-[#0000001A]"
+                    className="!bg-gray-900 !border-gray-900 !text-white text-xs px-3 py-0.5 rounded-md h-7 w-fit mt-2 shadow-[#0000001A] font-roboto"
                   >
                     Price List
                   </Button>
