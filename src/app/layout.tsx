@@ -10,16 +10,16 @@ import FacebookPixel from "@/FacebookPixel";
 
 
 const roboto = Roboto({
-    subsets: ["latin"],
-  weight: ["400", "500", "700"], 
-
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: '--font-roboto', // ✅ CSS variable
 });
 
 
 export const metadata: Metadata = {
-  title: "ARC (Allied Restoration Contractors)",
+  title: "Engineering Services",
   description:
-    "Award Winning Service Allied Restoration Contractors, Repairs & Replacement",
+    "Engineering Services",
 };
 
 export default function RootLayout({
@@ -38,7 +38,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning={true}
-        className={`${roboto.className} antialiased !bg-white`}
+        className={`${roboto.variable}  antialiased !bg-white`}
       >
         <NextUiProvider>
           <ReduxProvider>

@@ -26,7 +26,7 @@ export default function ForPc() {
   const pathname = usePathname();
 
 return (
-  <div className="hidden lg:block w-full">
+  <div className="hidden lg:block w-full font-roboto">
     <nav className="w-full">
       {/* Top section - white background inside Container */}
       <Container>
@@ -46,8 +46,8 @@ return (
             </div>
 
             {/* Contact information */}
-            <div className="flex items-center space-x-8 text-sm">
-              <Text className="text-gray-700 text-[20px] font-medium">Contact Via:</Text>
+            <div className="flex items-center space-x-8 text-sm font-roboto">
+              <Text className="text-gray-700 text-[20px] font-medium font-roboto">Contact Via:</Text>
               <div className="flex items-center space-x-2">
                 <PhoneOutlined className="text-gray-600 text-base" />
                 <a

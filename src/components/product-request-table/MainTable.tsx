@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-"use client"
+"use client";
 import { IoIosArrowDown } from "react-icons/io";
-
-import { useState } from "react"
+import "./table.css";
+import { useState } from "react";
 import {
   Button,
   Input,
@@ -12,21 +12,21 @@ import {
   Col,
   Typography,
   Select,
-} from "antd"
+} from "antd";
 import {
   DownloadOutlined,
   FileTextOutlined,
-  SendOutlined,
+  
+} from "@ant-design/icons";
+import { BsSend } from "react-icons/bs";
 
-} from "@ant-design/icons"
-import type { ColumnsType } from "antd/es/table"
-import { LuDelete } from "react-icons/lu"
-import BottomSection from "./BottomSection"
-import { ProductRow } from "@/types"
+import type { ColumnsType } from "antd/es/table";
+import { LuDelete } from "react-icons/lu";
+import BottomSection from "./BottomSection";
+import { ProductRow } from "@/types";
+import { MdAddCircleOutline } from "react-icons/md";
 
-import { MdAddCircleOutline } from "react-icons/md"
-
-const { Title, Text } = Typography
+const { Title, Text } = Typography;
 
 const productList = [
   {
@@ -51,17 +51,17 @@ const productList = [
     weight: "123000 KG",
     quantity: 10,
   },
-]
+];
 
-const allBrands = Array.from(new Set(productList.map((p) => p.brand))).filter(
-  Boolean
-) as string[]
+const allBrands = Array.from(
+  new Set(productList.map((p) => p.brand))
+).filter(Boolean) as string[];
 
 export default function QuotationTable() {
-  const [dataSource, setDataSource] = useState<ProductRow[]>([
-    {
-      key: "1",
-      id: 1,
+  const [dataSource, setDataSource] = useState<ProductRow[]>(
+    Array.from({ length: 20 }, (_, i) => ({
+      key: String(i + 1),
+      id: i + 1,
       productName: "",
       brand: "",
       quantity: "",
@@ -72,22 +72,22 @@ export default function QuotationTable() {
       coo: "",
       weight: "",
       isProductValid: undefined,
-    },
-  ])
+    }))
+  );
 
   const deleteRow = (key: string) => {
-    setDataSource(dataSource.filter((row) => row.key !== key))
-  }
+    setDataSource(dataSource.filter((row) => row.key !== key));
+  };
 
   const updateRow = (key: string, field: string, value: any) => {
     setDataSource((prev) =>
       prev.map((row) => {
-        if (row.key !== key) return row
+        if (row.key !== key) return row;
 
         if (field === "productName") {
           const matched = productList.find(
             (p) => p.name.toLowerCase() === value.toLowerCase()
-          )
+          );
           if (matched) {
             return {
               ...row,
@@ -101,7 +101,7 @@ export default function QuotationTable() {
               weight: matched.weight,
               quantity: String(matched.quantity),
               isProductValid: true,
-            }
+            };
           } else {
             return {
               ...row,
@@ -115,18 +115,18 @@ export default function QuotationTable() {
               weight: "",
               quantity: "",
               isProductValid: false,
-            }
+            };
           }
         }
 
         if (field === "quantity") {
-          return { ...row, quantity: String(value) }
+          return { ...row, quantity: String(value) };
         }
 
-        return { ...row, [field]: value }
+        return { ...row, [field]: value };
       })
-    )
-  }
+    );
+  };
 
   const columns: ColumnsType<ProductRow> = [
     { title: "#", dataIndex: "id", width: 50, align: "center" },
@@ -134,12 +134,14 @@ export default function QuotationTable() {
       title: "Brand",
       dataIndex: "brand",
       width: 150,
+      align: "center",
       render: (text, record) => {
         if (record.isProductValid === false) {
           return (
             <Select
               size="small"
               style={{ width: "100%" }}
+              className="font-roboto"
               placeholder="Select brand"
               value={text || undefined}
               onChange={(value) => updateRow(record.key, "brand", value)}
@@ -149,20 +151,22 @@ export default function QuotationTable() {
               }))}
               allowClear
             />
-          )
+          );
         }
 
-        return <Text>{text || "-"}</Text>
+        return <Text className="font-roboto">{text || ""}</Text>;
       },
     },
     {
       title: "Product Name",
       dataIndex: "productName",
       width: 200,
+      align: "center",
       render: (text, record) => (
         <Input
           value={text}
           size="small"
+          className="font-roboto"
           onChange={(e) =>
             updateRow(record.key, "productName", e.target.value)
           }
@@ -171,8 +175,8 @@ export default function QuotationTable() {
               record.isProductValid === false
                 ? "#fff1f0"
                 : record.isProductValid
-                  ? "#f6ffed"
-                  : undefined,
+                ? "#f6ffed"
+                : undefined,
             border: "1px solid transparent",
             padding: "4px 11px",
           }}
@@ -183,26 +187,33 @@ export default function QuotationTable() {
       title: "Quantity",
       dataIndex: "quantity",
       width: 100,
-      render: (text, record) => (
+      align: "center",
+      filteredValue: null,
+      filterDropdown: undefined,
+      render: (text) => (
         <Input
           value={text}
           size="small"
+          readOnly
+          bordered={false}
+          className="font-roboto"
           style={{
             textAlign: "center",
-            border: "1px solid transparent",
-            padding: "4px 11px",
+            backgroundColor: "transparent",
+            padding: 0,
+            color: "#222",
+            fontSize: 14,
+            cursor: "default",
           }}
-          onChange={(e) => updateRow(record.key, "quantity", e.target.value)}
-          placeholder="0"
         />
       ),
     },
-    { title: "Price", dataIndex: "price", width: 100 },
-    { title: "ETA", dataIndex: "eta", width: 120 },
-    { title: "Total", dataIndex: "total", width: 100 },
-    { title: "HS Code", dataIndex: "hsCode", width: 120 },
-    { title: "COO", dataIndex: "coo", width: 80 },
-    { title: "Weight", dataIndex: "weight", width: 120 },
+    { title: "Price", dataIndex: "price", width: 100, align: "center" },
+    { title: "ETA", dataIndex: "eta", width: 120, align: "center" },
+    { title: "Total", dataIndex: "total", width: 100, align: "center" },
+    { title: "HS Code", dataIndex: "hsCode", width: 120, align: "center" },
+    { title: "COO", dataIndex: "coo", width: 80, align: "center" },
+    { title: "Weight", dataIndex: "weight", width: 120, align: "center" },
     {
       title: "Action",
       key: "action",
@@ -215,170 +226,194 @@ export default function QuotationTable() {
           size="small"
           icon={<LuDelete />}
           onClick={() => deleteRow(record.key)}
+          className="font-roboto"
         />
       ),
     },
-  ]
+  ];
 
   return (
-    <div style={{ background: "#fff", paddingBottom: 24 }}>
+    <div style={{ background: "#fff", paddingBottom: 24 }} className="font-roboto">
       <div
         style={{
           background: "#e6f7ff",
           padding: "12px 24px",
-          borderRadius: "8px ",
+          borderRadius: "8px",
           marginBottom: 16,
         }}
       >
-        <Title level={4} style={{ margin: 0, color: "#00698C" }}>
+        <Title level={4} style={{ margin: 0, color: "#00698C" }} className="font-roboto">
           Total: 882.** EUR ({dataSource.length} Rows)
         </Title>
       </div>
 
-      {/* Responsive Top Control Section */}
       <div
-  style={{
-    padding: "16px 24px",
-    borderBottom: "1px solid #d9d9d9",
-  }}
->
-  <Row gutter={[8, 8]} justify="space-between" align="bottom" wrap>
-    <Col xs={24} sm={24} md={16}>
-      <Row gutter={[16, 8]} wrap>
-        <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-start' }}>
-{/* Download Quotation */}
-        <Col >
-          <Space direction="vertical" size={8}>
-            <Text style={{ color: "#222934", fontSize: 16 }} strong>
-              Download Quotation
-            </Text>
-            <Space wrap>
-              <Button size="small" icon={<DownloadOutlined />}>
-                XLS
-              </Button>
-              <Button size="small" icon={<FileTextOutlined />}>
-                PDF
-              </Button>
-            </Space>
-          </Space>
-        </Col>
-
-        {/* Select Currency */}
-        <Col >
-          <Space direction="vertical" size={8}>
-            <Text style={{ color: "#222934", fontSize: 16 }} strong>
-              Select Currency
-            </Text>
-            <Button.Group size="small">
-              <Button
+        style={{
+          padding: "16px 24px",
+          borderBottom: "1px solid #d9d9d9",
+        }}
+      >
+        <Row gutter={[8, 8]} justify="space-between" align="bottom" wrap>
+          <Col xs={24} sm={24} md={16}>
+            <Row gutter={[16, 8]} wrap>
+              <div
                 style={{
-                  background: "#222934",
-                  borderColor: "#00698C",
-                  fontSize: "12px",
-                  color: "#fff",
+                  display: "flex",
+                  gap: "8px",
+                  justifyContent: "flex-start",
+                  flexWrap: "wrap",
                 }}
-                type="primary"
               >
-                EUR
-              </Button>
-              <Button>GBP</Button>
-              <Button>USD</Button>
-            </Button.Group>
-          </Space>
-        </Col>
+                <Col>
+                  <Space direction="vertical" size={4}>
+                    <Text style={{ color: "#222934", fontSize: 16 }} strong className="font-roboto">
+                      Download Quotation
+                    </Text>
+                    <Space wrap>
+                      <Button size="small" icon={<DownloadOutlined />} className="font-roboto">
+                        XLS
+                      </Button>
+                      <Button size="small" icon={<FileTextOutlined />} className="font-roboto">
+                        PDF
+                      </Button>
+                    </Space>
+                  </Space>
+                </Col>
 
-        {/* Action Buttons - Fixed */}
-        <Col >
-        <Text></Text>
-          <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-start', marginTop: '12px' }}>
-            
-            <Button 
-              className="!p-6 !text-[17px]"
-              type="primary"
-              icon={<SendOutlined />}
+                <Col>
+                  <Space direction="vertical" size={4}>
+                    <Text style={{ color: "#222934", fontSize: 16 }} strong className="font-roboto">
+                      Select Currency
+                    </Text>
+                    <Button.Group size="small">
+                      <Button
+                        className="font-roboto"
+                        style={{
+                          background: "#222934",
+                          borderColor: "#00698C",
+                          fontSize: "12px",
+                          color: "#fff",
+                        }}
+                        type="primary"
+                      >
+                        GBP
+                      </Button>
+                      <Button className="font-roboto">EUR</Button>
+                      <Button className="font-roboto">USD</Button>
+                    </Button.Group>
+                  </Space>
+                </Col>
+
+                <Col>
+                  <Text className="font-roboto"></Text>
+                  <div style={{ display: "flex", gap: "8px", marginTop: 12 }}>
+                    <Button
+                    className=" !text-[17px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
+                      type="primary"
+                      icon={<BsSend />}
+                      style={{
+                        background: "#222934",
+                        borderColor: "#434343",
+                        color: "#ffffff",
+                        
+                       
+                      }}
+                    >
+                      Request Quote
+                    </Button>
+                    <Button
+                      className=" !text-[17px] font-roboto p-2 px-4 h-[41px] "
+                      type="primary"
+                      icon={<MdAddCircleOutline />}
+                      style={{
+                        background: "#FFD83C",
+                        fontWeight: "500",
+                        color: "#222934",
+                      }}
+                    >
+                      Add to Cart
+                    </Button>
+                  </div>
+                </Col>
+              </div>
+            </Row>
+          </Col>
+
+          <Col
+            xs={24}
+            sm={24}
+            md={8}
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "16px",
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <Button
+              type="text"
+              className="font-roboto"
               style={{
-                background: "#222934",
-                borderColor: "#434343",
-                color: "#ffffff",
-                flex: 1,
-                minWidth: 0
-              }}
-            >
-              Request Quote
-            </Button>
-            <Button 
-              className="!p-6 !text-[17px]"
-              type="primary"
-              icon={<MdAddCircleOutline />}
-              style={{
-                background: "#faad14",
-                borderColor: "#faad14",
                 color: "#222934",
-                flex: 1,
-                minWidth: 0
+                fontSize: "16px",
+                fontWeight: "medium",
+                padding: "4px 8px",
+                height: "auto",
+                border: "1px solid #00698C",
               }}
             >
-              Add to Cart
+              Sort by Price
+              <IoIosArrowDown />
             </Button>
-          </div>
-        </Col>
-        </div>
-      </Row>
-    </Col>
 
-    <Col xs={24} sm={24} md={8} style={{ 
-  display: 'flex', 
-  justifyContent: 'flex-end', 
-  gap: '16px',
-  alignItems: 'center'
-}}>
-  <Button 
-    type="text"
-    style={{
-      color: '#222934',
-      fontSize: '16px',
-      fontWeight: 'medium',
-      padding: '4px 8px',
-      height: 'auto',
-      border:'1px solid #00698C'
-    }}
-  >
-    Sort by Price
-    <IoIosArrowDown/>
-  </Button>
-  <Button 
-    danger 
-    type="text" 
-    onClick={() => setDataSource([])}
-    style={{
-      padding: '4px 8px',
-      height: 'auto',
-      border:'1px solid red'
-    }}
-  >
-    Clear All Rows
-  </Button>
-</Col>
-  </Row>
-</div>
+            <Button
+              danger
+              type="text"
+              className="font-roboto"
+              onClick={() => {
+                setDataSource((prev) =>
+                  prev.map((row) => ({
+                    ...row,
+                    productName: "",
+                    brand: "",
+                    quantity: "",
+                    price: "",
+                    eta: "",
+                    total: "",
+                    hsCode: "",
+                    coo: "",
+                    weight: "",
+                    isProductValid: undefined,
+                  }))
+                );
+              }}
+              style={{
+                padding: "4px 8px",
+                height: "auto",
+                border: "1px solid red",
+              }}
+            >
+              Clear All Rows
+            </Button>
+          </Col>
+        </Row>
+      </div>
 
-      {/* Table with horizontal scroll */}
-   <div style={{ overflowX: "auto", width: "100%" }}>
-  <Table
-    columns={columns}
-    dataSource={dataSource}
-    pagination={false}
-    size="small"
-    scroll={{ x: "max-content" }}
-    bordered
-    style={{ minWidth: "900px" }}
-  />
-</div>
-
-
-
-      {/* Bottom section */}
+      <div style={{ overflowX: "auto", width: "100%" }}>
+        <Table
+          columns={columns}
+          dataSource={dataSource}
+          pagination={false}
+          size="small"
+          scroll={{ x: "max-content" }}
+          bordered
+          style={{ minWidth: "900px" }}
+          className="custom-table font-roboto"
+        />
+      </div>
+{/* bottom section  */}
       <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
     </div>
-  )
+  );
 }
