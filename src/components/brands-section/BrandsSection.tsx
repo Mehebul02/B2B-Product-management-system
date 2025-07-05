@@ -6,6 +6,7 @@ import { Button } from "antd";
 import type { StaticImageData } from "next/image";
 import image1 from "@/assets/home/image.png";
 import { useState } from "react";
+import { logo1, logo2, logo3, logo4, logo5 } from "@/assets";
 
 interface Brand {
   id: number;
@@ -16,13 +17,13 @@ interface Brand {
 
 const brandsData: Brand[] = [
   { id: 1, name: "ABB", logo: image1, availabilityDate: "Avail. till - 23 April, 2023" },
-  { id: 2, name: "AECO", logo: image1, availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 3, name: "Aventics", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 4, name: "AB", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 5, name: "Adhintech", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 6, name: "Balluff", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 7, name: "Bticino", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
-  { id: 8, name: "B&R", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 2, name: "AECO", logo: logo3, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 3, name: "Aventics", logo: logo2, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 4, name: "AB", logo: logo1, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 5, name: "Adhintech", logo: logo4, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 6, name: "Balluff", logo: logo5, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 7, name: "Bticino", logo: logo1, availabilityDate: "Avail. till - 29 April, 2023" },
+  { id: 8, name: "B&R", logo: image1, availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 9, name: "Cargus", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 10, name: "Chint", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
   { id: 11, name: "CONTRINEX", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" },
