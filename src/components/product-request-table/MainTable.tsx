@@ -25,6 +25,7 @@ import { LuDelete } from "react-icons/lu";
 import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
 import { MdAddCircleOutline } from "react-icons/md";
+import RFQModal from "./RFQ-Modal";
 
 const { Title, Text } = Typography;
 
@@ -58,6 +59,7 @@ const allBrands = Array.from(
 ).filter(Boolean) as string[];
 
 export default function QuotationTable() {
+      const [isModalOpen, setIsModalOpen] = useState(false)
   const [dataSource, setDataSource] = useState<ProductRow[]>(
     Array.from({ length: 20 }, (_, i) => ({
       key: String(i + 1),
@@ -311,7 +313,7 @@ export default function QuotationTable() {
                 <Col>
                   <Text className="font-roboto"></Text>
                   <div style={{ display: "flex", gap: "8px", marginTop: 12 }}>
-                    <Button
+                    {/* <Button
                     className=" !text-[17px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
                       type="primary"
                       icon={<BsSend />}
@@ -319,12 +321,23 @@ export default function QuotationTable() {
                         background: "#222934",
                         borderColor: "#434343",
                         color: "#ffffff",
-                        
-                       
                       }}
                     >
                       Request Quote
-                    </Button>
+                    </Button> */}
+                       <Button onClick={() => setIsModalOpen(true)}
+                className=" !text-[17px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
+                type="primary"
+                icon={<BsSend />}
+                style={{
+                    background: "#222934",
+                    borderColor: "#434343",
+                    color: "#ffffff",
+                }}
+            >
+                Request Quote
+            </Button>
+            <RFQModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}/>
                     <Button
                       className=" !text-[17px] font-roboto p-2 px-4 h-[41px] "
                       type="primary"
@@ -418,6 +431,7 @@ export default function QuotationTable() {
       </div>
 {/* bottom section  */}
       <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
+      
     </div>
   );
 }
