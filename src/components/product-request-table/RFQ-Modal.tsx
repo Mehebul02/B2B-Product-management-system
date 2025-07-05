@@ -70,6 +70,17 @@ export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps)
                             style={{ height: "40px" }}
                         />
                     </Space>
+                    <Space direction="vertical" size="small" style={{ width: "100%" }}>
+                        <Text strong style={{ fontSize: "14px" }}>
+                            Email
+                        </Text>
+                        <Input
+                            placeholder="Enter Email"
+                           
+                            
+                           
+                        />
+                    </Space>
 
                     <Button
                         type="primary"

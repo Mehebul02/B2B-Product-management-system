@@ -50,7 +50,7 @@ export default function BrandsPage() {
       <div className="">
         {/* Header */}
         <div className="text-center mb-6 font-roboto">
-          <h1 className="text-[32px] font-bold">
+          <h1 className="text-[32px] font-bold text-[#383538]">
             Our <span className="text-[#BA3437]">Brands</span>
           </h1>
         </div>

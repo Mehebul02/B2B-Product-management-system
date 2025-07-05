@@ -26,6 +26,8 @@ import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
 import { MdAddCircleOutline } from "react-icons/md";
 import RFQModal from "./RFQ-Modal";
+import Image from "next/image";
+import { union } from "@/assets";
 
 const { Title, Text } = Typography;
 
@@ -249,7 +251,8 @@ export default function QuotationTable() {
         </Title>
       </div>
 
-        <p  className="font-roboto text-base border border-black    " style={{ padding: "12px 24px", borderRadius:'8px', marginBottom: 16 }}>
+        <p  className="flex gap-2 items-center font-roboto text-base border border-black    " style={{ padding: "12px 24px", borderRadius:'8px', marginBottom: 16 }}>
+          <Image src={union} alt="union" width={50} height={50} className="w-4"/>
           Pricing excludes shipping. Delivery options and costs will be provided upon order confirmation
         </p>
 

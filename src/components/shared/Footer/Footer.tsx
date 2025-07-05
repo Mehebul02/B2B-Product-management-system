@@ -5,6 +5,7 @@ import Container from "../Container"
 import Image from "next/image"
 import logo from "../../../assets/logo/MM Engineering Services logo EDIT 1.png" // Update with your actual logo path
 import { partner,} from "@/assets"
+import MyGoogleMap from "@/components/map/Map"
 
 const { Title, Text, Link } = Typography
 
@@ -37,7 +38,8 @@ export default function Footer() {
                     </Text>
 
                     <Text className="text-white block leading-relaxed font-roboto text-[16px] font-weight-[300px]">Morem ipsum dolor sit amet, consectetur elit.</Text>
-
+{/* map section  */}
+<MyGoogleMap/>
                   </div>
                 </div>
               </Col>
@@ -116,16 +118,14 @@ export default function Footer() {
                     </div>
                   </div>
 
-                  
+          
                 </div>
               </Col>
             </Row>
           </div>
            <div className="flex items-center justify-between mt-8 ">
           <h1 className="text-[16px] font-roboto text-gray-300">© 2025 MM Engineering Services. All rights reserved.</h1>
-
           <ul className="flex space-x-4 text-[16px] font-roboto text-gray-300 ">
-           
             <li className="cursor-pointer hover:text-[#FFD83C]">Terms & Conditions</li>
             <li className="cursor-pointer hover:text-[#FFD83C]">Reports</li>
             <li className="cursor-pointer hover:text-[#FFD83C]">Privacy & Policy </li>

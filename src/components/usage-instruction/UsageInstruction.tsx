@@ -46,7 +46,7 @@ export default function UsageInstructionsPage() {
     <strong className="font-roboto" style={{ display: "block", marginBottom: 8 }}>Search Details</strong>
 
     {/* Description list */}
-  <ul className="font-roboto" style={{ margin: 0, paddingLeft: 20, color: "#333", listStyle: "none" }}>
+  <ul className="font-roboto mt-6" style={{ margin: 0, paddingLeft: 20, color: "#333", listStyle: "none" }}>
     <li style={{ display: "flex", alignItems: "center", marginBottom: 4 }}>
       <span style={{
         display: "inline-block",
