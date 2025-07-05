@@ -233,7 +233,7 @@ export default function QuotationTable() {
   ];
 
   return (
-    <div style={{ background: "#fff", paddingBottom: 24 }} className="font-roboto">
+    <div style={{ background: "#fff", paddingBottom: 24 }} className="font-roboto mb-10 px-4">
       <div
         style={{
           background: "#e6f7ff",
@@ -243,9 +243,13 @@ export default function QuotationTable() {
         }}
       >
         <Title level={4} style={{ margin: 0, color: "#00698C" }} className="font-roboto">
-          Total: 882.** EUR ({dataSource.length} Rows)
+          Total: 882.** EUR ({dataSource.length} Rows)   |  Shipping Cost: 22.22 EUR
         </Title>
       </div>
+
+        <p  className="font-roboto text-base border border-black    " style={{ padding: "12px 24px", borderRadius:'8px', marginBottom: 16 }}>
+          Pricing excludes shipping. Delivery options and costs will be provided upon order confirmation
+        </p>
 
       <div
         style={{

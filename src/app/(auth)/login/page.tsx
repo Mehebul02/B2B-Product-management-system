@@ -31,7 +31,7 @@ export default function LoginPage() {
   // const passwordValue = watch("password")
 
   return (
-    <div className="min-h-screen bg-gray-100 relative overflow-hidden">
+    <div className="min-h-screen bg-gray-100  relative overflow-hidden">
       {/* Diagonal background element */}
       <div
         className="absolute bottom-0 right-0 w-full h-80 bg-slate-700"
@@ -48,7 +48,7 @@ export default function LoginPage() {
 
         {/* Login Form */}
         <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-          <h1 className="text-2xl font-semibold text-slate-700 text-center mb-8">Login</h1>
+          <h1 className="text-2xl font-roboto font-semibold text-slate-700 text-center mb-8">Login</h1>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Email Field */}

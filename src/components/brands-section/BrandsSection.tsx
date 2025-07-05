@@ -46,12 +46,12 @@ export default function BrandsPage() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <div className=" px-4 py-12 font-roboto">
+    <div className=" px-4 py-11 font-roboto">
       <div className="">
         {/* Header */}
         <div className="text-center mb-6 font-roboto">
-          <h1 className="text-4xl font-bold">
-            Our <span className="text-red-600">Brands</span>
+          <h1 className="text-[32px] font-bold">
+            Our <span className="text-[#BA3437]">Brands</span>
           </h1>
         </div>
 
@@ -66,7 +66,7 @@ export default function BrandsPage() {
             >
               {/* Hover Modal */}
               {hoveredCard === brand.id && (
-                <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-10 bg-white shadow-lg rounded-md p-2 w-[180px] text-center text-sm text-black border">
+                <div className="absolute top-[-10px] left-1/2 transform -translate-x-1/2 z-10 bg-white shadow-lg rounded-md p-2 w-[180px] text-center text-sm text-black border">
                   <div className="font-semibold">{brand.name}</div>
                   <div className="text-gray-500 text-xs">
                      {brand.availabilityDate}

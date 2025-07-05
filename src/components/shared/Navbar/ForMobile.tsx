@@ -3,25 +3,26 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Typography } from "antd";
+import { Button, Typography, Drawer } from "antd";
 import {
   UserOutlined,
   PhoneOutlined,
   MailOutlined,
-  PlusOutlined,
+  ShoppingCartOutlined,
+  LogoutOutlined,
 } from "@ant-design/icons";
 import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
-import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
-import { Drawer, Space } from "antd";
+import logo from "@/assets/logo/MM Engineering Services logo EDIT 2.png";
+import union from "@/assets/logo/Union.png";
 import { IoClose, IoMenu } from "react-icons/io5";
 
 const { Text } = Typography;
 
 const navLinks = [
-  { name: "Price-List", href: "/price-list" },
-  { name: "Saved Order", href: "/saved-order" },
-  { name: "My Order", href: "/my-order" },
+  { name: "Product Catalogue", href: "/" },
+  { name: "Saved Quotes", href: "/saveOrder" },
+  { name: "Order History", href: "/myOrder" },
 ];
 
 export default function ForMobile() {
@@ -37,133 +38,175 @@ export default function ForMobile() {
   };
 
   return (
-    <div className="lg:hidden">
+    <div className="lg:hidden w-full fixed top-0 left-0 z-50 bg-white shadow-sm">
       {/* Top section - white background */}
       <div className="bg-white px-4 py-3 border-b border-gray-200">
         <div className="flex items-center justify-between">
           {/* Logo Image */}
-          <div className="flex items-center">
+          <Link href="/" className="flex items-center">
             <Image
               src={logo}
               alt="MM Logo"
-              width={100}
+              width={120}
               height={40}
               className="object-contain"
+              priority // Add priority for above-the-fold images
             />
-          </div>
+          </Link>
 
-          {/* Menu button */}
-          <button onClick={showDrawer} className="p-1">
-            <IoMenu size={25} className="text-[#383538]" />
-          </button>
+          {/* Right side buttons */}
+          <div className="flex items-center gap-3">
+            <Button
+              icon={<ShoppingCartOutlined className="text-lg" />}
+              className="bg-yellow-400 text-black hover:bg-gray-100 hover:text-gray-900 font-medium px-3 h-9 flex items-center justify-center"
+              style={{
+                borderRadius: "6px",
+                boxShadow: "none",
+                minWidth: '40px'
+              }}
+            />
+            
+            {/* Menu button */}
+            <button 
+              onClick={showDrawer} 
+              className="p-1 focus:outline-none"
+              aria-label="Open menu"
+            >
+              <IoMenu size={25} className="text-gray-700" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Drawer for mobile menu */}
       <Drawer
-        title="Menu"
+        title={
+          <div className="flex items-center gap-2">
+            <Text className="text-white text-lg font-bold tracking-wide">
+              MMCONNECT
+            </Text>
+            <Image 
+              className="w-4 h-4"
+              src={union}
+              alt="MM Logo"
+              width={16}
+              height={16}
+            />
+            <span className="text-[#F8F8F8] text-xs py-1 rounded font-bold">
+              B2B
+            </span>
+          </div>
+        }
         placement="right"
         width="85%"
         open={open}
         onClose={onClose}
         closeIcon={false}
+        headerStyle={{ 
+          background: "#222934",
+          padding: '16px',
+          borderBottom: '1px solid #374151'
+        }}
+        bodyStyle={{ 
+          background: "#222934", 
+          padding: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          height: 'calc(100% - 55px)'
+        }}
         extra={
-          <Space>
-            <button onClick={onClose}>
-              <IoClose className="hover:text-red-500" size={25} />
-            </button>
-          </Space>
+          <button 
+            onClick={onClose}
+            className="focus:outline-none"
+            aria-label="Close menu"
+          >
+            <IoClose className="text-white hover:text-red-500" size={25} />
+          </button>
         }
       >
-        <div className="h-full flex flex-col justify-between items-start">
-          <div className="w-full">
-            <div onClick={onClose}>
-              {/* Contact information */}
-              <div className="mb-6">
-                <Text strong className="text-[#383538] block mb-2">
-                  Contact Via:
-                </Text>
+        <div className="flex-1 overflow-y-auto">
+          {/* Navigation links */}
+          <div className="px-4 py-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={onClose}
+                className={`block py-3 px-2 text-white font-medium rounded transition-colors ${
+                  pathname === link.href ? "bg-gray-700" : "hover:bg-gray-700"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
 
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-2">
-                    <PhoneOutlined className="text-[#383538]" />
-                    <a href="tel:+441274288777" className="text-[#383538] hover:underline">
-                      +44 1274 288777
-                    </a>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <MailOutlined className="text-[#383538]" />
-                    <a
-                      href="mailto:sales@mmengservices.co.uk"
-                      className="text-[#383538] hover:underline"
-                    >
-                      sales@mmengservices.co.uk
-                    </a>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <FaWhatsapp className="text-green-600" />
-                    <a
-                      href="https://wa.me/441274288777"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#383538] hover:underline"
-                    >
-                      +44 1274 288777
-                    </a>
-                  </div>
-                </div>
+          {/* Contact information */}
+          <div className="px-4 py-4 border-t border-gray-700">
+            <Text strong className="text-white block mb-3">
+              Contact Via:
+            </Text>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <PhoneOutlined className="text-white" />
+                <a href="tel:+441274288777" className="text-white hover:underline">
+                  +44 1274 288777
+                </a>
               </div>
-
-              {/* Navigation links */}
-              <div className="mb-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <Text className="text-[#383538] text-lg font-semibold">MMCONNECT</Text>
-                  <span className="text-white text-sm bg-[#383538] px-2 py-1 rounded">B2B</span>
-                </div>
-
-                <div className="space-y-2">
-                  {navLinks.map((link) => {
-                    const isActive = pathname === link.href;
-                    return (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        className={`block p-2 rounded transition-colors ${
-                          isActive 
-                            ? "bg-[#383538] text-white" 
-                            : "text-[#383538] hover:bg-gray-200"
-                        }`}
-                      >
-                        {link.name}
-                      </Link>
-                    );
-                  })}
-                </div>
+              <div className="flex items-center gap-2">
+                <MailOutlined className="text-white" />
+                <a
+                  href="mailto:sales@mmengservices.co.uk"
+                  className="text-white hover:underline"
+                >
+                  sales@mmengservices.co.uk
+                </a>
               </div>
-
-              {/* Buttons */}
-              <div className="space-y-3">
-                <Button
-                  block
-                  type="default"
-                  icon={<UserOutlined />}
-                  className="bg-[#dc2626] text-white border-[#dc2626] hover:bg-[#b91c1c] hover:text-white hover:border-[#b91c1c]"
+              <div className="flex items-center gap-2">
+                <FaWhatsapp className="text-green-400" />
+                <a
+                  href="https://wa.me/441274288777"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline"
                 >
-                  My Profile
-                </Button>
-
-                <Button
-                  block
-                  type="default"
-                  icon={<PlusOutlined />}
-                  className="bg-white text-[#383538] border-gray-300 hover:bg-gray-100 hover:text-[#383538] hover:border-gray-400"
-                >
-                  Add to Cart
-                </Button>
+                  +44 1274 288777
+                </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* User section */}
+        <div className="px-4 py-4 border-t border-gray-700">
+          <div className="flex flex-col items-center mb-3">
+            <UserOutlined className="text-xl text-white" />
+            <div className="text-white text-sm mt-1">Username</div>
+          </div>
+          
+          <div className="space-y-2">
+            <Link
+              href="/myProfile"
+              onClick={onClose}
+              className="block w-full text-left p-2 text-white hover:bg-gray-700 rounded transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <UserOutlined />
+                My Profile
+              </div>
+            </Link>
+            <button
+              className="block w-full text-left p-2 text-white hover:bg-gray-700 rounded transition-colors"
+              onClick={() => {
+                // logout logic
+                onClose();
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <LogoutOutlined />
+                Logout
+              </div>
+            </button>
           </div>
         </div>
       </Drawer>
