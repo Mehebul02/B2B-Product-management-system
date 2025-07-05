@@ -23,6 +23,7 @@ const BottomSection: React.FC<BottomSectionProps> = ({ dataSource, setDataSource
       coo: "",
       weight: "",
       isProductValid: undefined,
+      similarProducts: [],
     }));
     setDataSource([...dataSource, ...newRows]);
   };
