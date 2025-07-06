@@ -41,6 +41,17 @@ const productList = [
     quantity: 10,
   },
   {
+    name: "XZCR1512040A3",
+    brand: "Schneider Electric",
+    price: "$100",
+    eta: "30 Days",
+    total: "1000.000",
+    hsCode: "9988776655",
+    coo: "Japan",
+    weight: "123000 KG",
+    quantity: 20,
+  },
+  {
     name: "Other shop",
     brand: "Siemens",
     price: "$100",
