@@ -13,10 +13,7 @@ interface RFQModalProps {
 
 export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps) {
 
-  
-
     const handleOk = () => {
-       
         setIsModalOpen(false)
     }
 
@@ -64,8 +61,8 @@ export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps)
                         </Text>
                         <Input
                             placeholder="Your internal reference number (Recommended)"
-                           
-                            
+
+
                             suffix={<InfoCircleOutlined style={{ color: "#bfbfbf" }} />}
                             style={{ height: "40px" }}
                         />
@@ -76,9 +73,8 @@ export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps)
                         </Text>
                         <Input
                             placeholder="Enter Email"
-                           
-                            
-                           
+
+
                         />
                     </Space>
 

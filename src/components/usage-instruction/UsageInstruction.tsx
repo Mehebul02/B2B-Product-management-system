@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { Card,  Alert, Typography, Space } from "antd"
 import { InfoCircleOutlined, CheckCircleOutlined, WarningOutlined, CloseCircleOutlined } from "@ant-design/icons"
-
 const { Title, Text } = Typography
 
 export default function UsageInstructionsPage() {
