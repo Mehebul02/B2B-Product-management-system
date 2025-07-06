@@ -9,7 +9,6 @@ import {
   Typography,
 } from "antd";
 
-
 import { LuDelete } from "react-icons/lu";
 import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
@@ -58,7 +57,6 @@ const allBrands = Array.from(new Set(productList.map((p) => p.brand))).filter(Bo
 const similarProductsList = productList.map((p) => p.name);
 
 export default function QuotationTable() {
-
   const [focusedKey, setFocusedKey] = useState<string | null>(null);
   const [dataSource, setDataSource] = useState<ProductRow[]>(
     Array.from({ length: 20 }, (_, i) => ({
@@ -77,11 +75,9 @@ export default function QuotationTable() {
       similarProducts: [],
     }))
   );
-
   const deleteRow = (key: string) => {
     setDataSource(dataSource.filter((row) => row.key !== key));
   };
-
   const updateRow = (key: string, field: string, value: any) => {
     setDataSource((prev) =>
       prev.map((row) => {
@@ -132,7 +128,6 @@ export default function QuotationTable() {
         if (field === "quantity") {
           return { ...row, quantity: String(value) };
         }
-
         return { ...row, [field]: value };
       })
     );

@@ -8,7 +8,7 @@ const containerStyle = {
 };
 
 const center = {
-  lat: 23.8103, // Dhaka
+  lat: 23.8103, 
   lng: 90.4125,
 };
 

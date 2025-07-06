@@ -41,7 +41,6 @@ export default function UsageInstructionsPage() {
     >
       ×
     </div>
-
     {/* Title */}
     <strong className="font-roboto" style={{ display: "block", marginBottom: 8 }}>Search Details</strong>
 
@@ -101,8 +100,6 @@ export default function UsageInstructionsPage() {
   />
 </div>
 )}
-
-
           {/* Usage Instructions Section */}
           <Card>
             <Space direction="vertical" size="middle" style={{ width: "100%" }}>
