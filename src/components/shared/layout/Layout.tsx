@@ -5,14 +5,14 @@ import React, { ReactNode, useState } from "react";
 
 import { usePathname } from "next/navigation";
 
-import logo from "@/assets/logo/redTextLogo.png";
+import logo from "@/assets/logo/MM Engineering Services logo EDIT 2.png";
 import { MenuOutlined } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { Layout, Menu, theme } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 
-const { Header, Content, Footer, Sider } = Layout;
+const { Header, Content,  Sider } = Layout;
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -109,7 +109,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
         >
           {children}
         </Content>
-        <Footer
+        {/* <Footer
           style={{
             textAlign: "start",
             background: "white",
@@ -117,7 +117,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
           }}
         >
           @Copy Dubai Art Events all rights reserve.
-        </Footer>
+        </Footer> */}
       </Layout>
     </Layout>
   );
