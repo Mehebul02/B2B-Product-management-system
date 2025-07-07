@@ -282,7 +282,7 @@ export default function QuotationTable() {
 
   return (
     <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
-      <TopBar/>
+      <TopBar dataSource={dataSource} setDataSource={setDataSource}/>
       <Table
       className="custom-table"
         columns={columns}

@@ -7,53 +7,29 @@ import { IoIosArrowDown } from 'react-icons/io';
 import { BsSend } from 'react-icons/bs';
 import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
-// Import your modal component properly
- // Adjust the path accordingly
+import { ProductRow } from '@/types';
 
 const { Title, Text } = Typography;
 
-type ProductRow = {
-  productName: string;
-  brand: string;
-  quantity: string;
-  price: string;
-  eta: string;
-  total: string;
-  hsCode: string;
-  coo: string;
-  weight: string;
-  isProductValid?: boolean;
+type TopBarProps = {
+  dataSource: ProductRow[];
+  setDataSource: React.Dispatch<React.SetStateAction<ProductRow[]>>;
 };
 
-const TopBar = () => {
-  // Example dataSource state, replace with your actual data or props
-  const [dataSource, setDataSource] = useState<ProductRow[]>([
-    {
-      productName: '',
-      brand: '',
-      quantity: '',
-      price: '',
-      eta: '',
-      total: '',
-      hsCode: '',
-      coo: '',
-      weight: '',
-      isProductValid: undefined,
-    },
-  ]);
+const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <div>
       <div
         style={{
-         
-         
+
+
           borderRadius: '8px',
-          
+
         }}
       >
-        <Title level={4} style={{ margin: 0, color: '#00698C', background:"#D4E0F6",marginBottom:'12px' }} className="font-roboto p-3 rounded-xl ">
+        <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px' }} className="font-roboto p-3 rounded-xl ">
           Total: 882.** EUR ({dataSource.length} Rows) | Shipping Cost: 22.22 EUR
         </Title>
 
@@ -77,22 +53,22 @@ const TopBar = () => {
                     flexWrap: 'wrap',
                   }}
                 >
-            <Col>
-  <Space direction="vertical" size={4}>
-    <Text style={{ color: '#222934', fontSize: 16 }} strong className="font-roboto">
-      Download Quotation
-    </Text>
-    {/* Buttons in a horizontal row */}
-    <Space size={8}>
-      <Button size="small" icon={<DownloadOutlined />} className="font-roboto">
-        XLS
-      </Button>
-      <Button size="small" icon={<FileTextOutlined />} className="font-roboto">
-        PDF
-      </Button>
-    </Space>
-  </Space>
-</Col>
+                  <Col>
+                    <Space direction="vertical" size={4}>
+                      <Text style={{ color: '#222934', fontSize: 16 }} strong className="font-roboto">
+                        Download Quotation
+                      </Text>
+                      {/* Buttons in a horizontal row */}
+                      <Space size={8}>
+                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto">
+                          XLS
+                        </Button>
+                        <Button size="small" icon={<FileTextOutlined />} className="font-roboto">
+                          PDF
+                        </Button>
+                      </Space>
+                    </Space>
+                  </Col>
 
 
                   <Col>

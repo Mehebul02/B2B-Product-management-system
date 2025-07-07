@@ -164,11 +164,7 @@ export default function UsageInstructionsPage() {
                   icon={<CloseCircleOutlined />}
                   style={{ backgroundColor: "#fff2f0",  }}
                 />
-              </Space>
-
-             
-
-             
+              </Space>          
             </Space>
           </Card>
 
