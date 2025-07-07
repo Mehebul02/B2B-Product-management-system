@@ -156,7 +156,7 @@ export default function UsageInstructionsPage() {
                       <Text className="text-[16px]" strong style={{ color: "#cf1322" }}>
                         Red box:
                       </Text>
-                      <Text className="text-[16px]" style={{ color: "#cf1322", marginLeft: "4px" }}>Part number not recognized.</Text>
+                      <Text className="text-[16px] font-roboto" style={{ color: "#cf1322", marginLeft: "4px" }}>Part number not recognized.</Text>
                     </div>
                   }
                   type="error"
