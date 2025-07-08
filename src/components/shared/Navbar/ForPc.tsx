@@ -22,6 +22,8 @@ const navLinks = [
   { name: "Product Catalogue", href: "/" },
   { name: "Saved Quotes", href: "/saveOrder" },
   { name: "Order History", href: "/myOrder" },
+  { name: "Contact Us", href: "/contactUs" },
+ 
   // { name: "My Profile", href: "/myProfile" },
 ];
 

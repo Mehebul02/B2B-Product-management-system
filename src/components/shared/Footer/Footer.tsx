@@ -98,6 +98,10 @@ export default function Footer() {
                     <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[15px]  font-roboto font-[300] text-[#FFF]">
                       My Invoice
                     </Link>
+                    <Link href="/faq" style={{ color: 'white' }} className="block  leading-relaxed text-[15px]  font-roboto font-[300] text-[#FFF]">
+                      FAQ/ Help
+                    </Link>
+
                   </div>
                 </div>
               </Col>
