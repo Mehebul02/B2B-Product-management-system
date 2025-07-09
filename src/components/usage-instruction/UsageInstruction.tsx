@@ -13,6 +13,7 @@ export default function UsageInstructionsPage() {
       <div >
         <Space direction="vertical" size="large" style={{ width: "100%" }}>
           {/* Removable Notification Box */}
+          
        {showNotification && (
   <div
     style={{

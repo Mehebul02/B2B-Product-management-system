@@ -30,7 +30,7 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
         }}
       >
         <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px' }} className="font-roboto p-3 rounded-xl ">
-          Total: 882.** EUR ({dataSource.length} Rows) | Shipping Cost: 22.22 EUR
+         Total: 882.** EUR (20 Rows) | Shipping Cost: 22.22 EUR ({dataSource.length} Rows) | Order Total: 3,482 EUR (Exc. Vat)
         </Title>
 
         <p
