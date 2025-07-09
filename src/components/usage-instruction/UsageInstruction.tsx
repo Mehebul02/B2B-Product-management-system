@@ -118,8 +118,8 @@ export default function UsageInstructionsPage() {
                     Green box:
                     </Text>
                     <Text className="font-roboto text-[16px] " style={{ color: "#389e0d", marginLeft: "4px" }}>
-                    Valid rows, it means the software recognises the product and you have a personalized purchase
-                    price (you can send direct purchase order).
+                   Indicates that our system has successfully recognised this part number. You have access to current pricing and can proceed with adding this 
+item to your cart or requesting a quote. All product information is available and up-to-date.
                     </Text>
                   </div>
                   }
@@ -137,9 +137,7 @@ export default function UsageInstructionsPage() {
                         Orange box:
                       </Text>
                       <Text style={{ color: "#d46b08", marginLeft: "4px" }} className="font-roboto text-[16px]">
-                        Product is known by our software, but you have more choices of selection. Please click the cell
-                        of the highlighted product and select the product you want to be picked. Depending on your
-                        selection, you can have a predefined personalized price or not.
+                        Indicates that multiple product variants or specifications are available for this part number. Please click on the highlighted cell  to select the specific product variant you need. Once selected, pricing and availability will be displayed.
                       </Text>
                     </div>
                   }
@@ -156,7 +154,8 @@ export default function UsageInstructionsPage() {
                       <Text className="text-[16px]" strong style={{ color: "#cf1322" }}>
                         Red box:
                       </Text>
-                      <Text className="text-[16px] font-roboto" style={{ color: "#cf1322", marginLeft: "4px" }}>Part number not recognized.</Text>
+                      <Text className="text-[16px] font-roboto" style={{ color: "#cf1322", marginLeft: "4px" }}>Indicates that this part number is not currently in our system. This may be due to a typing error, discontinued product, or new item not yet in our 
+database. Please verify the part number or contact our sales team via the Request Quote button for assistance with alternative options.</Text>
                     </div>
                   }
                   type="error"
