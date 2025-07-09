@@ -4,7 +4,7 @@ import { DownloadOutlined, FileTextOutlined } from '@ant-design/icons';
 import { Button, Col, Row, Space, Typography } from 'antd';
 import Image from 'next/image';
 import { IoIosArrowDown } from 'react-icons/io';
-import { BsSend } from 'react-icons/bs';
+import { BsFillChatSquareQuoteFill, BsSend } from 'react-icons/bs';
 import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
 import { ProductRow } from '@/types';
@@ -60,11 +60,11 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                       </Text>
                       {/* Buttons in a horizontal row */}
                       <Space size={8}>
-                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto">
-                          XLS
+                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium">
+                          .XLS
                         </Button>
-                        <Button size="small" icon={<FileTextOutlined />} className="font-roboto">
-                          PDF
+                        <Button size="small" icon={<FileTextOutlined />} className="font-roboto font-medium">
+                          .PDF
                         </Button>
                       </Space>
                     </Space>
@@ -78,7 +78,7 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                       </Text>
                       <Button.Group size="small">
                         <Button
-                          className="font-roboto"
+                          className="font-roboto font-medium"
                           style={{
                             background: '#222934',
                             borderColor: '#00698C',
@@ -89,8 +89,8 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                         >
                           GBP
                         </Button>
-                        <Button className="font-roboto">EUR</Button>
-                        <Button className="font-roboto">USD</Button>
+                        <Button className="font-roboto font-medium">EUR</Button>
+                        <Button className="font-roboto font-medium">USD</Button>
                       </Button.Group>
                     </Space>
                   </Col>
@@ -124,6 +124,18 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                         }}
                       >
                         Add to Cart
+                      </Button>
+                      <Button
+                        className="!text-[17px] font-roboto p-2 px-4 h-[41px] border border-black"
+                        type="primary"
+                        icon={<BsFillChatSquareQuoteFill />}
+                        style={{
+                          background: '#ffff',
+                          fontWeight: '500',
+                          color: '#222934',
+                        }}
+                      >
+                       Save Quote
                       </Button>
                     </div>
                   </Col>
