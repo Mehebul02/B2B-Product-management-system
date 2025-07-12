@@ -1,6 +1,5 @@
 "use client"
 
-// import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { Input, Button } from "antd"
 import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons"
@@ -13,47 +12,42 @@ interface LoginFormData {
 }
 
 export default function LoginPage() {
-  // const [showPassword, setShowPassword] = useState(false)
-
   const {
     register,
     handleSubmit,
     formState: { errors },
     setValue,
-   
   } = useForm<LoginFormData>()
 
   const onSubmit = (data: LoginFormData) => {
     console.log("Login data:", data)
   }
 
-  // const emailValue = watch("email")
-  // const passwordValue = watch("password")
-
   return (
-    <div className="min-h-screen bg-gray-100  relative overflow-hidden">
-      {/* Diagonal background element */}
+    <div className="min-h-screen bg-[#f8f8f8] relative overflow-hidden font-sans">
+      {/* Diagonal Footer */}
       <div
-        className="absolute bottom-0 right-0 w-full h-80 bg-slate-700"
+        className="absolute bottom-0 w-full h-36 bg-[#1D232A] z-0"
         style={{
           clipPath: "polygon(0 100%, 100% 40%, 100% 100%)",
         }}
-      />
+      ></div>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
-        {/* Logo */}
-        <div className="mb-12">
-        <Image src={image1} alt="Company Logo" width={120} height={40} />
+        {/* Title and Logo */}
+        <div className="mb-4 text-center">
+          <h1 className="text-2xl font-bold text-[#001F5B] mb-2">MMCONNECT</h1>
+          <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 
-        {/* Login Form */}
-        <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-          <h1 className="text-2xl font-roboto font-semibold text-slate-700 text-center mb-8">Login</h1>
+        {/* Login Box */}
+        <div className="bg-[#1D232A] rounded-md shadow-xl p-8 w-full max-w-md">
+          <h2 className="text-white text-2xl font-semibold text-center mb-8">Login</h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {/* Email Field */}
+            {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
+              <label className="block text-sm font-medium text-white mb-2">Email</label>
               <Input
                 {...register("email", {
                   required: "Email is required",
@@ -67,17 +61,16 @@ export default function LoginPage() {
                 className="w-full"
                 style={{
                   borderRadius: "6px",
-                  borderColor: "#d1d5db",
                   fontSize: "14px",
                 }}
                 onChange={(e) => setValue("email", e.target.value)}
               />
-              {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email.message}</span>}
+              {errors.email && <span className="text-yellow-400 text-xs mt-1">{errors.email.message}</span>}
             </div>
 
-            {/* Password Field */}
+            {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Password</label>
+              <label className="block text-sm font-medium text-white mb-2">Password</label>
               <Input.Password
                 {...register("password", {
                   required: "Password is required",
@@ -88,20 +81,19 @@ export default function LoginPage() {
                 })}
                 placeholder="••••••••••••••••••"
                 size="large"
-                className="w-full"
                 iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
+                className="w-full"
                 style={{
                   borderRadius: "6px",
-                  borderColor: "#d1d5db",
                   fontSize: "14px",
                 }}
                 onChange={(e) => setValue("password", e.target.value)}
               />
-              {errors.password && <span className="text-red-500 text-xs mt-1">{errors.password.message}</span>}
+              {errors.password && <span className="text-yellow-400 text-xs mt-1">{errors.password.message}</span>}
 
-              {/* Forget Password Link */}
+              {/* Forgot Password */}
               <div className="text-right mt-2">
-                <a href="forgotPassword" className="text-red-500 text-sm hover:text-red-600 transition-colors">
+                <a href="forgotPassword" className="text-yellow-400 text-sm hover:underline">
                   Forget Password?
                 </a>
               </div>
@@ -112,28 +104,27 @@ export default function LoginPage() {
               type="primary"
               htmlType="submit"
               size="large"
-              className="w-full mt-6"
+              className="w-full mt-4"
               style={{
-                backgroundColor: "#374151",
-                borderColor: "#374151",
+                backgroundColor: "#FFD02C",
+                borderColor: "#FFD02C",
+                color: "#000",
                 borderRadius: "6px",
                 height: "48px",
                 fontSize: "16px",
-                fontWeight: "500",
+                fontWeight: "600",
               }}
             >
               Login Now
             </Button>
           </form>
 
-          {/* Register Link */}
-          <div className="text-center mt-8">
-            <span className="text-gray-600 text-sm">
-              {"Didn't have any account? "}
-              <a href="#" className="text-red-500 hover:text-red-600 transition-colors font-medium">
-                Register Now
-              </a>
-            </span>
+          {/* Register */}
+          <div className="text-center mt-8 text-sm text-white">
+            Didn’t have any account?{" "}
+            <a href="#" className="text-yellow-400 hover:underline">
+              Register Now
+            </a>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import AccountSettings from "@/components/accountSetting/AccountSettings"
 import CompanyBillingTab from "@/components/myProfile/CompanyDataTab"
 import MyDataTab from "@/components/myProfile/MyDataTab"
 import ShippingAddressesTab from "@/components/myProfile/ShippingAddressTab"
@@ -9,9 +10,12 @@ import { useState } from "react"
 
 
 const tabs = [
-  { key: "my-data", label: "My Data" },
-  { key: "company-billing", label: "Company Data Billing Information" },
+  { key: "my-data", label: "Company Information" },
+  { key: "company-billing", label: "Billing Information" },
   { key: "shipping-addresses", label: "Shipping Addresses" },
+  { key: "account-setting", label: "Account Settings" },
+  { key: "team-members", label: "Team Members" },
+ 
 ]
 
 export default function TabbedInterface() {
@@ -25,6 +29,8 @@ export default function TabbedInterface() {
         return <CompanyBillingTab />
       case "shipping-addresses":
         return <ShippingAddressesTab />
+      case "account-setting":
+        return <AccountSettings />
       default:
         return <MyDataTab />
     }
