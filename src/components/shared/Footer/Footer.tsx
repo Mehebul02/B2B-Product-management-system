@@ -71,6 +71,12 @@ export default function Footer() {
                         sales@mmengservices.co.uk,
                       </Link>
                     </div>
+                    <div>
+                      <Text style={{ color: '#FFD83C' }} className="block font-[400] font-roboto text-[18px]">Website:</Text>
+                      <Link href="www.mmengservices.co.uk "   target="_blank"  style={{ color: 'white' }} className="block    leading-relaxed text-[14px] space-y-3 font-roboto font-[300] text-[#FFF]">
+                        www.mmengservices.co.uk
+                      </Link>
+                    </div>
 
                     <div >
                       <Text style={{ color: '#FFD83C' }} className="block font-[400] font-roboto text-[18px]">Contact:</Text>
