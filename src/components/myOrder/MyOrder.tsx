@@ -1,8 +1,19 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+
 "use client"
 
 import { useState } from "react"
-import { Table, Select, DatePicker, Button, Pagination, Tag } from "antd"
-import { CalendarOutlined, FilterOutlined } from "@ant-design/icons"
+import { Table, Select, DatePicker, Button, Pagination, Tag, Tooltip } from "antd"
+import {
+  CalendarOutlined,
+  FilterOutlined,
+  PrinterOutlined,
+  FilePdfOutlined,
+  
+  FileTextOutlined,
+  MailOutlined,
+} from "@ant-design/icons"
 import type { ColumnsType } from "antd/es/table"
 import { useRouter } from "next/navigation"
 
@@ -17,367 +28,371 @@ interface DataType {
   poNumber: string
   total: string
   currency: string
+  location: string
 }
 
 const data: DataType[] = [
   {
     key: "1",
     number: 1,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "UK",
   },
   {
     key: "2",
     number: 2,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "Processing",
     date: "25 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
   {
     key: "3",
     number: 3,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "26 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
   {
     key: "4",
     number: 4,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "27 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "UK",
   },
   {
     key: "5",
     number: 5,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "Processing",
     date: "24 April, 2025",
     poNumber: "Purchase Order #P18420",
     total: "731.78",
     currency: "EUR",
+    location: "UK",
   },
   {
     key: "6",
     number: 6,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "UK",
   },
   {
     key: "7",
     number: 7,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "Processing",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
   {
     key: "8",
     number: 8,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
   {
     key: "9",
     number: 9,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "Completed",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
   {
     key: "10",
     number: 10,
-    id: "PC/RE/JI915011/2506",
+    id: "PC/RE/IJ915011/2506",
     status: "New",
     date: "24 April, 2025",
     poNumber: "P18473",
     total: "731.78",
     currency: "EUR",
+    location: "USA",
   },
 ]
 
 export default function MyOrder() {
-  const [selectedPeriod, setSelectedPeriod] = useState("")
+  const [selectedPeriod, setSelectedPeriod] = useState<string | undefined>(undefined) // ✅ Placeholder will show
   const [startDate, setStartDate] = useState(null)
   const [endDate, setEndDate] = useState(null)
+ const [referencePo, setReferencePo] = useState<string | undefined>(undefined)
+const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
+  const router = useRouter()
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case "New":
-        return "blue"
+        return "#3b82f6" // blue
       case "Processing":
-        return "orange"
+        return "#f59e0b" // orange
       case "Completed":
-        return "green"
+        return "#10b981" // green
       default:
-        return "default"
+        return "#6b7280" // gray
     }
   }
 
-// Import useRouter from next/navigation
-const router = useRouter()
+  const getStatusBgColor = (status: string) => {
+    switch (status) {
+      case "New":
+        return "#dbeafe" // blue background
+      case "Processing":
+        return "#fef3c7" // orange background
+      case "Completed":
+        return "#d1fae5" // green background
+      default:
+        return "#f3f4f6" // gray background
+    }
+  }
 
-const columns: ColumnsType<DataType> = [
+  const columns: ColumnsType<DataType> = [
     {
-        title: "#",
-        dataIndex: "number",
-        key: "number",
-        width: 50,
-        align: "center",
-        render: (text) => <span className="text-sm font-medium">{text}</span>,
+      title: "#",
+      dataIndex: "number",
+      key: "number",
+      align: "center",
+      width: 60,
     },
     {
-        title: "ID",
-        dataIndex: "id",
-        key: "id",
-        width: 160,
-        render: (text, record) => (
-            <a
-                href="#"
-                className="text-blue-600 text-sm hover:text-blue-800"
-                onClick={e => {
-                    e.preventDefault()
-                    router.push(`/OrderDetails/${record.key}`)
-                }}
-            >
-                {text}
-            </a>
-        ),
+      title: "Order ID",
+      dataIndex: "id",
+      key: "id",
+      render: (text, record) => (
+        <a
+          className="text-blue-600 hover:underline text-sm cursor-pointer"
+          onClick={() => router.push(`/orderDetails/${record.key}`)}
+        >
+          {text}
+        </a>
+      ),
     },
     {
-        title: "Status",
-        dataIndex: "status",
-        key: "status",
-        width: 120,
-        render: (status) => (
-            <Tag color={getStatusColor(status)} className="text-xs font-medium px-2 py-1">
-                {status}
-            </Tag>
-        ),
+      title: "Your PO Reference",
+      dataIndex: "poNumber",
+      key: "poNumber",
+      render: (text) => <span className="text-sm">{text}</span>,
     },
     {
-        title: "Date",
-        dataIndex: "date",
-        key: "date",
-        width: 140,
-        render: (text) => <span className="text-sm">{text}</span>,
+      title: "Order Date",
+      dataIndex: "date",
+      key: "date",
+      render: (text) => <span className="text-sm">{text}</span>,
     },
     {
-        title: "Po Number",
-        dataIndex: "poNumber",
-        key: "poNumber",
-        width: 180,
-        render: (text) => <span className="text-sm">{text}</span>,
+      title: "Status",
+      dataIndex: "status",
+      key: "status",
+      render: (status) => (
+        <Tag
+          color={getStatusColor(status)}
+          style={{
+            backgroundColor: getStatusBgColor(status),
+            color: getStatusColor(status),
+            border: `1px solid ${getStatusColor(status)}20`,
+            borderRadius: "6px",
+            fontWeight: 500,
+            fontSize: "12px",
+            padding: "4px 12px",
+          }}
+        >
+          {status}
+        </Tag>
+      ),
     },
     {
-        title: "Total",
-        dataIndex: "total",
-        key: "total",
-        width: 100,
-        align: "center",
-        render: (text) => <span className="text-sm font-medium">{text}</span>,
+      title: "Total Amount",
+      dataIndex: "total",
+      key: "total",
+      align: "center",
     },
     {
-        title: "Currency",
-        dataIndex: "currency",
-        key: "currency",
-        width: 100,
-        align: "center",
-        render: (text) => <span className="text-sm">{text}</span>,
+      title: "Currency",
+      dataIndex: "currency",
+      key: "currency",
+      align: "center",
     },
     {
-        title: "Action",
-        key: "action",
-        width: 100,
-        align: "center",
-        render: (_, record) => (
-            <a
-                href="#"
-                className="text-blue-600 text-sm hover:text-blue-800"
-                onClick={e => {
-                    e.preventDefault()
-                    router.push(`/orderDetails/${record.key}`)
-                }}
-            >
-                Details
-            </a>
-        ),
+      title: "Location",
+      dataIndex: "location",
+      key: "location",
+      align: "center",
     },
-]
+    {
+      title: "Action",
+      key: "action",
+      align: "center",
+      render: (_: any, record: DataType) => (
+        <div className="flex justify-center gap-1">
+          <Tooltip title="Print">
+            <PrinterOutlined className="text-blue-600 text-base cursor-pointer hover:text-blue-800 p-1" />
+          </Tooltip>
+          <Tooltip title="Download">
+            <FilePdfOutlined className="text-green-600 text-base cursor-pointer hover:text-green-800 p-1" />
+          </Tooltip>
+          {/* <Tooltip title="Verify">
+            <CheckCircleOutlined className="text-cyan-600 text-base cursor-pointer hover:text-cyan-800 p-1" />
+          </Tooltip> */}
+            <Tooltip title="Details">
+            <FileTextOutlined
+              className="text-blue-500 text-base cursor-pointer hover:text-blue-700 p-1"
+              onClick={() => router.push(`/orderDetails/${record.key}`)}
+            />
+            </Tooltip>
+          <Tooltip title="Send Email">
+            <MailOutlined className="text-red-500 text-base cursor-pointer hover:text-red-700 p-1" />
+          </Tooltip>
+        </div>
+      ),
+    },
+  ]
 
   return (
-    <>
-      <div className="min-h-screen bg-white p-6">
-        <div className="">
-          {/* Filter Section */}
-          <div className="bg-gray-200 rounded-lg p-10 shadow-2xl mt-10 mb-20">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <CalendarOutlined className="text-gray-600 text-base" />
-        <Select
-  placeholder="Choose a Period"
-  value={selectedPeriod}
-  onChange={setSelectedPeriod}
-  className="w-48 custom-select"
-  size="middle"
->
-  <Option value="this-week">This Week</Option>
-  <Option value="this-month">This Month</Option>
-  <Option value="last-month">Last Month</Option>
-  <Option value="this-quarter">This Quarter</Option>
-  <Option value="this-year">This Year</Option>
-</Select>
+    <div className=" min-h-screen p-6">
+      <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Orders</h1>
 
-              </div>
-
-              <div className="flex items-center gap-2">
-                <CalendarOutlined className="text-gray-600 text-base" />
-                <DatePicker
-                  placeholder="Start Date"
-                  value={startDate}
-                  onChange={setStartDate}
-                  className="w-48 custom-datepicker"
-                  size="middle"
-                />
-              </div>
-
-              <div className="flex items-center gap-2">
-                <CalendarOutlined className="text-gray-600 text-base" />
-                <DatePicker
-                  placeholder="End Date"
-                  value={endDate}
-                  onChange={setEndDate}
-                  className="w-48 custom-datepicker"
-                  size="middle"
-                />
-              </div>
-
-              <Button
-                type="primary"
-                icon={<FilterOutlined />}
-                shape="circle"
-                size="middle"
-                className="bg-gray-800 border-gray-800 hover:bg-gray-700 ml-4"
-              />
-            </div>
+      {/* Filter Section */}
+      <div className="bg-[#222934] max-w-5xl mx-auto p-6 rounded-xl shadow-lg mb-6">
+        <div className="flex flex-wrap gap-4 items-center mb-4">
+          <div className="flex items-center gap-2">
+            <CalendarOutlined className="text-white" />
+            <Select
+              placeholder={
+              <span style={{ color: "#222934" }}>Choose a Period</span>
+              }
+              value={selectedPeriod}
+              onChange={setSelectedPeriod}
+              className="w-48 "
+              style={{ width: 250 }}
+            >
+              <Option value="this-week">This Week</Option>
+              <Option value="this-month">This Month</Option>
+              <Option value="last-month">Last Month</Option>
+              <Option value="this-quarter">This Quarter</Option>
+              <Option value="this-year">This Year</Option>
+            </Select>
           </div>
 
-          {/* Data Table */}
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-            <Table columns={columns} dataSource={data} pagination={false} className="custom-data-table" size="middle" />
-
-            {/* Pagination */}
-            <div className="flex justify-center py-4 bg-white border-t border-gray-100">
-              <Pagination
-                current={1}
-                total={50}
-                pageSize={10}
-                showSizeChanger={false}
-                size="default"
-                className="custom-pagination"
-              />
-            </div>
+          <div className="flex items-center gap-2">
+            <CalendarOutlined className="text-white" />
+            <DatePicker placeholder="Start Date" value={startDate} onChange={setStartDate} style={{ width: 250 }} />
           </div>
+
+          <div className="flex items-center gap-2">
+            <CalendarOutlined className="text-white" />
+            <DatePicker placeholder="End Date" value={endDate} onChange={setEndDate} style={{ width: 250 }} />
+          </div>
+
+          <Button
+            icon={<FilterOutlined />}
+            shape="circle"
+            className="bg-yellow-400 border-yellow-400 text-black hover:bg-yellow-500 hover:border-yellow-500"
+            size="large"
+          />
+        </div>
+
+        {/* Second Filter Row */}
+        <div className="flex flex-wrap gap-4 pl-6 items-center">
+          <Select placeholder="Reference PO" value={referencePo} onChange={setReferencePo} style={{ width: 250 }}>
+            <Option value="P18473">P18473</Option>
+            <Option value="P18420">P18420</Option>
+          </Select>
+
+          <Select placeholder="PO number" value={poNumber} onChange={setPoNumber} style={{ width: 250 }}>
+            <Option value="2506">2506</Option>
+            <Option value="2507">2507</Option>
+          </Select>
         </div>
       </div>
 
+      {/* Table Section */}
+      <h2 className="text-lg font-semibold mb-4 text-gray-800">Order History</h2>
+      <Table
+        columns={columns}
+        dataSource={data}
+        pagination={false}
+        className="bg-white rounded-lg shadow-sm"
+        style={{
+          borderRadius: "8px",
+          overflow: "hidden",
+        }}
+        components={{
+          header: {
+            cell: (props: any) => (
+              <th
+                {...props}
+                style={{
+                  ...props.style,
+                  backgroundColor: "#222934",
+                  color: "white",
+                  fontWeight: 500,
+                  borderBottom: "1px solid #475569",
+                }}
+              />
+            ),
+          },
+        }}
+      />
+
+      {/* Pagination */}
+      <div className="flex justify-center mt-6">
+        <Pagination
+          current={1}
+          total={50}
+          pageSize={10}
+          showSizeChanger={false}
+          showQuickJumper={false}
+          className="custom-pagination"
+        />
+      </div>
+
       <style jsx global>{`
-        .custom-data-table .ant-table-thead > tr > th {
-          background-color: #374151 !important;
-          color: white !important;
-          font-weight: 500 !important;
-          font-size: 14px !important;
-          padding: 16px 12px !important;
-          border: none !important;
-        }
-        
-        .custom-data-table .ant-table-tbody > tr > td {
-          padding: 12px !important;
-          font-size: 13px !important;
-          border-bottom: 1px solid #f0f0f0 !important;
-          vertical-align: middle !important;
-        }
-        
-        .custom-data-table .ant-table-tbody > tr:nth-child(even) {
-          background-color: #fafafa !important;
-        }
-        
-        .custom-data-table .ant-table-tbody > tr:hover > td {
-          background-color: #f0f9ff !important;
-        }
-        
-        .custom-select .ant-select-selector,
-        .custom-datepicker .ant-picker {
-          height: 36px !important;
-          font-size: 14px !important;
-          background-color: white !important;
-          border: 1px solid #d1d5db !important;
-          border-radius: 6px !important;
-        }
-        
-        .custom-select .ant-select-selection-placeholder,
-        .custom-datepicker .ant-picker-input > input::placeholder {
-          font-size: 14px !important;
-          color: #6b7280 !important;
-        }
-        
-        .custom-select .ant-select-selection-placeholder {
-          line-height: 34px !important;
-        }
-        
-        .custom-pagination .ant-pagination-item {
-          border: 1px solid #d1d5db !important;
-          font-size: 14px !important;
-          min-width: 32px !important;
-          height: 32px !important;
-          line-height: 30px !important;
-          margin: 0 4px !important;
-        }
-        
         .custom-pagination .ant-pagination-item-active {
-          background-color: #1f2937 !important;
-          border-color: #1f2937 !important;
+          background-color: #334155;
+          border-color: #334155;
         }
-        
         .custom-pagination .ant-pagination-item-active a {
-          color: white !important;
+          color: white;
         }
-        
-        .custom-pagination .ant-pagination-prev,
-        .custom-pagination .ant-pagination-next {
-          font-size: 14px !important;
-          min-width: 32px !important;
-          height: 32px !important;
-          line-height: 30px !important;
-          margin: 0 4px !important;
+        .custom-pagination .ant-pagination-item:hover {
+          border-color: #334155;
+        }
+        .custom-pagination .ant-pagination-item:hover a {
+          color: #334155;
         }
       `}</style>
-    </>
+    </div>
   )
 }
