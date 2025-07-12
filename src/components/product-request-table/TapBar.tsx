@@ -3,7 +3,7 @@ import { union } from '@/assets';
 import { DownloadOutlined, FileTextOutlined } from '@ant-design/icons';
 import { Button, Col, Row, Space, Typography } from 'antd';
 import Image from 'next/image';
-import { IoIosArrowDown } from 'react-icons/io';
+
 import { BsFillChatSquareQuoteFill, BsSend } from 'react-icons/bs';
 import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
@@ -155,9 +155,31 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                 flexWrap: 'wrap',
               }}
             >
-              <Button
+              
+            <div>
+
+              <h1 className='text-[16px] text-[#222934] font-roboto font-medium'>Short By</h1>
+
+              <div className='flex gap-4'>
+                  <Button
                 type="text"
                 className="font-roboto"
+                style={{
+                  color: '#ffff',
+                  background:'#222934',
+                  fontSize: '16px',
+                  fontWeight: 'medium',
+                  padding: '4px 20px',
+                  height: 'auto',
+                  border: '1px solid #00698C',
+                }}
+              >
+                Price
+               
+              </Button>
+                  <Button
+                type="text"
+                className="font-roboto font-medium"
                 style={{
                   color: '#222934',
                   fontSize: '16px',
@@ -167,11 +189,11 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
                   border: '1px solid #00698C',
                 }}
               >
-                Sort by Price
-                <IoIosArrowDown />
+                Lead Time
+               
               </Button>
-
-              <Button
+              {/* 2nd  */}
+               <Button
                 danger
                 type="text"
                 className="font-roboto"
@@ -200,6 +222,10 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
               >
                 Clear All Rows
               </Button>
+              </div>
+            </div>
+
+             
             </Col>
           </Row>
         </div>

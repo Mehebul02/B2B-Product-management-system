@@ -127,7 +127,7 @@ export default function Footer() {
             <h1 className="text-[16px] font-roboto text-gray-300">© 2025 MM Engineering Services. All rights reserved.</h1>
             <ul className="flex space-x-4 text-[16px] font-roboto text-gray-300 ">
               <li className="cursor-pointer hover:text-[#FFD83C]">Terms & Conditions</li>
-              <li className="cursor-pointer hover:text-[#FFD83C]">Reports</li>
+              <li className="cursor-pointer hover:text-[#FFD83C]">(NDA)</li>
               <li className="cursor-pointer hover:text-[#FFD83C]">Privacy & Policy </li>
             </ul>
           </div>
