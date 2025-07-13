@@ -6,6 +6,7 @@ import MyDataTab from "@/components/myProfile/MyDataTab"
 import ShippingAddressesTab from "@/components/myProfile/ShippingAddressTab"
 import TabBar from "@/components/myProfile/Tabbar"
 import Container from "@/components/shared/Container"
+import TeamMembers from "@/components/teamMembers/TeamMembers"
 import { useState } from "react"
 
 
@@ -31,6 +32,8 @@ export default function TabbedInterface() {
         return <ShippingAddressesTab />
       case "account-setting":
         return <AccountSettings />
+        case "team-members":
+          return <TeamMembers />
       default:
         return <MyDataTab />
     }

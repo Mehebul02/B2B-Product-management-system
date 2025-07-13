@@ -1,43 +1,27 @@
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-
 "use client"
 
+import { useState } from "react"
 import { useForm, Controller } from "react-hook-form"
-import {
-  Typography,
-  Input,
-  Button,
-  Form,
-  Select,
-  message,
-} from "antd"
+import { Eye, EyeOff } from "lucide-react"
 
-const { Title } = Typography
-const { Option } = Select
-
-// ✅ Define form data interfaces
-interface PasswordFormData {
+type PasswordFormInputs = {
   currentPassword: string
   newPassword: string
   confirmNewPassword: string
 }
 
-interface PreferencesFormData {
+type PreferencesFormInputs = {
   defaultCurrency: string
 }
 
-export default function AccountSettings() {
-  const [formPassword] = Form.useForm()
-  const [formPreferences] = Form.useForm()
-
-  // ✅ useForm with typed generic
+export default function AccountSettingsPage() {
   const {
     control: passwordControl,
     handleSubmit: handlePasswordSubmit,
     formState: { errors: passwordErrors },
     reset: resetPasswordForm,
     watch,
-  } = useForm<PasswordFormData>({
+  } = useForm<PasswordFormInputs>({
     defaultValues: {
       currentPassword: "",
       newPassword: "",
@@ -51,137 +35,192 @@ export default function AccountSettings() {
     control: preferencesControl,
     handleSubmit: handlePreferencesSubmit,
     formState: { errors: preferencesErrors },
-  } = useForm<PreferencesFormData>({
+  } = useForm<PreferencesFormInputs>({
     defaultValues: {
       defaultCurrency: "USD",
     },
   })
 
-  // ✅ Type-safe handlers
-  const onSubmitPassword = (data: PasswordFormData) => {
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false)
+  const [showNewPassword, setShowNewPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+
+  const onSubmitPassword = (data: PasswordFormInputs) => {
     console.log("Password Change Data:", data)
-    message.success("Password changed successfully!")
+    alert("Password change submitted successfully!")
     resetPasswordForm()
   }
 
-  const onSubmitPreferences = (data: PreferencesFormData) => {
+  const onSubmitPreferences = (data: PreferencesFormInputs) => {
     console.log("Preferences Data:", data)
-    message.success("Preferences updated successfully!")
+    alert("Preferences updated successfully!")
   }
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#fff", padding: "40px 20px" }}>
-      <div style={{ maxWidth: 600, margin: "0 auto" }}>
-        <Title level={2} style={{ textAlign: "center", marginBottom: 40 }}>
-          Account Settings
-        </Title>
+    <div className="min-h-screen  ">
+      <div className="max-w-6xl mx-auto bg-white p-8 rounded-xl shadow-md">
+        <h1 className="text-3xl font-bold text-center mb-10">Account Settings</h1>
 
         {/* Password & Security Section */}
-        <div style={{ marginBottom: 60 }}>
-          <Title level={4}>• Password & Security</Title>
-          <Form form={formPassword} layout="vertical" onFinish={handlePasswordSubmit(onSubmitPassword)}>
-            <Form.Item>
-              <Controller
-                name="currentPassword"
-                control={passwordControl}
-                rules={{ required: "Current password is required" }}
-                render={({ field }) => (
-                  <Form.Item
-                    label="Current Password"
-                    validateStatus={passwordErrors.currentPassword ? "error" : ""}
-                    help={passwordErrors.currentPassword?.message}
-                  >
-                    <Input.Password placeholder="Current Password*" {...field} />
-                  </Form.Item>
-                )}
-              />
-            </Form.Item>
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold mb-6 flex items-center">
+            <span className="mr-2 text-2xl">•</span> Password & Security
+          </h2>
+          <form onSubmit={handlePasswordSubmit(onSubmitPassword)} className="space-y-6">
 
-            <Form.Item>
-              <Controller
-                name="newPassword"
-                control={passwordControl}
-                rules={{
-                  required: "New password is required",
-                  minLength: {
-                    value: 8,
-                    message: "New password must be at least 8 characters",
-                  },
-                }}
-                render={({ field }) => (
-                  <Form.Item
-                    label="New Password"
-                    validateStatus={passwordErrors.newPassword ? "error" : ""}
-                    help={passwordErrors.newPassword?.message}
-                  >
-                    <Input.Password placeholder="New Password*" {...field} />
-                  </Form.Item>
-                )}
-              />
-            </Form.Item>
+            {/* Current Password */}
+            <div>
+              <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-700">
+                Current Password*
+              </label>
+              <div className="relative mt-1">
+                <Controller
+                  name="currentPassword"
+                  control={passwordControl}
+                  rules={{ required: "Current password is required" }}
+                  render={({ field }) => (
+                    <input
+                      id="currentPassword"
+                      type={showCurrentPassword ? "text" : "password"}
+                      className="w-full border-b border-gray-300 focus:outline-none focus:border-blue-600 py-2 pr-10"
+                      placeholder="Enter current password"
+                      {...field}
+                    />
+                  )}
+                />
+                <button
+                  type="button"
+                  className="absolute right-2 top-2 text-gray-500"
+                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                >
+                  {showCurrentPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {passwordErrors.currentPassword && (
+                <p className="text-red-500 text-sm mt-1">{passwordErrors.currentPassword.message}</p>
+              )}
+            </div>
 
-            <Form.Item>
-              <Controller
-                name="confirmNewPassword"
-                control={passwordControl}
-                rules={{
-                  required: "Confirm new password is required",
-                  validate: (value) =>
-                    value === newPassword || "Passwords do not match",
-                }}
-                render={({ field }) => (
-                  <Form.Item
-                    label="Confirm New Password"
-                    validateStatus={passwordErrors.confirmNewPassword ? "error" : ""}
-                    help={passwordErrors.confirmNewPassword?.message}
-                  >
-                    <Input.Password placeholder="Confirm New Password*" {...field} />
-                  </Form.Item>
-                )}
-              />
-            </Form.Item>
+            {/* New Password */}
+            <div>
+              <label htmlFor="newPassword" className="block text-sm font-medium text-gray-700">
+                New Password*
+              </label>
+              <div className="relative mt-1">
+                <Controller
+                  name="newPassword"
+                  control={passwordControl}
+                  rules={{
+                    required: "New password is required",
+                    minLength: {
+                      value: 8,
+                      message: "New password must be at least 8 characters",
+                    },
+                  }}
+                  render={({ field }) => (
+                    <input
+                      id="newPassword"
+                      type={showNewPassword ? "text" : "password"}
+                      className="w-full border-b border-gray-300 focus:outline-none focus:border-blue-600 py-2 pr-10"
+                      placeholder="Enter new password"
+                      {...field}
+                    />
+                  )}
+                />
+                <button
+                  type="button"
+                  className="absolute right-2 top-2 text-gray-500"
+                  onClick={() => setShowNewPassword(!showNewPassword)}
+                >
+                  {showNewPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {passwordErrors.newPassword && (
+                <p className="text-red-500 text-sm mt-1">{passwordErrors.newPassword.message}</p>
+              )}
+            </div>
 
-            <Form.Item>
-              <Button type="primary" htmlType="submit">
-                Change Password
-              </Button>
-            </Form.Item>
-          </Form>
+            {/* Confirm Password */}
+            <div>
+              <label htmlFor="confirmNewPassword" className="block text-sm font-medium text-gray-700">
+                Confirm New Password*
+              </label>
+              <div className="relative mt-1">
+                <Controller
+                  name="confirmNewPassword"
+                  control={passwordControl}
+                  rules={{
+                    required: "Please confirm your new password",
+                    validate: (value) =>
+                      value === newPassword || "Passwords do not match",
+                  }}
+                  render={({ field }) => (
+                    <input
+                      id="confirmNewPassword"
+                      type={showConfirmPassword ? "text" : "password"}
+                      className="w-full border-b border-gray-300 focus:outline-none focus:border-blue-600 py-2 pr-10"
+                      placeholder="Confirm new password"
+                      {...field}
+                    />
+                  )}
+                />
+                <button
+                  type="button"
+                  className="absolute right-2 top-2 text-gray-500"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                >
+                  {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {passwordErrors.confirmNewPassword && (
+                <p className="text-red-500 text-sm mt-1">{passwordErrors.confirmNewPassword.message}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="bg-black text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+            >
+              Change Password
+            </button>
+          </form>
         </div>
 
         {/* Portal Preferences Section */}
         <div>
-          <Title level={4}>• Portal Preferences</Title>
-          <Form form={formPreferences} layout="vertical" onFinish={handlePreferencesSubmit(onSubmitPreferences)}>
-            <Form.Item>
+          <h2 className="text-xl font-semibold mb-6 flex items-center">
+            <span className="mr-2 text-2xl">•</span> Portal Preferences
+          </h2>
+          <form onSubmit={handlePreferencesSubmit(onSubmitPreferences)} className="space-y-6">
+            <div>
+              <label htmlFor="defaultCurrency" className="block text-sm font-medium text-gray-700">
+                Default Currency
+              </label>
               <Controller
                 name="defaultCurrency"
                 control={preferencesControl}
-                rules={{ required: "Default currency is required" }}
+                rules={{ required: "Currency selection is required" }}
                 render={({ field }) => (
-                  <Form.Item
-                    label="Default Currency"
-                    validateStatus={preferencesErrors.defaultCurrency ? "error" : ""}
-                    help={preferencesErrors.defaultCurrency?.message}
+                  <select
+                    id="defaultCurrency"
+                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    {...field}
+                    onChange={(e) => {
+                      field.onChange(e.target.value)
+                      handlePreferencesSubmit(onSubmitPreferences)()
+                    }}
                   >
-                    <Select
-                      defaultValue={field.value}
-                      onChange={(value) => {
-                        field.onChange(value)
-                        handlePreferencesSubmit(onSubmitPreferences)()
-                      }}
-                      style={{ width: 240 }}
-                    >
-                      <Option value="USD">USD</Option>
-                      <Option value="EUR">EUR</Option>
-                      <Option value="GBP">GBP</Option>
-                      {/* Add more currencies if needed */}
-                    </Select>
-                  </Form.Item>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                  </select>
                 )}
               />
-            </Form.Item>
-          </Form>
+              {preferencesErrors.defaultCurrency && (
+                <p className="text-red-500 text-sm mt-1">{preferencesErrors.defaultCurrency.message}</p>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </div>

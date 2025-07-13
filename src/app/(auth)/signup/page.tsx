@@ -1,208 +1,123 @@
 "use client"
 
-// import { useState } from "react"
-import { useForm } from "react-hook-form"
+import React from "react"
+import { useForm, Controller } from "react-hook-form"
+import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
 import { Input, Button } from "antd"
-import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons"
 
-interface RegisterFormData {
+interface FormData {
   name: string
   email: string
-  phoneNumber: string
-  password: string
-  confirmPassword: string
+  phone: string
 }
 
-export default function RegisterPage() {
-  // const [showPassword, setShowPassword] = useState(false)
-  // const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-
+const BusinessRegistration: React.FC = () => {
   const {
-    register,
+    control,
     handleSubmit,
     formState: { errors },
-    setValue,
-    watch,
-  } = useForm<RegisterFormData>()
+  } = useForm<FormData>()
 
-  const password = watch("password")
-
-  const onSubmit = (data: RegisterFormData) => {
-    console.log("Register data:", data)
+  const onSubmit = (data: FormData) => {
+    console.log(data)
+    alert("Form submitted successfully!")
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 relative overflow-hidden">
-      {/* Diagonal background element */}
-      <div
-        className="absolute bottom-0 right-0 w-full h-64 bg-slate-700"
-        style={{
-          clipPath: "polygon(0 100%, 100% 40%, 100% 100%)",
-        }}
-      />
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center relative overflow-hidden">
+      {/* Top Logo */}
+      <div className="text-center mb-6">
+        <h1 className="text-xl font-bold text-blue-900 tracking-wide">MMCONNECT</h1>
+        <img src={logo.src} alt="Engineering Logo" className="mx-auto h-12 mt-2" />
+      </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8">
-        {/* Logo */}
-        <div className="mb-8">
-         
-        </div>
+      {/* Form Container */}
+      <div className="bg-[#151B25] rounded-lg p-8 sm:p-10 w-full max-w-md shadow-lg z-10">
+        <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-2">
+          Business Account Registration
+        </h2>
+        <p className="text-gray-400 text-sm text-center mb-6">
+          Register for exclusive B2B access to our pricing portal, technical resources, and dedicated support.
+        </p>
 
-        {/* Registration Form */}
-        <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-          <h1 className="text-2xl font-semibold text-slate-700 text-center mb-8">Create Account</h1>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div>
+            <label className="text-white font-semibold text-sm">Personal Info</label>
+          </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-            {/* Name Field */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Name</label>
-              <Input
-                {...register("name", {
-                  required: "Name is required",
-                  minLength: {
-                    value: 2,
-                    message: "Name must be at least 2 characters",
-                  },
-                })}
-                placeholder="Your name"
-                size="large"
-                className="w-full"
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
-                }}
-                onChange={(e) => setValue("name", e.target.value)}
-              />
-              {errors.name && <span className="text-red-500 text-xs mt-1">{errors.name.message}</span>}
-            </div>
-
-            {/* Email Field */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-              <Input
-                {...register("email", {
-                  required: "Email is required",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "Invalid email address",
-                  },
-                })}
-                placeholder="Enter your email"
-                size="large"
-                className="w-full"
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
-                }}
-                onChange={(e) => setValue("email", e.target.value)}
-              />
-              {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email.message}</span>}
-            </div>
-
-            {/* Phone Number Field */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Phone Number</label>
-              <Input
-                {...register("phoneNumber", {
-                  required: "Phone number is required",
-                  pattern: {
-                    value: /^[0-9+\-\s()]+$/,
-                    message: "Invalid phone number format",
-                  },
-                })}
-                placeholder="Enter number"
-                size="large"
-                className="w-full"
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
-                }}
-                onChange={(e) => setValue("phoneNumber", e.target.value)}
-              />
-              {errors.phoneNumber && <span className="text-red-500 text-xs mt-1">{errors.phoneNumber.message}</span>}
-            </div>
-
-            {/* Password Field */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Password</label>
-              <Input.Password
-                {...register("password", {
-                  required: "Password is required",
-                  minLength: {
-                    value: 6,
-                    message: "Password must be at least 6 characters",
-                  },
-                })}
-                placeholder="••••••••••••"
-                size="large"
-                className="w-full"
-                iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
-                }}
-                onChange={(e) => setValue("password", e.target.value)}
-              />
-              {errors.password && <span className="text-red-500 text-xs mt-1">{errors.password.message}</span>}
-            </div>
-
-            {/* Confirm Password Field */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
-              <Input.Password
-                {...register("confirmPassword", {
-                  required: "Please confirm your password",
-                  validate: (value) => value === password || "Passwords do not match",
-                })}
-                placeholder="Confirm password"
-                size="large"
-                className="w-full"
-                iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
-                }}
-                onChange={(e) => setValue("confirmPassword", e.target.value)}
-              />
-              {errors.confirmPassword && (
-                <span className="text-red-500 text-xs mt-1">{errors.confirmPassword.message}</span>
+          {/* Name */}
+          <div>
+            <label className="text-white text-sm">Name</label>
+            <Controller
+              name="name"
+              control={control}
+              rules={{ required: "Name is required" }}
+              render={({ field }) => (
+                <Input {...field} placeholder="Your name" className="mt-1 rounded-md" />
               )}
-            </div>
+            />
+            {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+          </div>
 
-            {/* Register Button */}
-            <Button
-              type="primary"
-              htmlType="submit"
-              size="large"
-              className="w-full mt-6"
-              style={{
-                backgroundColor: "#374151",
-                borderColor: "#374151",
-                borderRadius: "6px",
-                height: "48px",
-                fontSize: "16px",
-                fontWeight: "500",
+          {/* Email */}
+          <div>
+            <label className="text-white text-sm">Email</label>
+            <Controller
+              name="email"
+              control={control}
+              rules={{
+                required: "Email is required",
+                pattern: {
+                  value: /^\S+@\S+$/i,
+                  message: "Invalid email address",
+                },
               }}
-            >
-              Register Now
-            </Button>
-          </form>
+              render={({ field }) => (
+                <Input {...field} placeholder="Enter your email" className="mt-1 rounded-md" />
+              )}
+            />
+            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+          </div>
+
+          {/* Phone Number */}
+          <div>
+            <label className="text-white text-sm">Phone Number</label>
+            <Controller
+              name="phone"
+              control={control}
+              rules={{
+                required: "Phone number is required",
+              }}
+              render={({ field }) => (
+                <Input {...field} placeholder="Enter number" className="mt-1 rounded-md" />
+              )}
+            />
+            {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
+          </div>
+
+          {/* Submit Button */}
+          <Button
+            htmlType="submit"
+            className="bg-yellow-400 hover:bg-yellow-500 w-full font-semibold text-black mt-4"
+            size="large"
+          >
+            Continue
+          </Button>
 
           {/* Login Link */}
-          <div className="text-center mt-8">
-            <span className="text-gray-600 text-sm">
-              {"Already have an account? "}
-              <a href="/login" className="text-red-500 hover:text-red-600 transition-colors font-medium">
-                Login Now
-              </a>
-            </span>
-          </div>
-        </div>
+          <p className="text-center text-sm text-white mt-3">
+            Already have an account?{" "}
+            <a href="/login" className="text-yellow-400 font-medium">
+              Login Now
+            </a>
+          </p>
+        </form>
       </div>
+
+      {/* Bottom Background Shape */}
+      <div className="absolute bottom-0 left-0 w-full h-32 bg-[#151B25] -rotate-2 origin-bottom-right z-0"></div>
     </div>
   )
 }
+
+export default BusinessRegistration
