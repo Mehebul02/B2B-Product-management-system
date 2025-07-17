@@ -1,0 +1,35 @@
+/* styles/table-style.css */
+
+.ant-table-thead > tr > th {
+  background-color: #000000 !important;
+  color: white !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid #475569 !important;
+}
+
+.ant-table-thead > tr > th::before {
+  display: none !important;
+  font-family: "roboto" !important;
+}
+
+.ant-table-tbody > tr > td {
+  background-color: #f9fafb !important;
+  color: black !important;
+}
+
+
+
+.ant-pagination {
+  margin-top: 16px !important;
+  margin-bottom: 16px !important;
+  color: black;
+}
+
+.ant-table-container {
+  border-radius: 0 !important;
+  color: black !important;
+}
+
+.ant-table {
+  border-radius: 0 !important;
+}

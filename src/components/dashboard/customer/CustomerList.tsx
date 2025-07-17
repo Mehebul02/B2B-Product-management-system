@@ -1,133 +1,139 @@
-"use client";
+"use client"
+import { useState } from "react"
+import { Table, Input, Button, Dropdown, type MenuProps } from "antd"
+import { SearchOutlined, PlusOutlined, MoreOutlined } from "@ant-design/icons"
+import type { ColumnsType } from "antd/es/table"
+import AddCustomerForm from "./AddCustomer"
+import "../../dashboard/table-style.css"
+const { Search } = Input
 
-import React, { useState } from "react";
-import { Input, Table } from "antd";
-import type { ColumnsType } from "antd/es/table";
-
-const { Search } = Input;
-
+// Customer interface and sample data
 interface Customer {
   key: string;
   name: string;
   email: string;
   country: string;
   address: string;
+  shippingCost: number;
   phone: string;
 }
 
-// Sample data
-const customerData: Customer[] = [
+const customers: Customer[] = [
   {
     key: "1",
-    name: "Agib",
-    email: "contact@techsolutions.com",
-    country: "Bangladesh",
-    address: "13/D RND Banasree, Dhaka",
-    phone: "+126546544",
+    name: "John Doe",
+    email: "john@example.com",
+    country: "USA",
+    address: "123 Main St, New York",
+    shippingCost: 50,
+    phone: "123-456-7890",
   },
   {
     key: "2",
-    name: "Seam",
-    email: "info@globalretailers.com",
+    name: "Jane Smith",
+    email: "jane@example.com",
     country: "Canada",
-    address: "Province, Postal Code",
-    phone: "+126546544",
+    address: "456 Maple Ave, Toronto",
+    shippingCost: 60,
+    phone: "987-654-3210",
   },
-  {
-    key: "3",
-    name: "Mahmud",
-    email: "support@innovativedesigns.com",
-    country: "Germany",
-    address: "Hauptstraße 25 10115 Berlin Germany",
-    phone: "+126546544",
-  },
-  {
-    key: "4",
-    name: "Zisan",
-    email: "sales@ecofriendlyproducts.com",
-    country: "Australia",
-    address: "101 Queen Street Melbourne, VIC 3000 Australia",
-    phone: "+126546544",
-  },
-  {
-    key: "5",
-    name: "Anik",
-    email: "service@luxurygoods.com",
-    country: "USA",
-    address: "1234 Elm Street Springfield, IL 62701 United States",
-    phone: "+126546544",
-  },
+  // Add more sample customers as needed
 ];
 
-// Table columns
-const columns: ColumnsType<Customer> = [
-  {
-    title: "Customer Name",
-    dataIndex: "name",
-    key: "name",
-  },
-  {
-    title: "Email",
-    dataIndex: "email",
-    key: "email",
-  },
-  {
-    title: "Country",
-    dataIndex: "country",
-    key: "country",
-  },
-  {
-    title: "Address",
-    dataIndex: "address",
-    key: "address",
-  },
-  {
-    title: "Phone Number",
-    dataIndex: "phone",
-    key: "phone",
-  },
-];
+export default function CustomerList() {
+  const [searchTerm, setSearchTerm] = useState("")
+  const [filteredData, setFilteredData] = useState<Customer[]>(customers)
+  const [showModal, setShowModal] = useState(false) // 👈 modal control
+console.log(searchTerm);
+  const handleSearch = (value: string) => {
+    setSearchTerm(value)
+    const filtered = customers.filter(
+      (customer) =>
+        customer.name.toLowerCase().includes(value.toLowerCase()) ||
+        customer.email.toLowerCase().includes(value.toLowerCase()) ||
+        customer.country.toLowerCase().includes(value.toLowerCase()),
+    )
+    setFilteredData(filtered)
+  }
 
-const CustomerList: React.FC = () => {
-  const [searchTerm, setSearchTerm] = useState("");
+  const getActionItems = (record: Customer): MenuProps["items"] => [
+    {
+      key: "1",
+      label: "View Details",
+      onClick: () => console.log("View Details", record.name),
+    },
+    {
+      key: "2",
+      label: "Add Shipping Cost",
+      onClick: () => console.log("Add Shipping Cost", record.name),
+    },
+    {
+      key: "3",
+      label: "Add Profit Margin",
+      onClick: () => console.log("Add Profit Margin", record.name),
+    },
+  ]
 
-  const filteredData = customerData.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const columns: ColumnsType<Customer> = [
+    { title: "Customer Name", dataIndex: "name", key: "name" },
+    { title: "Email", dataIndex: "email", key: "email" },
+    { title: "Country", dataIndex: "country", key: "country" },
+    { title: "Address", dataIndex: "address", key: "address" },
+    { title: "Shipping Cost", dataIndex: "shippingCost", key: "shippingCost" },
+    { title: "Phone", dataIndex: "phone", key: "phone" },
+    {
+      title: "Action",
+      key: "action",
+      render: (_, record) => (
+        <Dropdown menu={{ items: getActionItems(record) }} trigger={["click"]}>
+          <Button icon={<MoreOutlined />} />
+        </Dropdown>
+      ),
+    },
+  ]
 
   return (
-    <div className="p-2 rounded-xl">
-      <div className="flex justify-between items-center mb-4 gap-2 flex-wrap">
-        <Search
-          placeholder="Search customers"
-          allowClear
-          onSearch={(value) => setSearchTerm(value)}
-          className="max-w-sm w-full"
-          size="middle"
+    <div style={{ padding: "24px", backgroundColor: "#f5f5f5", minHeight: "100vh" }}>
+      <div style={{ backgroundColor: "white", borderRadius: "8px", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+        {/* Header */}
+        <div
+          style={{
+            padding: "16px",
+            borderBottom: "1px solid #f0f0f0",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Search
+            placeholder="Search Customer"
+            allowClear
+            style={{ width: 300 }}
+            prefix={<SearchOutlined />}
+            onSearch={handleSearch}
+            onChange={(e) => handleSearch(e.target.value)}
+          />
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => setShowModal(true)}
+            style={{ backgroundColor: "#fadb14", color: "#000", fontWeight: 500 }}
+          >
+            Add Customer
+          </Button>
+        </div>
+
+        {/* Table */}
+        <Table
+          columns={columns}
+          dataSource={filteredData}
+          pagination={{ position: ["bottomCenter"], defaultPageSize: 10 }}
+          scroll={{ x: "max-content" }}
         />
-        {/* <Button className="border border-gray-300 px-5 py-1 rounded-md">
-          Add Customer
-        </Button> */}
       </div>
 
-      <Table
-        columns={columns}
-        dataSource={filteredData}
-        pagination={{
-          pageSize: 5,
-          showSizeChanger: false,
-          itemRender: (_, type, originalElement) => {
-            if (type === "prev") return <span className="px-2">&#8592;</span>;
-            if (type === "next") return <span className="px-2">&#8594;</span>;
-            return originalElement;
-          },
-        }}
-        bordered={false}
-        rowClassName={() => "bg-white"}
-        className="rounded-xl overflow-hidden custom-table-header"
-      />
+      {/* Modal with form */}
+      <AddCustomerForm open={showModal} onClose={() => setShowModal(false)} />
     </div>
-  );
-};
-
-export default CustomerList;
+  )
+}

@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Button, Table, Image } from "antd";
+import { Input, Table, Image } from "antd";
 import type { ColumnsType } from "antd/es/table";
-
+import "../../shared/layout/custom-Sidebar.css"
 const { Search } = Input;
 
 interface Product {
   key: string;
   logo: string;
+  brandName: string;
   name: string;
   price: string;
   quantity: number;
@@ -19,6 +20,7 @@ const productData: Product[] = [
   {
     key: "1",
     logo: "/logos/sick.png",
+    brandName: "Sick",
     name: "Eco-Friendly Bamboo Toothbrushes",
     price: "$4.99",
     quantity: 150,
@@ -26,6 +28,7 @@ const productData: Product[] = [
   {
     key: "2",
     logo: "/logos/dsv.png",
+      brandName: "Sick",
     name: "Organic Cotton T-shirts",
     price: "$19.99",
     quantity: 200,
@@ -33,6 +36,7 @@ const productData: Product[] = [
   {
     key: "3",
     logo: "/logos/canada.png",
+      brandName: "Sick",
     name: "Recycled Paper Notebooks",
     price: "$2.49",
     quantity: 300,
@@ -40,6 +44,7 @@ const productData: Product[] = [
   {
     key: "4",
     logo: "/logos/dhl.png",
+      brandName: "Sick",
     name: "Stainless Steel Water Bottles",
     price: "$9.99",
     quantity: 100,
@@ -47,6 +52,7 @@ const productData: Product[] = [
   {
     key: "5",
     logo: "/logos/gls.png",
+      brandName: "Sick",
     name: "Reusable Shopping Bags",
     price: "$1.99",
     quantity: 500,
@@ -62,6 +68,11 @@ const columns: ColumnsType<Product> = [
     render: (logo: string) => (
       <Image src={logo} alt="logo" width={30} preview={false} />
     ),
+  },
+  {
+    title: "Brand Name",
+    dataIndex: "brandName",
+    key: "brandName",
   },
   {
     title: "Product Name",
@@ -97,9 +108,9 @@ const ProductList: React.FC = () => {
           className="max-w-sm w-full"
           size="middle"
         />
-        <Button className="border border-gray-300 px-5 py-1 rounded-md">
+        {/* <Button className="border border-gray-300 px-5 py-1 rounded-md">
           Add Product
-        </Button>
+        </Button> */}
       </div>
 
       <Table

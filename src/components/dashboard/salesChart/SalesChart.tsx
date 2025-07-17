@@ -77,7 +77,7 @@ const SalesChart: React.FC = () => {
 
   return (
     <Card 
-      title={<Text strong className="font-roboto">Sales By Category</Text>}
+      title={<Text strong className="font-roboto">Sales By Brand</Text>}
       extra={
         <Select<TimePeriod>
           value={selectedPeriod}

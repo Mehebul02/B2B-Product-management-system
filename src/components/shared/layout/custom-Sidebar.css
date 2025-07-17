@@ -1,0 +1,15 @@
+/* Custom sidebar menu selected item */
+.custom-sidebar .ant-menu-item-selected {
+  background-color: #222934 !important;
+  color: #ffffff !important;
+  border-radius: 8px; 
+  margin: 4px 8px;     
+}
+
+.custom-sidebar .ant-menu-item-selected a {
+  color: #ffffff !important;
+}
+
+.custom-sidebar .ant-menu-item-selected .anticon {
+  color: #ffffff !important;
+}

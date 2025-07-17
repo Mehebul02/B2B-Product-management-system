@@ -18,7 +18,7 @@ type TopBarProps = {
 
 const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+console.log(dataSource);
   return (
     <div>
       <div
@@ -30,12 +30,12 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
         }}
       >
         <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px' }} className="font-roboto p-3 rounded-xl ">
-         Total: 882.** EUR (20 Rows) | Shipping Cost: 22.22 EUR ({dataSource.length} Rows) | Order Total: 3,482 EUR (Exc. Vat)
+         Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
         </Title>
 
         <p
           className="flex gap-2 items-center font-roboto text-base border border-black"
-          style={{ padding: '12px 24px', borderRadius: '8px', marginBottom: 16 }}
+          style={{ padding: '12px 24px', borderRadius: '8px', marginBottom: 16,color:"#222934" }}
         >
           <Image src={union} alt="union" width={50} height={50} className="w-4" />
           Pricing excludes shipping. Delivery options and costs will be provided upon order confirmation
@@ -158,10 +158,10 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
               
             <div>
 
-              <h1 className='text-[16px] text-[#222934] font-roboto font-medium'>Short By</h1>
+              {/* <h1 className='text-[16px] text-[#222934] font-roboto font-medium'>Short By</h1> */}
 
               <div className='flex gap-4'>
-                  <Button
+                  {/* <Button
                 type="text"
                 className="font-roboto"
                 style={{
@@ -191,7 +191,7 @@ const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
               >
                 Lead Time
                
-              </Button>
+              </Button> */}
               {/* 2nd  */}
                <Button
                 danger
