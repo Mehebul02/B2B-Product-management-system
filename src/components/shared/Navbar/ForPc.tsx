@@ -126,20 +126,10 @@ return (
 
           {/* Right side buttons */}
           <div className="flex items-center space-x-4">
-            <Button
-              icon={<ShoppingCartOutlined className="text-xl" />}
-              className="bg-yellow-400 text-black  hover:bg-gray-100 hover:text-gray-900 font-medium  px-5 h-10 flex font-roboto text-base items-center"
-              style={{
-                borderRadius: "6px",
-                boxShadow: "none",
-              }}
-            >
-              Cart
-            </Button>
-           <div className="relative group" role="button" tabIndex={0}>
+                <div className="relative group" role="button" tabIndex={0}>
   <div className="flex flex-col items-center cursor-pointer">
     <UserOutlined className="text-xl text-white transition-transform group-hover:scale-110" />
-    <div className="text-white text-sm mt-1">Username</div>
+    <div className="text-white text-sm mt-1">My Account</div>
   </div>
   
   <div 
@@ -169,6 +159,17 @@ return (
     </button>
   </div>
 </div>
+            <Button
+              icon={<ShoppingCartOutlined className="text-xl" />}
+              className="bg-yellow-400 text-black  hover:bg-gray-100 hover:text-gray-900 font-medium  px-5 h-10 flex font-roboto text-base items-center"
+              style={{
+                borderRadius: "6px",
+                boxShadow: "none",
+              }}
+            >
+              Cart
+            </Button>
+       
           </div>
         </div>
       </div>

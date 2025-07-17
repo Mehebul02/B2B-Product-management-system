@@ -7,11 +7,11 @@ const { Option } = Select
 export default function ProfileSection() {
   return (
     <div className="bg-white rounded-lg px-24 pb-10 shadow-lg">
-      <h2 className="text-xl font-medium text-gray-900 text-center mb-8">My Profile</h2>
+      <h2 className="text-xl font-medium text-gray-900 text-center mb-8 font-roboto">My Profile</h2>
 
       <div className="space-y-6 max-w-6xl mx-auto">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+          <label className="block text-sm font-medium text-gray-700 mb-2 font-roboto">Full Name</label>
           <Input placeholder="Your First Name" className="h-12 text-sm mb-3" />
           <Input placeholder="Your Last Name" className="h-12 text-sm" />
         </div>
@@ -49,7 +49,6 @@ export default function ProfileSection() {
           </label>
           <Input placeholder="Confirmation email" className="h-12 text-sm" />
         </div>
-
         <Button type="primary" className="bg-gray-800 border-gray-800 hover:bg-gray-700 h-10 px-6">
           Update Details
         </Button>

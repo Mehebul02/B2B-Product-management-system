@@ -11,37 +11,37 @@ import { FaUsers } from "react-icons/fa";
 
 const navItems: MenuItem[] = [
   getItem(
-    <Link href="/dashboard">Dashboard</Link>,
+    <Link href="/dashboard" className="font-roboto">Dashboard</Link>,
     "/dashboard",
     <LuLayoutDashboard />
   ),
   getItem(
-    <Link href="/dashboard/product">Product</Link>,
+    <Link href="/dashboard/product" className="font-roboto">Product</Link>,
     "/dashboard/product",
     <ProductFilled />
   ),
   getItem(
-    <Link href="/dashboard/customer">Customers</Link>,
+    <Link href="/dashboard/customer" className="text-[15px] font-roboto mt-4">Customers</Link>,
     "/dashboard/customer",
     <FaUsers />
   ),
   getItem(
-    <Link href="/dashboard/order">Orders</Link>,
+    <Link href="/dashboard/order" className="text-[15px] font-roboto mt-4">Orders</Link>,
     "/dashboard/order",
     <OrderedListOutlined />
   ),
   getItem(
-    <Link href="/dashboard/supplier">Supplier</Link>,
+    <Link href="/dashboard/supplier" className="text-[15px] font-roboto mt-4">Supplier</Link>,
     "/dashboard/supplier",
     <UserOutlined />
   ),
   getItem(
-    <Link href="/dashboard/request">Request Quotes</Link>,
+    <Link href="/dashboard/request" className="text-[15px] font-roboto mb-4">Request Quotes</Link>,
     "/dashboard/request",
     <MailOutlined />
   ),
   getItem(
-    <Link href="/dashboard/setting">Setting</Link>,
+    <Link href="/dashboard/setting" className="text-[15px] font-roboto mt-4">Setting</Link>,
     "/dashboard/setting",
     <SettingOutlined/>
   ),
