@@ -2,7 +2,8 @@
 
 import AccountSettings from "@/components/accountSetting/AccountSettings"
 import CompanyBillingTab from "@/components/myProfile/CompanyDataTab"
-import MyDataTab from "@/components/myProfile/MyDataTab"
+import CompanyInformation from "@/components/myProfile/CompanyInformation"
+
 import ShippingAddressesTab from "@/components/myProfile/ShippingAddressTab"
 import TabBar from "@/components/myProfile/Tabbar"
 import Container from "@/components/shared/Container"
@@ -25,7 +26,7 @@ export default function TabbedInterface() {
   const renderContent = () => {
     switch (activeTab) {
       case "my-data":
-        return <MyDataTab />
+        return <CompanyInformation />
       case "company-billing":
         return <CompanyBillingTab />
       case "shipping-addresses":
@@ -35,7 +36,7 @@ export default function TabbedInterface() {
         case "team-members":
           return <TeamMembers />
       default:
-        return <MyDataTab />
+        return <CompanyInformation />
     }
   }
 

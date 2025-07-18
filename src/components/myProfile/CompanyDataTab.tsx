@@ -1,7 +1,10 @@
 "use client"
 
 import { useForm, Controller } from "react-hook-form"
-import { Input, Button, Checkbox } from "antd"
+import { Input, Button, Checkbox, Select } from "antd"
+import { InfoCircleOutlined } from "@ant-design/icons"
+
+const { Option } = Select
 
 interface BillingFormData {
   accountsPayableContact: string
@@ -9,6 +12,9 @@ interface BillingFormData {
   phoneNumber: string
   paymentTerms: string
   creditLimit: string
+  paymentType: string
+  shippingResponsibility: string
+  shippingServiceType: string
   sameAsRegisteredBusiness: boolean
 }
 
@@ -17,7 +23,6 @@ export default function CompanyBillingTab() {
     control,
     handleSubmit,
     formState: { errors },
-    
   } = useForm<BillingFormData>({
     defaultValues: {
       accountsPayableContact: "",
@@ -25,6 +30,9 @@ export default function CompanyBillingTab() {
       phoneNumber: "",
       paymentTerms: "",
       creditLimit: "",
+      paymentType: "Wire Transfer",
+      shippingResponsibility: "DAP - Delivered at Place",
+      shippingServiceType: "Express",
       sameAsRegisteredBusiness: false,
     },
   })
@@ -34,180 +42,242 @@ export default function CompanyBillingTab() {
     // Handle form submission here
   }
 
-  return (
-    <div className="bg-white rounded-lg px-24 pb-10 shadow-lg">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <h1 className="text-2xl font-bold text-center text-gray-900 mb-8">Billing Information</h1>
+  const inputStyle = {
+    backgroundColor: "#f5f5f5",
+    border: "1px solid #d9d9d9",
+    borderRadius: "6px",
+  }
 
-        <form onSubmit={handleSubmit(onSubmit)}>
-          {/* Billing Details Section */}
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-semibold text-gray-900 flex items-center">
-              <span className="mr-2">•</span>
-              Billing Details
-            </h2>
+  const selectStyle = {
+    backgroundColor: "#f5f5f5",
+  }
+
+  return (
+    <div className="bg-white rounded-lg px-8 py-8 shadow-lg max-w-8xl mx-auto">
+      {/* Header */}
+      <h1 className="text-xl font-semibold text-center text-gray-900 mb-8">Billing Information</h1>
+
+      <form onSubmit={handleSubmit(onSubmit)}>
+        {/* Billing Details Section */}
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-sm font-semibold text-gray-900 flex items-center">
+            <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
+            Billing Details
+          </h2>
+          <Controller
+            name="sameAsRegisteredBusiness"
+            control={control}
+            render={({ field }) => (
+              <Checkbox {...field} checked={field.value} className="text-sm">
+                Same as registered business
+              </Checkbox>
+            )}
+          />
+        </div>
+
+        {/* Form Fields */}
+        <div className="space-y-4">
+          {/* Accounts Payable Contact */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Accounts Payable Contact</label>
             <Controller
-              name="sameAsRegisteredBusiness"
+              name="accountsPayableContact"
               control={control}
+              rules={{ required: "Accounts Payable Contact is required" }}
               render={({ field }) => (
-                <Checkbox {...field} checked={field.value}>
-                  Same as registered business
-                </Checkbox>
+                <Input
+                  {...field}
+                  placeholder="Accounts Payable Contact"
+                  size="large"
+                  className="w-full"
+                  style={inputStyle}
+                />
               )}
             />
+            {errors.accountsPayableContact && (
+              <span className="text-red-500 text-xs">{errors.accountsPayableContact.message}</span>
+            )}
           </div>
 
-          {/* Form Fields */}
-          <div className="space-y-6">
-            {/* Accounts Payable Contact */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Accounts Payable Contact</label>
-              <Controller
-                name="accountsPayableContact"
-                control={control}
-                rules={{ required: "Accounts Payable Contact is required" }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    placeholder="Accounts Payable Contact"
-                    size="large"
-                    className="w-full"
-                    style={{
-                      backgroundColor: "#f5f5f5",
-                      border: "1px solid #d9d9d9",
-                      borderRadius: "6px",
-                    }}
-                  />
-                )}
-              />
-              {errors.accountsPayableContact && (
-                <span className="text-red-500 text-sm">{errors.accountsPayableContact.message}</span>
-              )}
-            </div>
-
-            {/* Email Address */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-              <Controller
-                name="emailAddress"
-                control={control}
-                rules={{
-                  required: "Email Address is required",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "Invalid email address",
-                  },
-                }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    placeholder="fedgfysqdhk055@gmail.com"
-                    size="large"
-                    className="w-full"
-                    style={{
-                      backgroundColor: "#f5f5f5",
-                      border: "1px solid #d9d9d9",
-                      borderRadius: "6px",
-                    }}
-                  />
-                )}
-              />
-              {errors.emailAddress && <span className="text-red-500 text-sm">{errors.emailAddress.message}</span>}
-            </div>
-
-            {/* Phone Number */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-              <Controller
-                name="phoneNumber"
-                control={control}
-                rules={{ required: "Phone Number is required" }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    placeholder="2656634665"
-                    size="large"
-                    className="w-full"
-                    style={{
-                      backgroundColor: "#f5f5f5",
-                      border: "1px solid #d9d9d9",
-                      borderRadius: "6px",
-                    }}
-                  />
-                )}
-              />
-              {errors.phoneNumber && <span className="text-red-500 text-sm">{errors.phoneNumber.message}</span>}
-            </div>
-
-            {/* Payment Terms */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Payment Terms</label>
-              <Controller
-                name="paymentTerms"
-                control={control}
-                rules={{ required: "Payment Terms is required" }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    placeholder="66555656365265"
-                    size="large"
-                    className="w-full"
-                    style={{
-                      backgroundColor: "#f5f5f5",
-                      border: "1px solid #d9d9d9",
-                      borderRadius: "6px",
-                    }}
-                  />
-                )}
-              />
-              {errors.paymentTerms && <span className="text-red-500 text-sm">{errors.paymentTerms.message}</span>}
-            </div>
-
-            {/* Credit Limit */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Credit Limit</label>
-              <Controller
-                name="creditLimit"
-                control={control}
-                rules={{ required: "Credit Limit is required" }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
-                    placeholder="$52656"
-                    size="large"
-                    className="w-full"
-                    style={{
-                      backgroundColor: "#f5f5f5",
-                      border: "1px solid #d9d9d9",
-                      borderRadius: "6px",
-                    }}
-                  />
-                )}
-              />
-              {errors.creditLimit && <span className="text-red-500 text-sm">{errors.creditLimit.message}</span>}
-            </div>
-          </div>
-
-          {/* Submit Button */}
-          <div className="mt-8">
-            <Button
-              type="primary"
-              htmlType="submit"
-              size="large"
-              className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900"
-              style={{
-                backgroundColor: "#374151",
-                borderColor: "#374151",
-                borderRadius: "6px",
-                fontWeight: 500,
+          {/* Email Address */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Email Address</label>
+            <Controller
+              name="emailAddress"
+              control={control}
+              rules={{
+                required: "Email Address is required",
+                pattern: {
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "Invalid email address",
+                },
               }}
-            >
-              Add Information
-            </Button>
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  placeholder="fedgfysqdhk055@gmail.com"
+                  size="large"
+                  className="w-full"
+                  style={inputStyle}
+                />
+              )}
+            />
+            {errors.emailAddress && <span className="text-red-500 text-xs">{errors.emailAddress.message}</span>}
           </div>
-        </form>
-      </div>
+
+          {/* Phone Number */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Phone Number</label>
+            <Controller
+              name="phoneNumber"
+              control={control}
+              rules={{ required: "Phone Number is required" }}
+              render={({ field }) => (
+                <Input {...field} placeholder="07656344665" size="large" className="w-full" style={inputStyle} />
+              )}
+            />
+            {errors.phoneNumber && <span className="text-red-500 text-xs">{errors.phoneNumber.message}</span>}
+          </div>
+
+          {/* Payment Terms */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Payment Terms</label>
+            <Controller
+              name="paymentTerms"
+              control={control}
+              rules={{ required: "Payment Terms is required" }}
+              render={({ field }) => (
+                <Input {...field} placeholder="30/60/90/120 Days" size="large" className="w-full" style={inputStyle} />
+              )}
+            />
+            {errors.paymentTerms && <span className="text-red-500 text-xs">{errors.paymentTerms.message}</span>}
+          </div>
+
+          {/* Credit Limit */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Credit Limit</label>
+            <Controller
+              name="creditLimit"
+              control={control}
+              rules={{ required: "Credit Limit is required" }}
+              render={({ field }) => (
+                <Input {...field} placeholder="£50000" size="large" className="w-full" style={inputStyle} />
+              )}
+            />
+            {errors.creditLimit && <span className="text-red-500 text-xs">{errors.creditLimit.message}</span>}
+          </div>
+
+          {/* Payment Type */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Payment Type</label>
+            <Controller
+              name="paymentType"
+              control={control}
+              rules={{ required: "Payment Type is required" }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  size="large"
+                  className="w-full"
+                  style={selectStyle}
+                  dropdownStyle={{ backgroundColor: "#f5f5f5" }}
+                >
+                  <Option value="Wire Transfer">Wire Transfer</Option>
+                  <Option value="Credit Card">Credit Card</Option>
+                  <Option value="Bank Transfer">Bank Transfer</Option>
+                  <Option value="Check">Check</Option>
+                </Select>
+              )}
+            />
+            {errors.paymentType && <span className="text-red-500 text-xs">{errors.paymentType.message}</span>}
+          </div>
+
+          {/* Shipping Responsibility */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Shipping Responsibility</label>
+            <Controller
+              name="shippingResponsibility"
+              control={control}
+              rules={{ required: "Shipping Responsibility is required" }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  size="large"
+                  className="w-full"
+                  style={selectStyle}
+                  dropdownStyle={{ backgroundColor: "#f5f5f5" }}
+                >
+                  <Option value="DAP - Delivered at Place">DAP - Delivered at Place</Option>
+                  <Option value="DDP - Delivered Duty Paid">DDP - Delivered Duty Paid</Option>
+                  <Option value="FOB - Free on Board">FOB - Free on Board</Option>
+                  <Option value="CIF - Cost, Insurance, and Freight">CIF - Cost, Insurance, and Freight</Option>
+                </Select>
+              )}
+            />
+            {errors.shippingResponsibility && (
+              <span className="text-red-500 text-xs">{errors.shippingResponsibility.message}</span>
+            )}
+          </div>
+
+          {/* Shipping Service Type */}
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Shipping Service Type</label>
+            <Controller
+              name="shippingServiceType"
+              control={control}
+              rules={{ required: "Shipping Service Type is required" }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  size="large"
+                  className="w-full"
+                  style={selectStyle}
+                  dropdownStyle={{ backgroundColor: "#f5f5f5" }}
+                >
+                  <Option value="Express">Express</Option>
+                  <Option value="Standard">Standard</Option>
+                  <Option value="Economy">Economy</Option>
+                  <Option value="Overnight">Overnight</Option>
+                </Select>
+              )}
+            />
+            {errors.shippingServiceType && (
+              <span className="text-red-500 text-xs">{errors.shippingServiceType.message}</span>
+            )}
+          </div>
+        </div>
+
+        {/* Payment Conditions Info */}
+        <div className="mt-6 mb-6">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-center">
+            <InfoCircleOutlined className="text-blue-500 mr-2" />
+            <span className="text-sm text-gray-700">
+              <span className="font-medium">Payment Conditions:</span>{" "}
+              <span className="text-blue-600">Advance Payment</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Submit Button */}
+        <div className="pt-4">
+          <Button
+            type="primary"
+            htmlType="submit"
+            size="large"
+            className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900"
+            style={{
+              backgroundColor: "#374151",
+              borderColor: "#374151",
+              borderRadius: "6px",
+              fontWeight: 500,
+              paddingLeft: "24px",
+              paddingRight: "24px",
+            }}
+          >
+            Add Information
+          </Button>
+        </div>
+      </form>
     </div>
   )
 }

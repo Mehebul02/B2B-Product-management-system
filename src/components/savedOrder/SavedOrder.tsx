@@ -6,6 +6,8 @@ import { SearchOutlined, EditOutlined, DownloadOutlined, PrinterOutlined, DownOu
 import type { ColumnsType } from "antd/es/table"
 import dayjs from "dayjs"
 
+import EditInfoModal from "./EditModal"
+
 const { Option } = Select
 const { useBreakpoint } = Grid
 
@@ -17,6 +19,7 @@ interface DataType {
   requestorEmail: string
   quoteTotal: string
   currency: string
+  status: 'Active' | 'Inactive'
 }
 
 const data: DataType[] = Array.from({ length: 10 }, (_, i) => ({
@@ -27,13 +30,27 @@ const data: DataType[] = Array.from({ length: 10 }, (_, i) => ({
   requestorEmail: "Seam.dordea@foxline.ro",
   quoteTotal: "731.78 EUR",
   currency: "EUR",
+  status: i % 2 === 0 ? 'Active' : 'Inactive'
 }))
 
 export default function SavedOrder() {
   const [referenceNumber, setReferenceNumber] = useState("PC/RE/JI915011/2506")
   const [startDate, setStartDate] = useState(dayjs("2025-05-12"))
   const [endDate, setEndDate] = useState(dayjs("2026-07-23"))
+  const [statusFilter, setStatusFilter] = useState<string | null>(null)
+  const [isModalVisible, setIsModalVisible] = useState(false)
+  const [selectedRecord, setSelectedRecord] = useState<DataType | null>(null)
   const screens = useBreakpoint()
+
+  const showModal = (record: DataType) => {
+    setSelectedRecord(record)
+    setIsModalVisible(true)
+  }
+
+  const handleCancel = () => {
+    setIsModalVisible(false)
+  }
+
 
   const columns: ColumnsType<DataType> = [
     {
@@ -72,15 +89,32 @@ export default function SavedOrder() {
       render: (text) => <span className="text-xs text-gray-700">{text}</span>,
     },
     {
+      title: "Status",
+      dataIndex: "status",
+      key: "status",
+      render: (status) => (
+        <span 
+          className={`text-xs px-2 py-1 rounded-full ${
+            status === 'Active' 
+              ? 'bg-green-100 text-green-800' 
+              : 'bg-gray-100 text-gray-800'
+          }`}
+        >
+          {status}
+        </span>
+      ),
+    },
+    {
       title: "Action",
       key: "action",
-      render: () => (
+      render: (_, record) => (
         <Space size={8}>
           <Button
             type="link"
             icon={<EditOutlined />}
             size="small"
             className="text-blue-500 p-0 h-auto min-w-0 hover:text-blue-600"
+            onClick={() => showModal(record)}
           />
           <Button
             type="link"
@@ -103,19 +137,38 @@ export default function SavedOrder() {
   ]
 
   const handleSearch = () => {
-    console.log("Search clicked", { referenceNumber, startDate, endDate })
+    console.log("Search clicked", { referenceNumber, startDate, endDate, statusFilter })
   }
+
+  const filteredData = statusFilter 
+    ? data.filter(item => item.status === statusFilter)
+    : data
 
   return (
     <div className="min-h-screen p-4">
       <div className="max-w-8xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-medium text-black  mb-8 p-8 ">Saved Order</h1>
+          <h1 className="text-4xl font-medium text-black mb-8 p-8">Saved Order</h1>
 
           {/* Search Section */}
           <div className="bg-[#222934] max-w-7xl mx-auto rounded-lg p-6 mb-8">
             <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+              <div className="flex flex-col">
+                <label className="text-white text-sm mb-2 text-left">Status</label>
+                <Select
+                  value={statusFilter}
+                  onChange={setStatusFilter}
+                  className="w-32"
+                  size="large"
+                  placeholder="All Status"
+                  allowClear
+                >
+                  <Option value="Active">Active</Option>
+                  <Option value="Inactive">Inactive</Option>
+                </Select>
+              </div>
+
               <div className="flex flex-col">
                 <label className="text-white text-sm mb-2 text-left">Reference number</label>
                 <Select
@@ -135,14 +188,14 @@ export default function SavedOrder() {
                   value={startDate}
                   onChange={setStartDate}
                   format="DD/M/YYYY"
-                  className="w-48"
+                  className="w-64"
                   size="large"
                 />
               </div>
 
               <div className="flex flex-col">
                 <label className="text-white text-sm mb-2 text-left">End Date</label>
-                <DatePicker value={endDate} onChange={setEndDate} format="DD/M/YYYY" className="w-48" size="large" />
+                <DatePicker value={endDate} onChange={setEndDate} format="DD/M/YYYY" className="w-64" size="large" />
               </div>
 
               <div className="flex flex-col justify-end">
@@ -161,7 +214,7 @@ export default function SavedOrder() {
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           <Table
             columns={columns}
-            dataSource={data}
+            dataSource={filteredData}
             pagination={false}
             scroll={{ x: screens.md ? 1200 : 800 }}
             className="custom-saved-order-table"
@@ -196,6 +249,25 @@ export default function SavedOrder() {
           </div>
         </div>
       </div>
+
+      {/* Edit Modal */}
+    {selectedRecord && (
+  <EditInfoModal
+    visible={isModalVisible}
+    onCancel={handleCancel}
+    onSubmit={(values) => {
+      console.log("Submitted values:", values)
+      setIsModalVisible(false)
+    }}
+    initialValues={{
+      ourQuoteReference: selectedRecord.ourQuoteReference,
+      customerReference: selectedRecord.customerReference,
+      requestor: selectedRecord.requestorName, // Assuming this is the correct mapping
+      currency: selectedRecord.currency,
+    }}
+  />
+)}
+
 
       <style jsx global>{`
         .custom-saved-order-table .ant-table-thead > tr > th {

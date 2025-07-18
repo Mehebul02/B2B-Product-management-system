@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm, Controller, SubmitHandler } from 'react-hook-form';
 import { Input, Button, Upload } from 'antd';
-import { UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined} from '@ant-design/icons';
 import Image from 'next/image';
 import phoneImage from '@/assets/contact/contact.png'; // Replace with actual path
 
@@ -15,32 +15,46 @@ type FormData = {
   email: string;
   subject: string;
   message: string;
+  image?: File;
 };
 
 const ContactPage: React.FC = () => {
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
   const {
     control,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<FormData>();
 
   const onSubmit: SubmitHandler<FormData> = (data) => {
     console.log('Form Data:', data);
+    // Here you would typically send the form data including the image to your backend
     reset();
+    setPreviewImage(null);
+  };
+
+  const handleImageUpload = (file: File) => {
+    // Create a preview URL for the image
+    const imageUrl = URL.createObjectURL(file);
+    setPreviewImage(imageUrl);
+    // Set the file in the form data
+    setValue('image', file);
+    return false; // Prevent default upload behavior
   };
 
   return (
-    <div className="min-h-screen  px-4 py-16 flex items-center justify-center">
-      <div className="w-full max-w-8xl bg-white grid md:grid-cols-2 rounded-lg overflow-hidden ">
+    <div className="min-h-screen py-16 flex items-center">
+      <div className="w-full max-w-8xl bg-white grid md:grid-cols-2 rounded-lg overflow-hidden gap-6">
         {/* Left side - Form */}
-        <div className="p-8 md:p-12">
+        <div className="py-8 md:py-12">
           <h2 className="text-[22px] md:text-[26px] font-semibold text-[#1a1a1a] font-roboto">
             Get in Touch with Our Team
           </h2>
           <p className="text-[#6b7280] text-[14px] leading-6 mt-2 mb-6 font-roboto">
             Need assistance with your B2B requirements? Our experienced team is here to help with
-            product enquiries, pricing questions, and technical support. We’re committed to providing
+            product enquiries, pricing questions, and technical support. We are committed to providing
             prompt, professional service to support your business needs.
           </p>
 
@@ -124,12 +138,26 @@ const ContactPage: React.FC = () => {
             {/* Attachment */}
             <div>
               <label className="block text-sm font-roboto text-[#1a1a1a] mb-1">Attachment</label>
-              <Upload>
-                <Button icon={<UploadOutlined />}>Upload</Button>
-              </Upload>
+              <div className="border-2 border-dashed border-gray-300 rounded-md p-4 w-fit mb-4">
+                <Upload
+                  name="image"
+                  listType="picture-card"
+                  showUploadList={false}
+                  beforeUpload={handleImageUpload}
+                  accept="image/*"
+                >
+                  {previewImage ? (
+                    <img src={previewImage} alt="Preview" style={{ width: '100%' }} />
+                  ) : (
+                    <div>
+                      <PlusOutlined />
+                      <div style={{ marginTop: 8 }}>Upload</div>
+                    </div>
+                  )}
+                </Upload>
+              </div>
             </div>
 
-            {/* Submit Button */}
             <Button
               type="primary"
               htmlType="submit"
@@ -141,7 +169,7 @@ const ContactPage: React.FC = () => {
         </div>
 
         {/* Right side - Image */}
-        <div className="bg-[#FFD02C] flex items-center justify-center p-6">
+        <div className="bg-[#FFD02C] flex items-center justify-center py-12">
           <Image
             src={phoneImage}
             alt="Contact Phone"

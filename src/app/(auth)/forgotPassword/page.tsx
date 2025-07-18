@@ -1,101 +1,142 @@
 "use client"
 
-import { useForm } from "react-hook-form"
+import { useForm, Controller } from "react-hook-form"
 import { Input, Button } from "antd"
+import Image from "next/image"
+import image1 from "@/assets/logo/MM Engineering Services logo EDIT 2.png"
 
-interface ForgotPasswordFormData {
-  email: string
+interface PasswordFormData {
+  password: string
+  confirmPassword: string
 }
 
-export default function ForgotPasswordPage() {
+export default function CreatePasswordForm() {
   const {
-    register,
+    control,
     handleSubmit,
+    watch,
     formState: { errors },
-    setValue,
-  } = useForm<ForgotPasswordFormData>()
+  } = useForm<PasswordFormData>({
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
+  })
 
-  const onSubmit = (data: ForgotPasswordFormData) => {
-    console.log("Forgot password data:", data)
-    // Handle forgot password logic here
+  const password = watch("password")
+
+  const onSubmit = (data: PasswordFormData) => {
+    console.log("Password form submitted:", data)
+    // Handle password creation here
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 relative overflow-hidden">
-      {/* Diagonal background element */}
-      <div
-        className="absolute bottom-0 right-0 w-full h-80 bg-slate-700"
-        style={{
-          clipPath: "polygon(0 100%, 100% 30%, 100% 100%)",
-        }}
-      />
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+ 
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
-        {/* Logo */}
-        <div className="mb-16">
-          <div className="flex items-center justify-center">
-            <div className="w-16 h-16 bg-red-600 rounded-sm flex items-center justify-center mr-3">
-              <span className="text-white font-bold text-2xl">MJI</span>
-            </div>
-            <div className="text-slate-700">
-              <div className="text-lg font-bold tracking-wide">ENGINEERING</div>
-              <div className="text-lg font-bold tracking-wide">SERVICES</div>
-              <div className="text-xs text-gray-500 mt-1">Excellence. Our Priority</div>
-            </div>
-          </div>
+        {/* Header */}
+        <div className="mb-4 text-center">
+          <h1 className="text-2xl font-bold text-[#001F5B] mb-2">MMCONNECT</h1>
+          <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 
-        {/* Forgot Password Form */}
-        <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-          <div className="text-center mb-8">
-            <h1 className="text-2xl font-semibold text-slate-700 mb-2">Forget Your Password?</h1>
-            <p className="text-gray-500 text-sm">Enter your email to reset it!</p>
+        {/* Form Card */}
+        <div className="bg-gray-800 rounded-lg p-8 w-full max-w-md shadow-2xl">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl font-semibold text-white mb-2">Create Password</h2>
+            <p className="text-gray-400 text-sm">
+              Must be remember the
+              <br />
+              password for your next login
+            </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {/* Email Field */}
+            {/* Password Field */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-              <Input
-                {...register("email", {
-                  required: "Email is required",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "Invalid email address",
+              <label className="block text-white text-sm font-medium mb-2">Password</label>
+              <Controller
+                name="password"
+                control={control}
+                rules={{
+                  required: "Password is required",
+                  minLength: {
+                    value: 8,
+                    message: "Password must be at least 8 characters",
                   },
-                })}
-                placeholder="Enter your mail"
-                size="large"
-                className="w-full"
-                style={{
-                  borderRadius: "6px",
-                  borderColor: "#d1d5db",
-                  fontSize: "14px",
                 }}
-                onChange={(e) => setValue("email", e.target.value)}
+                render={({ field }) => (
+                  <Input.Password
+                    {...field}
+                    placeholder="Password"
+                    size="large"
+                    className="w-full"
+                    style={{
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #d1d5db",
+                      borderRadius: "8px",
+                    }}
+                  />
+                )}
               />
-              {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email.message}</span>}
+              {errors.password && <span className="text-red-400 text-xs mt-1 block">{errors.password.message}</span>}
             </div>
 
-            {/* Continue Button */}
-            <Button
-              type="primary"
-              htmlType="submit"
-              size="large"
-              className="w-full mt-8"
-              style={{
-                backgroundColor: "#374151",
-                borderColor: "#374151",
-                borderRadius: "6px",
-                height: "48px",
-                fontSize: "16px",
-                fontWeight: "500",
-              }}
-            >
-              Continue
-            </Button>
+            {/* Confirm Password Field */}
+            <div>
+              <label className="block text-white text-sm font-medium mb-2">Confirm Password</label>
+              <Controller
+                name="confirmPassword"
+                control={control}
+                rules={{
+                  required: "Please confirm your password",
+                  validate: (value) => value === password || "Passwords do not match",
+                }}
+                render={({ field }) => (
+                  <Input.Password
+                    {...field}
+                    placeholder="Confirm Password"
+                    size="large"
+                    className="w-full"
+                    style={{
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #d1d5db",
+                      borderRadius: "8px",
+                    }}
+                  />
+                )}
+              />
+              {errors.confirmPassword && (
+                <span className="text-red-400 text-xs mt-1 block">{errors.confirmPassword.message}</span>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <div className="pt-4">
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                block
+                className="h-12 text-base font-semibold rounded-lg"
+                style={{
+                  backgroundColor: "#fbbf24",
+                  borderColor: "#fbbf24",
+                  color: "#1f2937",
+                }}
+              >
+                Submit Now
+              </Button>
+            </div>
           </form>
         </div>
+         <div
+        className="absolute bottom-0 w-full h-80 bg-[#1D232A] z-0"
+        style={{
+          clipPath: "polygon(0 100%, 100% 40%, 100% 100%)",
+        }}
+      ></div>
       </div>
     </div>
   )

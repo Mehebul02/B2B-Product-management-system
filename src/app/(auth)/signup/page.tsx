@@ -115,7 +115,12 @@ const BusinessRegistration: React.FC = () => {
       </div>
 
       {/* Bottom Background Shape */}
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-[#151B25] -rotate-2 origin-bottom-right z-0"></div>
+      <div
+        className="absolute bottom-0 w-full h-80 bg-[#1D232A] z-0"
+        style={{
+          clipPath: "polygon(0 100%, 100% 40%, 100% 100%)",
+        }}
+      ></div>
     </div>
   )
 }

@@ -27,7 +27,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#f8f8f8] relative overflow-hidden font-sans">
       {/* Diagonal Footer */}
       <div
-        className="absolute bottom-0 w-full h-36 bg-[#1D232A] z-0"
+        className="absolute bottom-0 w-full h-80 bg-[#1D232A] z-0"
         style={{
           clipPath: "polygon(0 100%, 100% 40%, 100% 100%)",
         }}
