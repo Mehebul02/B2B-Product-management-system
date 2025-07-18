@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button } from "antd";
 import type { ColumnsType } from "antd/es/table";
 // import { RightOutlined } from "@ant-design/icons";
-
+import "./customeTable.css"
 // Define TypeScript data type
 interface SalesData {
   key: string;
@@ -86,7 +86,7 @@ const SalesInformation: React.FC = () => {
     <div className="bg-[#f9f9f9] p-6 rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-roboto font-semibold">Sales Information</h2>
-        <Button className="bg-[#1f2937] text-white px-4 py-1 rounded-md hover:bg-[#111827]">
+        <Button className="bg-[#1f2937] text-white px-4 py-1 rounded-md hover:bg-[#111827] font-roboto">
           View All
         </Button>
       </div>
@@ -106,7 +106,7 @@ const SalesInformation: React.FC = () => {
         }}
         bordered={false}
         rowClassName={() => "bg-white"}
-        className="rounded-xl overflow-hidden"
+        className="rounded-xl font-roboto overflow-hidden custom-table"
       />
     </div>
   );

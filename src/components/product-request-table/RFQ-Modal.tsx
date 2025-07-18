@@ -1,7 +1,8 @@
 "use client"
 
-import { Modal, Button, Input, Alert, Typography, Space } from "antd"
-import { InfoCircleOutlined, CheckOutlined, CloseOutlined } from "@ant-design/icons"
+import { Modal, Button, Input, Typography, Space } from "antd"
+import { InfoCircleOutlined, CloseOutlined } from "@ant-design/icons"
+import { IoIosSend } from "react-icons/io";
 
 
 const { Text } = Typography
@@ -22,7 +23,7 @@ export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps)
     }
 
     return (
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center font-roboto">
             <Modal
                 title="Send new Request for Quotation (RFQ)."
                 open={isModalOpen}
@@ -33,61 +34,94 @@ export default function RFQModal({ setIsModalOpen, isModalOpen }: RFQModalProps)
                 centered
             >
                 <Space direction="vertical" size="large" style={{ width: "100%" }}>
-                    <Text type="secondary" style={{ fontSize: "14px", lineHeight: "1.5" }}>
-                        By clicking the send button (blue button), you will send a new RFQ and your agent will start working on it.
-                        Your table items will be cleared/deleted after sending the RFQ.
+                    <Text type="secondary" style={{ fontSize: "14px", lineHeight: "1.5", color:"#4E4E4E", fontFamily:"roboto"}}>
+                        By clicking the send button (blue button), you will send a new RFQ and your agent will start
+                        working on it. Your table items will be cleared/deleted after sending the RFQ.
                     </Text>
+{/* Info box  */}
+      <div className="border-2 border-orange-400 rounded-lg p-6 bg-orange-50">
+        <p className="text-orange-700 mb-4 font-medium">
+          Complete the form below to receive personalized pricing for your selected items. This is not an order&mdash;there&apos;s
+          no obligation to purchase.
+        </p>
 
-                    <Alert
-                        message={
-                            <Text style={{ fontSize: "14px", lineHeight: "1.5" }}>
-                                This request for quotation does NOT represent a purchase order, or an order pending confirmation. It
-                                represents a request from you to receive a price confirmation or more competitive prices, taking into
-                                account the quantities placed! Please keep in touch with your agent regarding this request.
-                            </Text>
-                        }
-                        type="warning"
-                        showIcon={false}
-                        style={{
-                            backgroundColor: "#fff7e6",
-                            border: "1px solid #ffd591",
-                            borderRadius: "6px",
-                        }}
-                    />
+        <ul className="space-y-2 text-orange-700">
+          <li className="flex items-start">
+            <span className="text-orange-600 mr-2">•</span>
+            <span>
+              What happens next? Our team will review your request and send you a detailed quote with pricing and lead
+              times within 24-48 hours.
+            </span>
+          </li>
+
+          <li className="flex items-start">
+            <span className="text-orange-600 mr-2">•</span>
+            <span>Need immediate assistance?</span>
+          </li>
+
+          <li className="flex items-start">
+            <span className="text-orange-600 mr-2">•</span>
+            <span>
+              <strong>Contact Us:</strong> at{" "}
+              <a href="mailto:sales@mmengservices.co.uk" className="text-orange-600 underline hover:text-orange-800">
+                sales@mmengservices.co.uk
+              </a>{" "}
+              or
+            </span>
+          </li>
+
+          <li className="flex items-start">
+            <span className="text-orange-600 mr-2">•</span>
+            <span>
+              <strong>Call Us:</strong>{" "}
+              <a href="tel:+441274288777" className="text-orange-600 underline hover:text-orange-800">
+                [+44 1274 288777]
+              </a>{" "}
+              for urgent requests.
+            </span>
+          </li>
+        </ul>
+
+        <p className="text-orange-700 mt-4 text-sm">
+          All information is kept strictly confidential and used only to process your quotation.
+        </p>
+      </div>
+   
+             
                     <Space direction="vertical" size="small" style={{ width: "100%" }}>
                         <Text strong style={{ fontSize: "14px" }}>
-                            Your internal reference number (Recommended)
+                          Add your internal reference ID (Recommended)
                         </Text>
                         <Input
-                            placeholder="Your internal reference number (Recommended)"
+                            placeholder="Add your internal reference ID (Recommended)"
                             suffix={<InfoCircleOutlined style={{ color: "#bfbfbf" }} />}
                             style={{ height: "40px" }}
                         />
                     </Space>
                     <Space direction="vertical" size="small" style={{ width: "100%" }}>
                         <Text strong style={{ fontSize: "14px" }}>
-                            Email
+                           Email Address
                         </Text>
                         <Input
-                            placeholder="Enter Email"
+                            placeholder="Email Address"
                         />
                     </Space>
 
                     <Button
                         type="primary"
-                        icon={<CheckOutlined />}
+                        icon={<IoIosSend />}
                         onClick={handleOk}
                         block
                         size="large"
                         style={{
-                            backgroundColor: "#722ed1",
+                            backgroundColor: "#222934",
                             borderColor: "#722ed1",
                             height: "44px",
                             fontSize: "16px",
                             fontWeight: "500",
                         }}
                     >
-                        Send RFQ
+                       Send Request Quote Now
                     </Button>
                 </Space>
             </Modal>

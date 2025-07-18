@@ -19,12 +19,12 @@ function StatCard({ title, value, subtitle }: StatCardProps) {
 export default function StatsCards() {
   const stats = [
     {
-      title: "Total Sales",
+      title: "Total Order Requests",
       value: "12,345",
       subtitle: "Last 1 month",
     },
     {
-      title: "Available Products",
+      title: "Total Brands",
       value: "88%",
       subtitle: "1 month sales",
     },
