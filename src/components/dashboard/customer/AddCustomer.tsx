@@ -30,13 +30,13 @@ export default function AddCustomerForm({ open, onClose }: Props) {
         <Dialog open={open} onOpenChange={onClose}>
             <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-semibold text-gray-900">Add Customer</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-2xl font-semibold text-gray-900 font-roboto">Add Customer</DialogTitle>
+                    <DialogDescription className="font-roboto">
                         Fill in company and personal details to create a new customer.
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 font-roboto">
                     {/* Left Side */}
                     <div >
                        <div className="mb-2">

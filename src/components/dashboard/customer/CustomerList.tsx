@@ -5,6 +5,9 @@ import { SearchOutlined, PlusOutlined, MoreOutlined } from "@ant-design/icons"
 import type { ColumnsType } from "antd/es/table"
 import AddCustomerForm from "./AddCustomer"
 import "../../dashboard/table-style.css"
+import ShipPingCost from "./ShipingCost"
+import ProfitMargin from "./ProfitMargin"
+
 const { Search } = Input
 
 // Customer interface and sample data
@@ -43,7 +46,9 @@ const customers: Customer[] = [
 export default function CustomerList() {
   const [searchTerm, setSearchTerm] = useState("")
   const [filteredData, setFilteredData] = useState<Customer[]>(customers)
-  const [showModal, setShowModal] = useState(false) // 👈 modal control
+  const [showModal, setShowModal] = useState(false)
+  const [shipPingModal, setShipPingModal] = useState(false)
+  const [profitMarginModal, setProfitMarginModal] = useState(false)
 console.log(searchTerm);
   const handleSearch = (value: string) => {
     setSearchTerm(value)
@@ -56,21 +61,21 @@ console.log(searchTerm);
     setFilteredData(filtered)
   }
 
-  const getActionItems = (record: Customer): MenuProps["items"] => [
-    {
-      key: "1",
-      label: "View Details",
-      onClick: () => console.log("View Details", record.name),
-    },
+  const getActionItems = (): MenuProps["items"] => [
+    // {
+    //   key: "1",
+    //   label: "View Details",
+    //   onClick: () => console.log("View Details", record.name),
+    // },
     {
       key: "2",
       label: "Add Shipping Cost",
-      onClick: () => console.log("Add Shipping Cost", record.name),
+      onClick: () => setShipPingModal(true),
     },
     {
       key: "3",
       label: "Add Profit Margin",
-      onClick: () => console.log("Add Profit Margin", record.name),
+      onClick: () => setProfitMarginModal(true),
     },
   ]
 
@@ -84,8 +89,8 @@ console.log(searchTerm);
     {
       title: "Action",
       key: "action",
-      render: (_, record) => (
-        <Dropdown menu={{ items: getActionItems(record) }} trigger={["click"]}>
+      render: () => (
+        <Dropdown menu={{ items: getActionItems() }} trigger={["click"]}>
           <Button icon={<MoreOutlined />} />
         </Dropdown>
       ),
@@ -134,6 +139,8 @@ console.log(searchTerm);
 
       {/* Modal with form */}
       <AddCustomerForm open={showModal} onClose={() => setShowModal(false)} />
+      <ShipPingCost open={shipPingModal} onClose={() => setShipPingModal(false)} />
+      <ProfitMargin open={profitMarginModal} onClose={() => setProfitMarginModal(false)} />
     </div>
   )
 }
