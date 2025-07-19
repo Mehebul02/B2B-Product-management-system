@@ -4,7 +4,8 @@
 import { Input, Button, Table, Select, Dropdown, Menu, Pagination } from "antd"
 import { SearchOutlined, DownloadOutlined, MoreOutlined } from "@ant-design/icons"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+// import { useRouter } from "next/navigation"
+import Link from "next/link"
 
 const { Option } = Select
 
@@ -17,7 +18,7 @@ interface Order {
 }
 
 export default function AllOrdersPage() {
-  const router = useRouter()
+  // const router = useRouter()
   const [searchText, setSearchText] = useState("")
   const [statusFilter, setStatusFilter] = useState<string | undefined>(undefined)
   const [dateFilter, setDateFilter] = useState<string | undefined>(undefined)
@@ -44,9 +45,9 @@ export default function AllOrdersPage() {
     )
   }
 
-  const handleOrderDetailsClick = (orderId: string) => {
-    router.push(`/order/${orderId}`)
-  }
+  // const handleOrderDetailsClick = (orderId: string) => {
+  //   router.push(`/dashboard/order/${orderId}`)
+  // }
 
   const columns = [
     {
@@ -115,9 +116,11 @@ export default function AllOrdersPage() {
         <Dropdown
           overlay={
             <Menu>
-              <Menu.Item key="details" onClick={() => handleOrderDetailsClick(record.id)}>
+              <Link href={`/dashboard/order/${record.id}`}>
+              <Menu.Item key="details" >
                 Order Details
               </Menu.Item>
+              </Link>
             </Menu>
           }
           trigger={["click"]}

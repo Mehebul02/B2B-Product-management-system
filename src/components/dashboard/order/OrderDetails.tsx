@@ -132,7 +132,9 @@ const staticOrders: Record<string, {
 }
 
 export default function OrderDetailsPage({ orderId }: OrderDetailsPageProps) {
-  const orderData = staticOrders[orderId]
+  const orderData = staticOrders[orderId?.toUpperCase() || ""];
+
+console.log('order data',orderData);
 
   if (!orderData) {
     return <div className="p-6 text-red-500">Order ID  not found.</div>
