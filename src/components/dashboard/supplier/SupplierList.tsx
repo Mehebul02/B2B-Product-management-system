@@ -1,147 +1,239 @@
-"use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client"
+import { Input, Button, Table, Switch, Pagination, Tag } from "antd"
+import { SearchOutlined } from "@ant-design/icons"
+import { useState } from "react"
+import AddSupplierModal from "./AddSupplierModal"
+import UpdateDetailsModal from "./ModalSupplier"
 
-import React, { useState } from "react";
-import { Input, Button, Table, Tag } from "antd";
-import type { ColumnsType } from "antd/es/table";
-
-const { Search } = Input;
 
 interface Supplier {
-  key: string;
-  name: string;
-  email: string;
-  status: 'Active' | 'Inactive';
-  markupMargin: string;
-  currency: string;
+  key: string
+  name: string
+  email: string
+  markupMargin: string
+  currency: string
+  status: "Active" | "Inactive"
 }
 
-// Sample data
-const supplierData: Supplier[] = [
-  {
-    key: "1",
-    name: "Tech Solutions Inc.",
-    email: "contact@techsolutions.com",
-    status: "Active",
-    markupMargin: "15%",
-    currency: "USD",
-  },
-  {
-    key: "2",
-    name: "Global Retailers Ltd.",
-    email: "info@globalretailers.com",
-    status: "Inactive",
-    markupMargin: "10%",
-    currency: "EUR",
-  },
-  {
-    key: "3",
-    name: "Innovative Designs Co.",
-    email: "support@innovativesdesigns.com",
-    status: "Active",
-    markupMargin: "20%",
-    currency: "GBP",
-  },
-  {
-    key: "4",
-    name: "Eco-Friendly Products LLC",
-    email: "sales@ecofriendlyproducts.com",
-    status: "Active",
-    markupMargin: "12%",
-    currency: "CAD",
-  },
-  {
-    key: "5",
-    name: "Luxury Goods Corp.",
-    email: "service@luxurygoods.com",
-    status: "Inactive",
-    markupMargin: "18%",
-    currency: "AUD",
-  },
-];
+export default function SupplierDashboard() {
+  const [searchText, setSearchText] = useState("")
+  const [supplierApiEnabled, setSupplierApiEnabled] = useState(false)
+  const [updateModalVisible, setUpdateModalVisible] = useState(false)
+  const [addModalVisible, setAddModalVisible] = useState(false) // State for Add Supplier modal
+  const [currentSupplier, setCurrentSupplier] = useState<Supplier | null>(null)
 
-// Table columns
-const columns: ColumnsType<Supplier> = [
-  {
-    title: "Supplier Name",
-    dataIndex: "name",
-    key: "name",
-  },
-  {
-    title: "Email",
-    dataIndex: "email",
-    key: "email",
-  },
-  {
-    title: "Status",
-    dataIndex: "status",
-    key: "status",
-    render: (status: 'Active' | 'Inactive') => (
-      <Tag color={status === 'Active' ? 'green' : 'red'}>
-        {status}
-      </Tag>
-    ),
-  },
-  {
-    title: "Markup Margin",
-    dataIndex: "markupMargin",
-    key: "markupMargin",
-  },
-  {
-    title: "Currency",
-    dataIndex: "currency",
-    key: "currency",
-  },
-  {
-    title: "Actions",
-    key: "actions",
-    render: () => (
-      <Button type="link" className="text-blue-500">
-        Edit
-      </Button>
-    ),
-  },
-];
+  const initialSuppliers: Supplier[] = [
+    {
+      key: "1",
+      name: "Tech Solutions Inc.",
+      email: "contact@techsolutions.com",
+      markupMargin: "15%",
+      currency: "USD",
+      status: "Active",
+    },
+    {
+      key: "2",
+      name: "Global Retailers Ltd.",
+      email: "info@globalretailers.com",
+      markupMargin: "10%",
+      currency: "EUR",
+      status: "Inactive",
+    },
+    {
+      key: "3",
+      name: "Innovative Designs Co.",
+      email: "support@innovativedesigns.com",
+      markupMargin: "20%",
+      currency: "GBP",
+      status: "Active",
+    },
+    {
+      key: "4",
+      name: "Eco-Friendly Products LLC",
+      email: "sales@ecofriendlyproducts.com",
+      markupMargin: "12%",
+      currency: "CAD",
+      status: "Active",
+    },
+    {
+      key: "5",
+      name: "Luxury Goods Corp.",
+      email: "service@luxurygoods.com",
+      markupMargin: "18%",
+      currency: "AUD",
+      status: "Inactive",
+    },
+  ]
 
-const SupplierList: React.FC = () => {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers)
 
-  const filteredData = supplierData.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const handleEditClick = (supplier: Supplier) => {
+    setCurrentSupplier(supplier)
+    setUpdateModalVisible(true)
+  }
+
+  const handleUpdateStatus = (values: { status: string }) => {
+    if (currentSupplier) {
+      setSuppliers((prevSuppliers) =>
+        prevSuppliers.map((s) =>
+          s.key === currentSupplier.key ? { ...s, status: values.status as "Active" | "Inactive" } : s,
+        ),
+      )
+    }
+    setCurrentSupplier(null)
+    setUpdateModalVisible(false)
+  }
+
+  const handleAddSupplier = (values: any) => {
+    const newSupplier: Supplier = {
+      key: (suppliers.length + 1).toString(), // Simple key generation
+      name: values.customerName,
+      email: values.email,
+      markupMargin: values.markupMargin,
+      currency: values.currency,
+      status: values.status,
+    }
+    setSuppliers((prevSuppliers) => [...prevSuppliers, newSupplier])
+    setAddModalVisible(false)
+  }
+
+  const columns = [
+    {
+      title: "Supplier Name",
+      dataIndex: "name",
+      key: "name",
+    
+    },
+    {
+      title: "Email",
+      dataIndex: "email",
+      key: "email",
+      render: (text: string) => (
+        <a href={`mailto:${text}`} className="text-blue-600 hover:underline">
+          {text}
+        </a>
+      ),
+    },
+    {
+      title: "Markup Margin",
+      dataIndex: "markupMargin",
+      key: "markupMargin",
+    },
+    {
+      title: "Currency",
+      dataIndex: "currency",
+      key: "currency",
+    },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_: any, record: Supplier) => (
+        <Button
+          type="link"
+          className="text-blue-600 hover:text-blue-800 p-0 h-auto"
+          onClick={() => handleEditClick(record)}
+        >
+          Edit
+        </Button>
+      ),
+    },
+    {
+      title: "Status",
+      dataIndex: "status",
+      key: "status",
+      render: (status: "Active" | "Inactive") => (
+        <Tag
+          color={status === "Active" ? "green" : "red"}
+          className="rounded-full px-3 py-1 text-xs font-medium"
+          style={{
+            backgroundColor: status === "Active" ? "#dcfce7" : "#fee2e2",
+            color: status === "Active" ? "#16a34a" : "#ef4444",
+            borderColor: status === "Active" ? "#bbf7d0" : "#fca5a5",
+          }}
+        >
+          {status}
+        </Tag>
+      ),
+    },
+  ]
+
+  const filteredSuppliers = suppliers.filter((supplier) =>
+    supplier.name.toLowerCase().includes(searchText.toLowerCase()),
+  )
 
   return (
-    <div className="p-2 rounded-xl">
-      <div className="flex justify-between items-center mb-4 gap-2 flex-wrap">
-        <Search
-          placeholder="Search suppliers"
-          allowClear
-          onSearch={(value) => setSearchTerm(value)}
-          className="max-w-sm w-full"
-          size="middle"
+    <div className=" p-4 min-h-screen">
+      <div className="max-w-8xl mx-auto bg-white rounded-lg  p-6">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row justify-between items-center mb-6 space-y-4 md:space-y-0">
+          <Input
+            placeholder="Search Supplier"
+            prefix={<SearchOutlined className="text-gray-400" />}
+            className="w-full md:max-w-xs h-10 rounded-lg border-gray-300"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+          />
+          <div className="flex items-center space-x-4">
+            <Button
+              type="primary"
+              className="bg-yellow-400 hover:bg-yellow-500 border-yellow-400 hover:border-yellow-500 text-gray-900 h-10 rounded-lg font-medium px-6"
+              onClick={() => setAddModalVisible(true)} // Open Add Supplier modal
+            >
+              Add Supplier
+            </Button>
+            <div className="flex items-center space-x-2">
+              <span className="text-gray-700 text-sm font-medium">Supplier API</span>
+              <Switch
+                checked={supplierApiEnabled}
+                onChange={setSupplierApiEnabled}
+                className="bg-gray-400 data-[state=checked]:bg-gray-800"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Table Section */}
+        <Table
+          columns={columns}
+          dataSource={filteredSuppliers}
+          pagination={false}
+          className="supplier-table"
+          rowClassName="hover:bg-gray-50"
+          bordered={false}
+          style={{ border: "none" }}
+          components={{
+            header: {
+              wrapper: (props: any) => (
+                <thead {...props} className="bg-gray-800 text-white text-sm font-semibold uppercase tracking-wider" />
+              ),
+            },
+            body: {
+              row: (props: any) => <tr {...props} className="border-b border-gray-200 last:border-b-0" />,
+            },
+          }}
         />
-        <Button className="border border-gray-300 px-5 py-1 rounded-md">
-          Add Supplier
-        </Button>
+
+        {/* Pagination */}
+        <div className="flex justify-end mt-6">
+          <Pagination defaultCurrent={1} total={filteredSuppliers.length} pageSize={5} showSizeChanger={false} />
+        </div>
       </div>
 
-      <Table
-        columns={columns}
-        dataSource={filteredData}
-        pagination={{
-          pageSize: 5,
-          showSizeChanger: false,
-          itemRender: (_, type, originalElement) => {
-            if (type === "prev") return <span className="px-2">&#8592;</span>;
-            if (type === "next") return <span className="px-2">&#8594;</span>;
-            return originalElement;
-          },
-        }}
-        bordered={false}
-        rowClassName={() => "bg-white"}
-        className="rounded-xl overflow-hidden custom-table-header"
+      {/* Update Details Modal */}
+      <UpdateDetailsModal
+        visible={updateModalVisible}
+        onCancel={() => setUpdateModalVisible(false)}
+        onSubmit={handleUpdateStatus}
+        initialStatus={currentSupplier?.status}
+      />
+
+      {/* Add Supplier Modal */}
+      <AddSupplierModal
+        visible={addModalVisible}
+        onCancel={() => setAddModalVisible(false)}
+        onSave={handleAddSupplier}
       />
     </div>
-  );
-};
-
-export default SupplierList;
+  )
+}
