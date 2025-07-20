@@ -50,25 +50,27 @@ export default function ForMobile() {
               width={120}
               height={40}
               className="object-contain"
-              priority // Add priority for above-the-fold images
+              priority
             />
           </Link>
 
           {/* Right side buttons */}
           <div className="flex items-center gap-3">
-            <Button
-              icon={<ShoppingCartOutlined className="text-lg" />}
-              className="bg-yellow-400 text-black hover:bg-gray-100 hover:text-gray-900 font-medium px-3 h-9 flex items-center justify-center"
-              style={{
-                borderRadius: "6px",
-                boxShadow: "none",
-                minWidth: '40px'
-              }}
-            />
-            
+            <Link href="/add-to-cart">
+              <Button
+                icon={<ShoppingCartOutlined className="text-lg" />}
+                className="bg-yellow-400 text-black hover:bg-gray-100 hover:text-gray-900 font-medium px-3 h-9 flex items-center justify-center"
+                style={{
+                  borderRadius: "6px",
+                  boxShadow: "none",
+                  minWidth: "40px",
+                }}
+              />
+            </Link>
+
             {/* Menu button */}
-            <button 
-              onClick={showDrawer} 
+            <button
+              onClick={showDrawer}
               className="p-1 focus:outline-none"
               aria-label="Open menu"
             >
@@ -85,7 +87,7 @@ export default function ForMobile() {
             <Text className="text-white text-lg font-bold tracking-wide">
               MMCONNECT
             </Text>
-            <Image 
+            <Image
               className="w-4 h-4"
               src={union}
               alt="MM Logo"
@@ -102,20 +104,22 @@ export default function ForMobile() {
         open={open}
         onClose={onClose}
         closeIcon={false}
-        headerStyle={{ 
-          background: "#222934",
-          padding: '16px',
-          borderBottom: '1px solid #374151'
-        }}
-        bodyStyle={{ 
-          background: "#222934", 
-          padding: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          height: 'calc(100% - 55px)'
+        styles={{
+          header: {
+            background: "#222934",
+            padding: "16px",
+            borderBottom: "1px solid #374151",
+          },
+          body: {
+            background: "#222934",
+            padding: 0,
+            display: "flex",
+            flexDirection: "column",
+            height: "calc(100% - 55px)",
+          },
         }}
         extra={
-          <button 
+          <button
             onClick={onClose}
             className="focus:outline-none"
             aria-label="Close menu"
@@ -143,9 +147,7 @@ export default function ForMobile() {
 
           {/* Contact information */}
           <div className="px-4 py-4 border-t border-gray-700">
-            <Text strong className="text-white block mb-3">
-              Contact Via:
-            </Text>
+            <Text strong className="text-white block mb-3">Contact Via:</Text>
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <PhoneOutlined className="text-white" />
@@ -183,7 +185,7 @@ export default function ForMobile() {
             <UserOutlined className="text-xl text-white" />
             <div className="text-white text-sm mt-1">Username</div>
           </div>
-          
+
           <div className="space-y-2">
             <Link
               href="/myProfile"

@@ -159,6 +159,7 @@ return (
     </button>
   </div>
 </div>
+          <Link href="/add-to-cart">
             <Button
               icon={<ShoppingCartOutlined className="text-xl" />}
               className="bg-yellow-400 text-black  hover:bg-gray-100 hover:text-gray-900 font-medium  px-5 h-10 flex font-roboto text-base items-center"
@@ -169,6 +170,7 @@ return (
             >
               Cart
             </Button>
+          </Link>
        
           </div>
         </div>
