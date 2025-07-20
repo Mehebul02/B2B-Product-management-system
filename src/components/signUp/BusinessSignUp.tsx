@@ -5,6 +5,7 @@ import { useForm, Controller } from "react-hook-form"
 import { Input, Button } from "antd"
 import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png"
 import LegalAgreementModal from "./AgreeMentModal"
+import Image from "next/image"
 
 
 interface FormData {
@@ -41,7 +42,7 @@ const BusinessRegistration1: React.FC = () => {
       {/* Top Logo */}
       <div className="text-center mb-6">
         <h1 className="text-xl font-bold text-blue-900 tracking-wide">MMCONNECT</h1>
-        <img src={logo.src} alt="Engineering Logo" className="mx-auto h-12 mt-2" />
+        <Image src={logo.src} alt="Company Logo" className="mx-auto h-12 mt-2" width={160} height={60} />
       </div>
 
       {/* Form Container */}

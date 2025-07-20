@@ -147,7 +147,7 @@ const ContactPage: React.FC = () => {
                   accept="image/*"
                 >
                   {previewImage ? (
-                    <img src={previewImage} alt="Preview" style={{ width: '100%' }} />
+                    <Image src={previewImage} alt="Preview" style={{ width: '100%' }} />
                   ) : (
                     <div>
                       <PlusOutlined />

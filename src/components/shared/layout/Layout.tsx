@@ -12,6 +12,7 @@ import { Avatar, Layout, Menu, Space, theme } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import "./custom-Sidebar.css"
+import Notification from "../Notification";
 const { Header, Content, Sider } = Layout;
 
 export type MenuItem = Required<MenuProps>["items"][number];
@@ -96,7 +97,9 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
             <h2 className="text-xl hidden lg:block  sm:text-2xl lg:text-3xl font-semibold w-full ">
              Welcome Back, John Doe!
             </h2>
-            <div>
+            <div className="flex items-center gap-4">
+              {/* Notification */}
+              <Notification/>
               <Space direction="vertical" size={16}>
                 <Space wrap size={16}>
                   <Avatar size={45} icon={<UserOutlined />} />

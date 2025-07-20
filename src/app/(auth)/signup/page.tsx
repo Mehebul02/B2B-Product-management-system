@@ -4,6 +4,7 @@ import React from "react"
 import { useForm, Controller } from "react-hook-form"
 import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
 import { Input, Button } from "antd"
+import Image from "next/image";
 
 interface FormData {
   name: string
@@ -28,7 +29,7 @@ const BusinessRegistration: React.FC = () => {
       {/* Top Logo */}
       <div className="text-center mb-6">
         <h1 className="text-xl font-bold text-blue-900 tracking-wide">MMCONNECT</h1>
-        <img src={logo.src} alt="Engineering Logo" className="mx-auto h-12 mt-2" />
+        <Image src={logo.src} alt="Company Logo" className="mx-auto h-12 mt-2" width={160} height={60} />
       </div>
 
       {/* Form Container */}
