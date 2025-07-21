@@ -245,7 +245,6 @@ export default function QuotationTable() {
           value={text}
           size="small"
           readOnly
-          bordered={false}
           style={{
             textAlign: "center",
             backgroundColor: "transparent",
@@ -253,6 +252,7 @@ export default function QuotationTable() {
             color: "#222",
             fontSize: 14,
             cursor: "default",
+            border: "none",
           }}
         />
       ),

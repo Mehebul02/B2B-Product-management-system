@@ -281,13 +281,14 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
 
   return (
     <div className=" min-h-screen p-6">
-      <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Orders</h1>
+      <h1 className="text-2xl font-bold mb-6 text-center text-gray-800 font-roboto">Orders</h1>
 
       {/* Filter Section */}
       <div className="bg-[#222934] max-w-5xl mx-auto p-6 rounded-xl shadow-lg mb-6">
         <div className="flex flex-wrap gap-4 items-center mb-4">
           <div className="flex items-center gap-2">
-            <CalendarOutlined className="text-white" />
+            <CalendarOutlined className="text-white font-roboto
+            " />
             <Select
               placeholder={
               <span style={{ color: "#222934" }}>Choose a Period</span>
@@ -338,7 +339,7 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
       </div>
 
       {/* Table Section */}
-      <h2 className="text-lg font-semibold mb-4 text-gray-800">Order History</h2>
+      <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2>
       <Table
         columns={columns}
         dataSource={data}

@@ -57,13 +57,13 @@ export default function SavedOrder() {
       title: "Our Quote Reference",
       dataIndex: "ourQuoteReference",
       key: "ourQuoteReference",
-      render: (text) => <span className="text-xs text-gray-700">{text}</span>,
+      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
     },
     {
       title: "Customer Reference",
       dataIndex: "customerReference",
       key: "customerReference",
-      render: (text) => <span className="text-xs text-[#009737] font-medium">{text}</span>,
+      render: (text) => <span className="text-xs text-[#009737] font-medium font-roboto">{text}</span>,
     },
     {
       title: "Requestor",
@@ -71,8 +71,8 @@ export default function SavedOrder() {
       key: "requestor",
       render: (_, record) => (
         <div className="text-xs">
-          <div className="font-medium text-gray-700">{record.requestorName}</div>
-          <div className="text-gray-600">{record.requestorEmail}</div>
+          <div className="font-medium text-gray-700 font-roboto">{record.requestorName}</div>
+          <div className="text-gray-600 font-roboto">{record.requestorEmail}</div>
         </div>
       ),
     },
@@ -80,13 +80,13 @@ export default function SavedOrder() {
       title: "Quote Total",
       dataIndex: "quoteTotal",
       key: "quoteTotal",
-      render: (text) => <span className="text-xs text-gray-700">{text}</span>,
+      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
     },
     {
       title: "Currency",
       dataIndex: "currency",
       key: "currency",
-      render: (text) => <span className="text-xs text-gray-700">{text}</span>,
+      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
     },
     {
       title: "Status",
@@ -94,7 +94,7 @@ export default function SavedOrder() {
       key: "status",
       render: (status) => (
         <span 
-          className={`text-xs px-2 py-1 rounded-full ${
+          className={`text-xs px-2 py-1 rounded-full font-roboto ${
             status === 'Active' 
               ? 'bg-green-100 text-green-800' 
               : 'bg-gray-100 text-gray-800'
@@ -113,23 +113,23 @@ export default function SavedOrder() {
             type="link"
             icon={<EditOutlined />}
             size="small"
-            className="text-blue-500 p-0 h-auto min-w-0 hover:text-blue-600"
+            className="text-blue-500 p-0 h-auto min-w-0 hover:text-blue-600 font-roboto"
             onClick={() => showModal(record)}
           />
           <Button
             type="link"
             icon={<DownloadOutlined />}
             size="small"
-            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600"
+            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
           />
           <Button
             type="link"
             icon={<PrinterOutlined />}
             size="small"
-            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600"
+            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
           />
-          <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-            <span className="text-white text-xs">✓</span>
+          <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center font-roboto">
+            <span className="text-white text-xs font-roboto">✓</span>
           </div>
         </Space>
       ),
@@ -148,8 +148,8 @@ export default function SavedOrder() {
     <div className="min-h-screen p-4">
       <div className="max-w-8xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-medium text-black mb-8 p-8">Saved Order</h1>
+        <div className="text-center mb-8 font-roboto">
+          <h1 className="text-4xl font-medium text-black mb-8 p-8 font-roboto">Saved Order</h1>
 
           {/* Search Section */}
           <div className="bg-[#222934] max-w-7xl mx-auto rounded-lg p-6 mb-8">
@@ -211,7 +211,7 @@ export default function SavedOrder() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
           <Table
             columns={columns}
             dataSource={filteredData}

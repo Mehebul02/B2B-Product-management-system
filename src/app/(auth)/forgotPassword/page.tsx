@@ -37,13 +37,13 @@ export default function CreatePasswordForm() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Header */}
         <div className="mb-4 text-center">
-          <h1 className="text-2xl font-bold text-[#001F5B] mb-2">MMCONNECT</h1>
+          <h1 className="text-2xl font-bold text-[#001F5B] mb-2 font-roboto">MMCONNECT</h1>
           <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 
         {/* Form Card */}
         <div className="bg-gray-800 rounded-lg p-8 w-full max-w-md shadow-2xl">
-          <div className="text-center mb-6">
+          <div className="text-center mb-6 font-roboto">
             <h2 className="text-2xl font-semibold text-white mb-2">Create Password</h2>
             <p className="text-gray-400 text-sm">
               Must be remember the
@@ -54,7 +54,7 @@ export default function CreatePasswordForm() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Password Field */}
-            <div>
+            <div className="font-roboto">
               <label className="block text-white text-sm font-medium mb-2">Password</label>
               <Controller
                 name="password"
@@ -84,7 +84,7 @@ export default function CreatePasswordForm() {
             </div>
 
             {/* Confirm Password Field */}
-            <div>
+            <div className="font-roboto">
               <label className="block text-white text-sm font-medium mb-2">Confirm Password</label>
               <Controller
                 name="confirmPassword"
@@ -124,6 +124,7 @@ export default function CreatePasswordForm() {
                   backgroundColor: "#fbbf24",
                   borderColor: "#fbbf24",
                   color: "#1f2937",
+                  fontFamily: "Roboto",
                 }}
               >
                 Submit Now

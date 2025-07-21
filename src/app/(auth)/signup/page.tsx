@@ -34,21 +34,21 @@ const BusinessRegistration: React.FC = () => {
 
       {/* Form Container */}
       <div className="bg-[#151B25] rounded-lg p-8 sm:p-10 w-full max-w-md shadow-lg z-10">
-        <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-2">
+        <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-2 font-roboto">
           Business Account Registration
         </h2>
-        <p className="text-gray-400 text-sm text-center mb-6">
+        <p className="text-gray-400 text-sm text-center mb-6 font-roboto">
           Register for exclusive B2B access to our pricing portal, technical resources, and dedicated support.
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="text-white font-semibold text-sm">Personal Info</label>
+            <label className="text-white font-semibold text-md">Personal Info</label>
           </div>
 
           {/* Name */}
-          <div>
-            <label className="text-white text-sm">Name</label>
+          <div className="font-roboto">
+            <label className="text-white text-sm font-roboto">Name</label>
             <Controller
               name="name"
               control={control}
@@ -61,8 +61,8 @@ const BusinessRegistration: React.FC = () => {
           </div>
 
           {/* Email */}
-          <div>
-            <label className="text-white text-sm">Email</label>
+          <div className="font-roboto">
+            <label className="text-white text-sm font-roboto">Email</label>
             <Controller
               name="email"
               control={control}
@@ -81,7 +81,7 @@ const BusinessRegistration: React.FC = () => {
           </div>
 
           {/* Phone Number */}
-          <div>
+          <div className="font-roboto">
             <label className="text-white text-sm">Phone Number</label>
             <Controller
               name="phone"
@@ -97,16 +97,28 @@ const BusinessRegistration: React.FC = () => {
           </div>
 
           {/* Submit Button */}
-          <Button
-            htmlType="submit"
-            className="bg-yellow-400 hover:bg-yellow-500 w-full font-semibold text-black mt-4"
-            size="large"
-          >
-            Continue
-          </Button>
+           <Button
+                        type="primary"
+                        htmlType="submit"
+                        size="large"
+                        className="w-full mt-4"
+                        style={{
+                          backgroundColor: "#FFD02C",
+                          borderColor: "#FFD02C",
+                          color: "#000",
+                          borderRadius: "6px",
+                          height: "48px",
+                          fontSize: "16px",
+                          fontWeight: "600",
+                          fontFamily:"Roboto"
+                        }}
+                      >
+                        Continue
+                      </Button>
+        
 
           {/* Login Link */}
-          <p className="text-center text-sm text-white mt-3">
+          <p className="text-center text-sm text-white mt-3 font-roboto">
             Already have an account?{" "}
             <a href="/login" className="text-yellow-400 font-medium">
               Login Now

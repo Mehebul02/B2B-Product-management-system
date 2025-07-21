@@ -24,7 +24,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f8f8] relative overflow-hidden font-sans">
+    <div className=" bg-[#f8f8f8] relative overflow-hidden  font-roboto">
       {/* Diagonal Footer */}
       <div
         className="absolute bottom-0 w-full h-80 bg-[#1D232A] z-0"
@@ -36,12 +36,12 @@ export default function LoginPage() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Title and Logo */}
         <div className="mb-4 text-center">
-          <h1 className="text-2xl font-bold text-[#001F5B] mb-2">MMCONNECT</h1>
+          <h1 className="text-2xl font-bold text-[#001F5B] mb-2 font-roboto">MMCONNECT</h1>
           <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 
         {/* Login Box */}
-        <div className="bg-[#1D232A] rounded-md shadow-xl p-8 w-full max-w-md">
+        <div className="bg-[#1D232A] rounded-md shadow-xl p-8 w-full max-w-md font-roboto">
           <h2 className="text-white text-2xl font-semibold text-center mb-8">Login</h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -113,6 +113,7 @@ export default function LoginPage() {
                 height: "48px",
                 fontSize: "16px",
                 fontWeight: "600",
+                fontFamily:"Roboto"
               }}
             >
               Login Now
@@ -122,7 +123,7 @@ export default function LoginPage() {
           {/* Register */}
           <div className="text-center mt-8 text-sm text-white">
             Didn’t have any account?{" "}
-            <a href="#" className="text-yellow-400 hover:underline">
+            <a href="/signup" className="text-yellow-400 hover:underline">
               Register Now
             </a>
           </div>
