@@ -9,7 +9,8 @@ import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
 import { ProductRow } from '@/types';
 const { Title, Text } = Typography;
-import { X } from 'lucide-react';
+
+import { FaRegTrashAlt } from 'react-icons/fa';
 
 type TopBarProps = {
   dataSource: ProductRow[];
@@ -49,8 +50,8 @@ console.log(dataSource);
                   style={{
                     display: 'flex',
                     gap: '8px',
-                    justifyContent: 'flex-start',
-                    flexWrap: 'wrap',
+                    justifyContent: 'flex-justify',
+                    
                   }}
                 >
                   <Col>
@@ -97,12 +98,12 @@ console.log(dataSource);
 
                   <Col>
                 
-                    <div style={{ display: 'flex', gap: '36px', marginTop: 24 }}>
+                    <div style={{ display: 'flex', gap: '20px', marginTop: 24 }}>
                       
                      <div>
                        <Button
                         onClick={() => setIsModalOpen(true)}
-                        className="!text-[17px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
+                        className="!text-[16px] w-[168px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
                         type="primary"
                         icon={<BsSend />}
                         style={{
@@ -229,7 +230,7 @@ console.log(dataSource);
                 }}
               >
                 Clear All Rows
-                <span className='!text-[16px]'> <X className='text-[#DB4734] text-[16px]' /></span>
+                <span className='!text-[15px]'> <FaRegTrashAlt className='text-[#DB4734] text-[17px]' /></span>
               </Button>
               </div>
             </div>

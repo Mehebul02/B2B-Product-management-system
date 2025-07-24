@@ -4,5 +4,18 @@
   color: #ffff !important;
   font-weight: 600;
   text-align: center;
-  font-family: var(--font-roboto); 
+  font-family: "Roboto", sans-serif !important;
+  border: black 1px solid !important;
+  font-size: 16px;
+}
+.custom-table .ant-table-thead > tr > th,
+.custom-table .ant-table-tbody > tr > td {
+  border: 0.5px solid rgb(173, 172, 172) !important;
+  font-family: "Roboto", sans-serif !important;
+  font-size: 16px;
+}
+.custom-table .ant-table table {
+  border-collapse: collapse;
+  font-family: "Roboto", sans-serif !important;
+  font-size: 16px;
 }

@@ -7,6 +7,7 @@ import type { StaticImageData } from "next/image";
 import image1 from "@/assets/home/image.png";
 import { useState } from "react";
 import { logo1, logo2, logo3, logo4, logo5 } from "@/assets";
+import Container from "../shared/Container";
 
 interface Brand {
   id: number;
@@ -47,7 +48,9 @@ export default function BrandsPage() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <div className=" px-4 py-11 font-roboto">
+    <Container>
+
+      <div className=" px-4 py-11 font-roboto">
       <div className="">
         {/* Header */}
         <div className="text-center mb-6 font-roboto">
@@ -76,28 +79,28 @@ export default function BrandsPage() {
               )}
 
               {/* Card content */}
-              <div className="flex items-center gap-4">
+              <div className=" w-[208px] h-[60px] flex items-center justify-between gap-4 ">
                 {/* Brand Logo */}
-                <div className="w-[80px] h-[60px] flex items-center justify-center overflow-hidden  rounded">
+                <div className="flex items-center justify-end overflow-hidden  rounded">
                   <Image
                     src={brand.logo}
                     alt={`${brand.name} Logo`}
                     width={60}
-                    height={40}
-                    className="object-contain max-w-full max-h-full"
+                    height={60}
+                    className=" "
                   />
                 </div>
 
                 {/* Availability and Button */}
-                <div className="flex flex-col justify-center flex-1">
-                  <span className="text-xs text-gray-500 mb-1">
+                <div className=" w-full flex flex-col items-center justify-center">
+                  <span className="text-xs text-gray-500 ">
                     {brand.availabilityDate}
                   </span>
                   <Button
                     type="primary"
                     size="small"
                     icon={<DownloadOutlined />}
-                    className="!bg-gray-900 !border-gray-900 !text-white text-xs px-3 py-0.5 rounded-md h-7 w-fit mt-2 shadow-[#0000001A] font-roboto"
+                    className="w-[100px] h-[28px] pt-[10px] pb-[10px] pl-[36px] pr-[36px] text-[12px] !bg-gray-900 mt-2 !border-gray-900 !text-white text-xs rounded-md shadow-[#0000001A] font-roboto"
                   >
                     Price List
                   </Button>
@@ -108,5 +111,6 @@ export default function BrandsPage() {
         </div>
       </div>
     </div>
+    </Container>
   );
 }

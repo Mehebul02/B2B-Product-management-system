@@ -10,7 +10,7 @@ export default function UsageInstructionsPage() {
   
 
   return (
-    <div className="mb-6 px-4">
+    <div className="max-w-[1500px] mx-auto mb-6 px-4">
       <div >
         <Space direction="vertical" size="large" style={{ width: "100%" }}>
           {/* Removable Notification Box */}

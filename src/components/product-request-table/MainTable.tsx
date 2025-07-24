@@ -12,12 +12,14 @@ import {
 
 import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
-
 import TopBar from "./TapBar";
 import { ColumnType } from "antd/es/table";
 import './table.css'
-import { X } from "lucide-react";
-import { IoIosArrowUp } from "react-icons/io";
+import {  X } from "lucide-react";
+
+import { TbCheck } from "react-icons/tb";
+import { FaRegTrashAlt } from "react-icons/fa";
+
 
 const productList = [
   {
@@ -88,9 +90,14 @@ export default function QuotationTable() {
       similarProducts: [],
     }))
   );
-  const deleteRow = (key: string) => {
+
+ const deleteRow = (key: string) => {
     setDataSource(dataSource.filter((row) => row.key !== key));
   };
+
+
+
+
   const updateRow = (key: string, field: string, value: any) => {
     setDataSource((prev) =>
       prev.map((row) => {
@@ -147,7 +154,7 @@ export default function QuotationTable() {
   };
 
   const columns:ColumnType<ProductRow>[] = [
-    { title: "#", dataIndex: "id", width: 50, align: "center" },
+    // { title: "#", dataIndex: "id", width: 50, align: "center" },
     {
       title: "Brand",
       dataIndex: "brand",
@@ -159,7 +166,7 @@ export default function QuotationTable() {
           return (
             <Select
               size="small"
-              style={{ width: "100%", }}
+              style={{ width: "100%",fontFamily: "Roboto" }}
               placeholder="Select brand"
               value={text || undefined}
               onChange={(value) => updateRow(record.key, "brand", value)}
@@ -168,7 +175,7 @@ export default function QuotationTable() {
             />
           );
         }
-        return <Typography.Text>{text || ""}</Typography.Text>;
+        return <Typography.Text >{text || ""}</Typography.Text>;
       },
     },
     {
@@ -177,7 +184,7 @@ export default function QuotationTable() {
       width: 250,
       align: "center",
       render: (text: string, record: ProductRow) => (
-     <div style={{ position: "relative" }}>
+     <div style={{ position: "relative", fontSize: 16, fontFamily: "Roboto" }}>
   <Input
     value={text}
     size="small"
@@ -212,7 +219,7 @@ export default function QuotationTable() {
         fontWeight: "bold",
       }}
     >
-      {record.isProductValid ? <IoIosArrowUp/> : <X className="!text-sm"/>}
+      {record.isProductValid ? <TbCheck /> : <X className="!text-sm"/>}
     </span>
   )}
 
@@ -299,7 +306,7 @@ export default function QuotationTable() {
           type="text"
           danger
           size="small"
-          icon={<X />}
+          icon={<FaRegTrashAlt  className="text-[16px]"/>}
           onClick={() => deleteRow(record.key)}
         />
       ),
@@ -307,9 +314,10 @@ export default function QuotationTable() {
   ];
 
   return (
-    <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
+    <div className="max-w-[1500px] mx-auto mb-6 px-4">
+      <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
       <TopBar dataSource={dataSource} setDataSource={setDataSource}/>
-      <Table
+      {/* <Table
       className="custom-table"
         columns={columns}
         dataSource={dataSource}
@@ -318,8 +326,21 @@ export default function QuotationTable() {
         scroll={{ x: "max-content" }}
         bordered
         style={{ minWidth: "900px" }}
-      />
+      /> */}
+      <Table
+  className="custom-table"
+  columns={columns}
+  dataSource={dataSource}
+  pagination={false}
+  size="small"
+  scroll={{ x: "max-content" }}
+  bordered
+  rowKey="key"  
+  style={{ minWidth: "900px" }}
+/>
+
       <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
+    </div>
     </div>
   );
 }

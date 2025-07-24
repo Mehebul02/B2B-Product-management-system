@@ -5,16 +5,17 @@ import { usePathname } from "next/navigation";
 import { Button, Typography } from "antd";
 import {
   UserOutlined,
-  MailOutlined,
   ShoppingCartOutlined,
   LogoutOutlined,
 } from "@ant-design/icons";
 import { SiWhatsapp } from "react-icons/si";
 import Image from "next/image";
-import logo from "@/assets/logo/MM Engineering Services logo EDIT 2.png";
+import logo from "@/assets/logo/MM Engineering Services logo EDIT.png";
 import union from "@/assets/logo/Union.png"
 import Container from "../Container";
-import { BsTelephone } from "react-icons/bs";
+
+import { IoMdMail } from "react-icons/io";
+import { FaPhoneAlt } from "react-icons/fa";
 
 const { Text } = Typography;
 
@@ -35,7 +36,7 @@ export default function ForPc() {
       <nav className="w-full">
         {/* Top section - white background inside Container */}
         <Container>
-          <div className="bg-white  py-4">
+          <div className="bg-white  py-2">
             <div className="flex items-center gap-[170px]  ">
               {/* Logo section */}
               <div className="flex items-center justify-center ">
@@ -54,7 +55,7 @@ export default function ForPc() {
               <div className="flex items-center space-x-8 text-sm font-roboto">
                 {/* <Text className="text-gray-700 text-[20px] font-medium font-roboto">Contact Via:</Text> */}
                 <div className="flex items-center space-x-2">
-                  <BsTelephone className="text-gray-600  text-2xl" />
+                  <FaPhoneAlt className="text-black  text-2xl" />
                   <a
                     href="tel:+441274288777"
                     className="text-gray-700 text-base hover:text-blue-600 font-medium"
@@ -63,7 +64,7 @@ export default function ForPc() {
                   </a>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <MailOutlined className="text-gray-600 text-2xl" />
+                  <IoMdMail className="text-black text-2xl" />
                   <a
                     href="mailto:sales@mmengservices.co.uk"
                     className="text-gray-700 hover:text-blue-600 text-base font-medium"
@@ -89,7 +90,7 @@ export default function ForPc() {
 
         {/* Bottom section - full width */}
         <div className="bg-[#222934]  py-3">
-          <div className="flex items-center justify-between max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+          <div className="flex items-center justify-between max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
             {/* MMCONNECT branding and navigation */}
             
               <div className="flex items-center space-x-3">
@@ -113,7 +114,7 @@ export default function ForPc() {
                     <Link
                       key={link.name}
                       href={link.href}
-                      className={`text-white hover:text-gray-300 transition-colors font-medium font-roboto ${isActive ? "underline" : ""
+                      className={`text-white text-[19px] hover:font-bold transition-colors  font-roboto ${isActive ? "underline" : ""
                         }`}
                     >
                       {link.name}
@@ -179,6 +180,7 @@ export default function ForPc() {
         </div>
       </nav>
     </div>
+     
   );
 
 }

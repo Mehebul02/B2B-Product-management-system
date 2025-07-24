@@ -157,7 +157,7 @@ export default function SavedOrder() {
       <div className="max-w-8xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 font-roboto">
-          <h1 className="text-4xl font-medium text-black mb-8 p-8 font-roboto">Saved Order</h1>
+          <h1 className="text-[32px] font-medium text-black mb-8 p-8 font-roboto">Saved Order</h1>
 
           {/* Search Section */}
           <div className="bg-[#222934] max-w-7xl mx-auto rounded-lg p-6 mb-8">
