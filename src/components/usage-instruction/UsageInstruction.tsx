@@ -17,7 +17,7 @@ export default function UsageInstructionsPage() {
           
    
           {/* Usage Instructions Section */}
-          <Card>
+          <Card style={{ borderRadius: "8px", boxShadow: "none", border: "none" }} className="font-roboto">
             <Space direction="vertical" size="middle" style={{ width: "100%" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <InfoCircleOutlined style={{  fontSize: "24px" }} />

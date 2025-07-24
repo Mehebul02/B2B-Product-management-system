@@ -18,6 +18,7 @@ interface DataType {
   requestorName: string
   requestorEmail: string
   quoteTotal: string
+  date: string
   currency: string
   status: 'Active' | 'Inactive'
 }
@@ -29,6 +30,7 @@ const data: DataType[] = Array.from({ length: 10 }, (_, i) => ({
   requestorName: "Name : Seam",
   requestorEmail: "Seam.dordea@foxline.ro",
   quoteTotal: "731.78 EUR",
+  date: dayjs().subtract(i, 'day').format('DD/MM/YYYY'),
   currency: "EUR",
   status: i % 2 === 0 ? 'Active' : 'Inactive'
 }))
@@ -57,21 +59,21 @@ export default function SavedOrder() {
       title: "Our Quote Reference",
       dataIndex: "ourQuoteReference",
       key: "ourQuoteReference",
-      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
+      render: (text) => <span className="text-[14px] text-[#00698C] font-roboto">{text}</span>,
     },
     {
       title: "Customer Reference",
       dataIndex: "customerReference",
       key: "customerReference",
-      render: (text) => <span className="text-xs text-[#009737] font-medium font-roboto">{text}</span>,
+      render: (text) => <span className="text-[15px]  text-[#E96600]   font-roboto">{text}</span>,
     },
     {
       title: "Requestor",
       dataIndex: "requestor",
       key: "requestor",
       render: (_, record) => (
-        <div className="text-xs">
-          <div className="font-medium text-gray-700 font-roboto">{record.requestorName}</div>
+        <div className="text-[16px]">
+          <div className="font-medium text-gray-700 font-roboto ">{record.requestorName}</div>
           <div className="text-gray-600 font-roboto">{record.requestorEmail}</div>
         </div>
       ),
@@ -80,13 +82,19 @@ export default function SavedOrder() {
       title: "Quote Total",
       dataIndex: "quoteTotal",
       key: "quoteTotal",
-      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
+      render: (text) => <span className="text-[15px] text-black font-roboto">{text}</span>,
+    },
+    {
+      title: "Date",
+      dataIndex: "date",
+      key: "date",
+      render: (text) => <span className="text-[15px] text-black font-roboto">{text}</span>,
     },
     {
       title: "Currency",
       dataIndex: "currency",
       key: "currency",
-      render: (text) => <span className="text-xs text-gray-700 font-roboto">{text}</span>,
+      render: (text) => <span className="text-[15px] text-black font-roboto">{text}</span>,
     },
     {
       title: "Status",
@@ -94,7 +102,7 @@ export default function SavedOrder() {
       key: "status",
       render: (status) => (
         <span 
-          className={`text-xs px-2 py-1 rounded-full font-roboto ${
+          className={`text-[15px] px-2 py-1 rounded-full font-roboto ${
             status === 'Active' 
               ? 'bg-green-100 text-green-800' 
               : 'bg-gray-100 text-gray-800'
@@ -112,7 +120,7 @@ export default function SavedOrder() {
           <Button
             type="link"
             icon={<EditOutlined />}
-            size="small"
+            size="large"
             className="text-blue-500 p-0 h-auto min-w-0 hover:text-blue-600 font-roboto"
             onClick={() => showModal(record)}
           />
@@ -262,7 +270,7 @@ export default function SavedOrder() {
     initialValues={{
       ourQuoteReference: selectedRecord.ourQuoteReference,
       customerReference: selectedRecord.customerReference,
-      requestor: selectedRecord.requestorName, // Assuming this is the correct mapping
+      requestor: selectedRecord.requestorName, 
       currency: selectedRecord.currency,
     }}
   />
@@ -274,10 +282,11 @@ export default function SavedOrder() {
           background-color: #222934 !important;
           color: white !important;
           font-weight: 500 !important;
-          font-size: 13px !important;
+          font-size: 16px !important;
           padding: 16px 12px !important;
           border: none !important;
           text-align: left !important;
+          font-family: 'Roboto', sans-serif !important;
         }
         
         .custom-saved-order-table .ant-table-tbody > tr > td {

@@ -5,7 +5,7 @@ import { useForm, Controller, SubmitHandler } from 'react-hook-form';
 import { Input, Button, Upload } from 'antd';
 import { PlusOutlined} from '@ant-design/icons';
 import Image from 'next/image';
-import phoneImage from '@/assets/contact/contact.png'; // Replace with actual path
+import phoneImage from '@/assets/contact/contact.png'; 
 
 const { TextArea } = Input;
 

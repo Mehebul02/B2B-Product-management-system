@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { union } from '@/assets';
-import { DownloadOutlined, FileTextOutlined } from '@ant-design/icons';
+import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Row, Space, Typography } from 'antd';
 import Image from 'next/image';
 
@@ -8,8 +8,8 @@ import { BsFillChatSquareQuoteFill, BsSend } from 'react-icons/bs';
 import { MdAddCircleOutline } from 'react-icons/md';
 import RFQModal from './RFQ-Modal';
 import { ProductRow } from '@/types';
-
 const { Title, Text } = Typography;
+import { X } from 'lucide-react';
 
 type TopBarProps = {
   dataSource: ProductRow[];
@@ -60,10 +60,10 @@ console.log(dataSource);
                       </Text>
                       {/* Buttons in a horizontal row */}
                       <Space size={8}>
-                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium">
+                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium bg-[#222934] text-white text-[16px] py-4">
                           .XLS
                         </Button>
-                        <Button size="small" icon={<FileTextOutlined />} className="font-roboto font-medium">
+                        <Button size="small" icon={<DownloadOutlined />} className="font-roboto font-medium  text-black text-[16px] py-4">
                           .PDF
                         </Button>
                       </Space>
@@ -78,7 +78,7 @@ console.log(dataSource);
                       </Text>
                       <Button.Group size="small">
                         <Button
-                          className="font-roboto font-medium"
+                          className="font-roboto font-medium bg-[#222934] text-white text-[16px] py-4"
                           style={{
                             background: '#222934',
                             borderColor: '#00698C',
@@ -89,15 +89,18 @@ console.log(dataSource);
                         >
                           GBP
                         </Button>
-                        <Button className="font-roboto font-medium">EUR</Button>
-                        <Button className="font-roboto font-medium">USD</Button>
+                        <Button className="font-roboto font-medium  text-black text-[16px] py-4">EUR</Button>
+                        <Button className="font-roboto font-medium  text-black text-[16px] py-4">USD</Button>
                       </Button.Group>
                     </Space>
                   </Col>
 
                   <Col>
-                    <div style={{ display: 'flex', gap: '8px', marginTop: 12 }}>
-                      <Button
+                
+                    <div style={{ display: 'flex', gap: '36px', marginTop: 24 }}>
+                      
+                     <div>
+                       <Button
                         onClick={() => setIsModalOpen(true)}
                         className="!text-[17px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
                         type="primary"
@@ -112,6 +115,7 @@ console.log(dataSource);
                       </Button>
 
                       <RFQModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
+                     </div>
 
                       <Button
                         className="!text-[17px] font-roboto p-2 px-4 h-[41px]"
@@ -126,7 +130,7 @@ console.log(dataSource);
                         Add to Cart
                       </Button>
                       <Button
-                        className="!text-[17px] font-roboto p-2 px-4 h-[41px] border border-black"
+                        className="!text-[17px] font-roboto p-2 px-4 h-[41px] border border-black mr-10"
                         type="primary"
                         icon={<BsFillChatSquareQuoteFill />}
                         style={{
@@ -196,7 +200,7 @@ console.log(dataSource);
                <Button
                 danger
                 type="text"
-                className="font-roboto"
+                className="font-roboto font-medium"
                 onClick={() => {
                   setDataSource((prev) =>
                     prev.map((row) => ({
@@ -218,9 +222,14 @@ console.log(dataSource);
                   padding: '4px 8px',
                   height: 'auto',
                   border: '1px solid red',
+                  fontFamily: 'Roboto',
+                  fontSize: '16px',
+                  fontWeight: 'semibold',
+                  color: '#DB4734',
                 }}
               >
                 Clear All Rows
+                <span className='!text-[16px]'> <X className='text-[#DB4734] text-[16px]' /></span>
               </Button>
               </div>
             </div>

@@ -121,8 +121,8 @@ export default function LoginPage() {
           </form>
 
           {/* Register */}
-          <div className="text-center mt-8 text-sm text-white">
-            Didn’t have any account?{" "}
+          <div className="flex flex-row text-center mt-8 text-sm text-white">
+          <h1>  Didn’t have any account?</h1>
             <a href="/signup" className="text-yellow-400 hover:underline">
               Register Now
             </a>

@@ -9,13 +9,15 @@ import {
   Typography,
 } from "antd";
 
-import { LuDelete } from "react-icons/lu";
+
 import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
 
 import TopBar from "./TapBar";
 import { ColumnType } from "antd/es/table";
 import './table.css'
+import { X } from "lucide-react";
+import { IoIosArrowUp } from "react-icons/io";
 
 const productList = [
   {
@@ -175,64 +177,88 @@ export default function QuotationTable() {
       width: 250,
       align: "center",
       render: (text: string, record: ProductRow) => (
-        <div style={{ position: "relative" }}>
-          <Input
-            value={text}
-            size="small"
-            onFocus={() => setFocusedKey(record.key)}
-            onBlur={() => setTimeout(() => setFocusedKey(null), 200)}
-            onChange={(e) => updateRow(record.key, "productName", e.target.value)}
-            style={{
-              backgroundColor:
-                record.isProductValid === false
-                  ? "#fff1f0"
-                  : record.isProductValid
-                  ? "#f6ffed"
-                  : undefined,
-              border: "1px solid transparent",
-              padding: "4px 11px",
-            }}
-          />
-          {focusedKey === record.key && record.similarProducts?.length > 0 && (
-            <div
-              style={{
-                position: "absolute",
-                top: 38,
-                left: 0,
-                zIndex: 99,
-                background: "#fff",
-                border: "1px solid #ccc",
-                width: "100%",
-                borderRadius: 4,
-                boxShadow: "0px 2px 8px rgba(0,0,0,0.15)",
-                padding: "6px",
-              }}
-            >
-              <Typography.Text strong style={{ fontSize: 13 }}>
-                Similar Products
-              </Typography.Text>
-              {record.similarProducts.map((p, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => {
-                    updateRow(record.key, "productName", p);
-                    setFocusedKey(null);
-                  }}
-                  style={{
-                    cursor: "pointer",
-                    fontSize: 13,
-                    padding: "4px 2px",
-                    color: "#222",
-                    borderRadius: 2,
-                    marginTop: 4,
-                  }}
-                >
-                  {p}
-                </div>
-              ))}
-            </div>
-          )}
+     <div style={{ position: "relative" }}>
+  <Input
+    value={text}
+    size="small"
+    onFocus={() => setFocusedKey(record.key)}
+    onBlur={() => setTimeout(() => setFocusedKey(null), 200)}
+    onChange={(e) => updateRow(record.key, "productName", e.target.value)}
+    style={{
+      backgroundColor:
+        record.isProductValid === false
+          ? "#FF8282"
+          : record.isProductValid
+          ? "#B2DBC1"
+          : undefined,
+      cursor: record.isProductValid === false ? "pointer" : "default",
+      border: "1px solid transparent",
+      padding: "4px 11px",
+      paddingRight:
+        record.isProductValid !== undefined ? 30 : undefined, 
+    }}
+  />
+
+  {/* ✅ Show ✔ if valid, ❌ if invalid */}
+  {record.isProductValid !== undefined && (
+    <span
+      style={{
+        position: "absolute",
+        right: 10,
+        top: "50%",
+        transform: "translateY(-50%)",
+        color: record.isProductValid ? "#219653" : "#D32F2F",
+        fontSize: 16,
+        fontWeight: "bold",
+      }}
+    >
+      {record.isProductValid ? <IoIosArrowUp/> : <X className="!text-sm"/>}
+    </span>
+  )}
+
+  {/*  Similar products dropdown */}
+  {focusedKey === record.key && record.similarProducts?.length > 0 && (
+    <div
+      style={{
+        position: "absolute",
+        top: 38,
+        left: 0,
+        zIndex: 99,
+        background: "#fff",
+        border: "1px solid #ccc",
+        width: "100%",
+        borderRadius: 4,
+        boxShadow: "0px 2px 8px rgba(0,0,0,0.15)",
+        padding: "6px",
+      }}
+    >
+      <Typography.Text strong style={{ fontSize: 13 }}>
+        Similar Products
+      </Typography.Text>
+      {record.similarProducts.map((p, idx) => (
+        <div
+          key={idx}
+          onClick={() => {
+            updateRow(record.key, "productName", p);
+            setFocusedKey(null);
+          }}
+          style={{
+            cursor: "pointer",
+            fontSize: 13,
+            padding: "4px 2px",
+            color: "#222",
+            borderRadius: 2,
+            marginTop: 4,
+          }}
+        >
+          {p}
         </div>
+      ))}
+    </div>
+  )}
+</div>
+
+
       ),
     },
     {
@@ -273,7 +299,7 @@ export default function QuotationTable() {
           type="text"
           danger
           size="small"
-          icon={<LuDelete />}
+          icon={<X />}
           onClick={() => deleteRow(record.key)}
         />
       ),
