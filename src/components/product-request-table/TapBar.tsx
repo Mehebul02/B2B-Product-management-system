@@ -11,6 +11,7 @@ import { ProductRow } from '@/types';
 const { Title, Text } = Typography;
 
 import { FaRegTrashAlt } from 'react-icons/fa';
+import Link from 'next/link';
 
 type TopBarProps = {
   dataSource: ProductRow[];
@@ -26,11 +27,12 @@ console.log(dataSource);
         style={{
 
 
-          borderRadius: '8px',
+          
+          padding: '10px 16px',
 
         }}
       >
-        <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px' }} className="font-roboto p-3 rounded-xl ">
+        <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px', padding: '12px 24px', borderRadius: '8px' }} className="font-roboto p-3 rounded-xl ">
          Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
         </Title>
 
@@ -42,7 +44,7 @@ console.log(dataSource);
           Pricing excludes shipping. Delivery options and costs will be provided upon order confirmation
         </p>
 
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #d9d9d9' }}>
+        <div >
           <Row gutter={[8, 8]} justify="space-between" align="bottom" wrap>
             <Col xs={24} sm={24} md={16}>
               <Row gutter={[16, 8]} wrap>
@@ -51,6 +53,7 @@ console.log(dataSource);
                     display: 'flex',
                     gap: '8px',
                     justifyContent: 'flex-justify',
+                    flexWrap: 'wrap',
                     
                   }}
                 >
@@ -98,12 +101,12 @@ console.log(dataSource);
 
                   <Col>
                 
-                    <div style={{ display: 'flex', gap: '20px', marginTop: 24 }}>
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-[20px] mt-6">
                       
                      <div>
                        <Button
                         onClick={() => setIsModalOpen(true)}
-                        className="!text-[16px] w-[168px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
+                        className="lg:!text-[16px] lg:w-[168px] font-roboto p-2 px-4 h-[41px] !hover:bg-[#e3e6eb]"
                         type="primary"
                         icon={<BsSend />}
                         style={{
@@ -130,6 +133,7 @@ console.log(dataSource);
                       >
                         Add to Cart
                       </Button>
+                     <Link href="/saveOrder">
                       <Button
                         className="!text-[17px] font-roboto p-2 px-4 h-[41px] border border-black mr-10"
                         type="primary"
@@ -142,6 +146,7 @@ console.log(dataSource);
                       >
                        Save Quote
                       </Button>
+                     </Link>
                     </div>
                   </Col>
                 </div>
@@ -163,45 +168,14 @@ console.log(dataSource);
               
             <div>
 
-              {/* <h1 className='text-[16px] text-[#222934] font-roboto font-medium'>Short By</h1> */}
-
-              <div className='flex gap-4'>
-                  {/* <Button
-                type="text"
-                className="font-roboto"
-                style={{
-                  color: '#ffff',
-                  background:'#222934',
-                  fontSize: '16px',
-                  fontWeight: 'medium',
-                  padding: '4px 20px',
-                  height: 'auto',
-                  border: '1px solid #00698C',
-                }}
-              >
-                Price
-               
-              </Button>
-                  <Button
-                type="text"
-                className="font-roboto font-medium"
-                style={{
-                  color: '#222934',
-                  fontSize: '16px',
-                  fontWeight: 'medium',
-                  padding: '4px 8px',
-                  height: 'auto',
-                  border: '1px solid #00698C',
-                }}
-              >
-                Lead Time
-               
-              </Button> */}
+           
+              <div className='flex gap-4 -mt-11 lg:mt-14'>
+                  
               {/* 2nd  */}
                <Button
                 danger
                 type="text"
-                className="font-roboto font-medium"
+                className="font-roboto font-medium  "
                 onClick={() => {
                   setDataSource((prev) =>
                     prev.map((row) => ({

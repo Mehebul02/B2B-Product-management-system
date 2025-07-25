@@ -1,22 +1,20 @@
-import BrandsSection from "@/components/brands-section/BrandsSection";
 
 import UsageInstructionsPage from "@/components/usage-instruction/UsageInstruction";
 import QuotationTable from "../../components/product-request-table/MainTable";
+import BrandsPage from "@/components/brands-section/BrandsSection";
 
 
-const HompPage = () => {
+const HomePage = () => {
   return (
-    <div>
-     
-      <BrandsSection></BrandsSection>
-      <UsageInstructionsPage></UsageInstructionsPage>
-      <QuotationTable />
-
-   
-    </div>
+    <div style={{ overflowX: 'auto' }}>
+          <BrandsPage />
+          <UsageInstructionsPage />
+          <QuotationTable />
+         
+        </div>
 
   )
   ;
 };
 
-export default HompPage;
+export default HomePage;
