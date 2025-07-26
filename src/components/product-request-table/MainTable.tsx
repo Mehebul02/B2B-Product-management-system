@@ -4,21 +4,22 @@ import { useState } from "react";
 import {
   Button,
   Input,
-  Table,
   Select,
   Typography,
+  TableColumnsType,
 } from "antd";
 
 
 import BottomSection from "./BottomSection";
 import { ProductRow } from "@/types";
 import TopBar from "./TapBar";
-import { ColumnType } from "antd/es/table";
+
 import './table.css'
 import {  X } from "lucide-react";
 
 import { TbCheck } from "react-icons/tb";
 import { FaRegTrashAlt } from "react-icons/fa";
+import TablePage from "./Table";
 
 
 const productList = [
@@ -153,7 +154,7 @@ export default function QuotationTable() {
     );
   };
 
-  const columns:ColumnType<ProductRow>[] = [
+  const columns: TableColumnsType<ProductRow> = [
     // { title: "#", dataIndex: "id", width: 50, align: "center" },
     {
       title: "Brand",
@@ -314,33 +315,15 @@ export default function QuotationTable() {
   ];
 
   return (
-    <div className="max-w-[1500px] mx-auto mb-6 px-4">
+    <div className="lg:max-w-[1500px] mx-auto mb-6 px-4">
       <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
       <TopBar dataSource={dataSource} setDataSource={setDataSource}/>
-      {/* <Table
-      className="custom-table"
-        columns={columns}
-        dataSource={dataSource}
-        pagination={false}
-        size="small"
-        scroll={{ x: "max-content" }}
-        bordered
-        style={{ minWidth: "900px" }}
-      /> */}
-      <Table
-  className="custom-table"
-  columns={columns}
-  dataSource={dataSource}
-  pagination={false}
-  size="small"
-  scroll={{ x: "max-content" }}
-  bordered
-  rowKey="key"  
-  style={{ minWidth: "900px" }}
-/>
+    
+      <TablePage columns={columns} dataSource={dataSource} />
 
       <BottomSection dataSource={dataSource} setDataSource={setDataSource} />
     </div>
     </div>
+
   );
 }
