@@ -145,7 +145,7 @@ export default function ForPc() {
                   >
                     <div className="flex items-center">
                       <UserOutlined className="mr-2 text-gray-500" />
-                      My Profile
+                      Manage Profile
                     </div>
                   </Link>
                   <button

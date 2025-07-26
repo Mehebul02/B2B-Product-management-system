@@ -69,15 +69,15 @@ export default function CompanyInformation() {
   }
 
   return (
-    <div className="bg-white rounded-lg px-8 py-8 shadow-lg max-w-8xl mx-auto">
+    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto">
       {/* Header */}
-      <h1 className="text-xl font-semibold text-center text-gray-900 mb-8">Company Information</h1>
+      <h1 className="text-3xl font-roboto font-semibold text-center text-gray-900 mb-8">Company Information</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {/* Basic Company Information Section */}
         <div>
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 flex items-center">
-            <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
+            <span className="w-1 h-1 bg-black text-[22px] rounded-full mr-2"></span>
             Basic Company Information
           </h2>
 
@@ -150,7 +150,7 @@ export default function CompanyInformation() {
 
         {/* Registered Business Address Section */}
         <div>
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 flex items-center">
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
             <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
             Registered Business Address
           </h2>
@@ -270,7 +270,7 @@ export default function CompanyInformation() {
 
         {/* Primary Business Contact Section */}
         <div>
-          <h2 className="text-sm font-semibold text-gray-900 mb-4 flex items-center">
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
             <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
             Primary Business Contact
           </h2>

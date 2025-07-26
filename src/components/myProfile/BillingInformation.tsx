@@ -53,22 +53,22 @@ export default function CompanyBillingTab() {
   }
 
   return (
-    <div className="bg-white rounded-lg px-8 py-8 shadow-lg max-w-8xl mx-auto">
+    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto">
       {/* Header */}
-      <h1 className="text-xl font-semibold text-center text-gray-900 mb-8">Billing Information</h1>
+      <h1 className="text-[32px] font-bold text-center text-gray-900 mb-8">Billing Information</h1>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         {/* Billing Details Section */}
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-sm font-semibold text-gray-900 flex items-center">
-            <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
+          <h2 className="text-[22px] font-semibold text-gray-900 flex items-center">
+            <span className="w-1 h-1 text-[22px] bg-black rounded-full mr-2"></span>
             Billing Details
           </h2>
           <Controller
             name="sameAsRegisteredBusiness"
             control={control}
             render={({ field }) => (
-              <Checkbox {...field} checked={field.value} className="text-sm">
+              <Checkbox {...field} checked={field.value} className="text-[16px]">
                 Same as registered business
               </Checkbox>
             )}
@@ -251,7 +251,7 @@ export default function CompanyBillingTab() {
         <div className="mt-6 mb-6">
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-center">
             <InfoCircleOutlined className="text-blue-500 mr-2" />
-            <span className="text-sm text-gray-700">
+            <span className="text-[16px] text-gray-700">
               <span className="font-medium">Payment Conditions:</span>{" "}
               <span className="text-blue-600">Advance Payment</span>
             </span>

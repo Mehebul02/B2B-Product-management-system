@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect } from "react";
-import { Modal, Button, Input, Select } from "antd";
+import { Modal } from "antd";
 import { useForm, Controller } from "react-hook-form";
-
-const { Option } = Select;
 
 interface EditUserModalProps {
   visible: boolean;
@@ -12,7 +10,12 @@ interface EditUserModalProps {
   user: any;
 }
 
-const EditUserModal: React.FC<EditUserModalProps> = ({ visible, onClose, onSubmit, user }) => {
+const EditUserModal: React.FC<EditUserModalProps> = ({
+  visible,
+  onClose,
+  onSubmit,
+  user,
+}) => {
   const { control, handleSubmit, reset } = useForm({
     defaultValues: {
       name: "",
@@ -34,67 +37,108 @@ const EditUserModal: React.FC<EditUserModalProps> = ({ visible, onClose, onSubmi
   };
 
   return (
-    <Modal title="Edit Info" open={visible} onCancel={onClose} footer={null}>
-      <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
+    <Modal
+      title="Edit Info"
+      open={visible}
+      onCancel={onClose}
+      footer={null}
+      className="p-6 max-w-4xl rounded-xl"
+    >
+      <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-5">
         <div className="flex gap-4">
           <div className="w-1/2">
-            <label>User Name</label>
+            <label className="block mb-1 text-sm font-medium">User Name</label>
             <Controller
               name="name"
               control={control}
-              render={({ field }) => <Input {...field} />}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  type="text"
+                  className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                />
+              )}
             />
           </div>
           <div className="w-1/2">
-            <label>Email</label>
+            <label className="block mb-1 text-sm font-medium">Email</label>
             <Controller
               name="email"
               control={control}
-              render={({ field }) => <Input {...field} />}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  type="email"
+                  className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                />
+              )}
             />
           </div>
         </div>
 
         <div className="flex gap-4">
           <div className="w-1/2">
-            <label>Role</label>
+            <label className="block mb-1 text-sm font-medium">Role</label>
             <Controller
               name="role"
               control={control}
-              render={({ field }) => <Input {...field} />}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  type="text"
+                  className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                />
+              )}
             />
           </div>
           <div className="w-1/2">
-            <label>Status</label>
+            <label className="block mb-1 text-sm font-medium">Status</label>
             <Controller
               name="status"
               control={control}
-              render={({ field }) => <Input {...field} />}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  type="text"
+                  className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                />
+              )}
             />
           </div>
         </div>
 
         <div>
-          <label>Action</label>
+          <label className="block mb-1 text-sm font-medium">Action</label>
           <Controller
             name="status"
             control={control}
             render={({ field }) => (
-              <Select {...field} style={{ width: "100%" }}>
-                <Option value="Active">Active</Option>
-                <Option value="Inactive">Inactive</Option>
-              </Select>
+              <select
+                {...field}
+                className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              >
+                <option value="">Select status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
             )}
           />
         </div>
 
-        <div className="flex justify-between pt-4">
-          <Button onClick={onClose} danger>
+        <div className="flex justify-end pt-4 space-x-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition"
+          >
             Cancel
-          </Button>
-          <Button type="primary" htmlType="submit">
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 bg-black text-white rounded  transition"
+          >
             Save
-          </Button>
+          </button>
         </div>
       </form>
     </Modal>

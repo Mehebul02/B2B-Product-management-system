@@ -13,7 +13,11 @@ interface TabBarProps {
 
 export default function TabBar({ tabs, activeTab, onTabChange }: TabBarProps) {
   return (
+    <div>
+    <h1 className="font-roboto font-semibold text-[32px] mt-[44px] underline underline-offset-4  ">Manage Account</h1>
     <div className="flex gap-2 mt-4 md:mt-10  mb-8">
+      
+      
       {tabs.map((tab) => (
         <button
           key={tab.key}
@@ -27,6 +31,8 @@ export default function TabBar({ tabs, activeTab, onTabChange }: TabBarProps) {
           {tab.label}
         </button>
       ))}
+      
+    </div>
     </div>
   )
 }

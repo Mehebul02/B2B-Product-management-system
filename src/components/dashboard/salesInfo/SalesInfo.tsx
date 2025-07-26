@@ -106,7 +106,7 @@ const SalesInformation: React.FC = () => {
         }}
         bordered={false}
         rowClassName={() => "bg-white"}
-        className="rounded-xl font-roboto overflow-hidden custom-table"
+        className="rounded-xl font-roboto overflow-hidden "
       />
     </div>
   );

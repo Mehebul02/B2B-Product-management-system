@@ -58,7 +58,7 @@ export default function AccountSettingsPage() {
 
   return (
     <div className="min-h-screen  ">
-      <div className="max-w-6xl mx-auto bg-white p-8 rounded-xl shadow-md">
+      <div className="max-w-8xl mx-auto bg-white p-6 rounded-xl shadow-2xl">
         <h1 className="text-3xl font-bold text-center mb-10">Account Settings</h1>
 
         {/* Password & Security Section */}
@@ -70,7 +70,7 @@ export default function AccountSettingsPage() {
 
             {/* Current Password */}
             <div>
-              <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="currentPassword" className="block text-sm  text-gray-700">
                 Current Password*
               </label>
               <div className="relative mt-1">
@@ -82,7 +82,7 @@ export default function AccountSettingsPage() {
                     <input
                       id="currentPassword"
                       type={showCurrentPassword ? "text" : "password"}
-                      className="w-full border-b border-gray-300 focus:outline-none focus:border-blue-600 py-2 pr-10"
+                      className="w-full twxt-sm  border-b border-gray-300 focus:outline-none focus:border-blue-600 py-2 pr-10"
                       placeholder="Enter current password"
                       {...field}
                     />
@@ -103,7 +103,7 @@ export default function AccountSettingsPage() {
 
             {/* New Password */}
             <div>
-              <label htmlFor="newPassword" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="newPassword" className="block text-sm  text-gray-700">
                 New Password*
               </label>
               <div className="relative mt-1">
@@ -142,7 +142,7 @@ export default function AccountSettingsPage() {
 
             {/* Confirm Password */}
             <div>
-              <label htmlFor="confirmNewPassword" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="confirmNewPassword" className="block text-sm  text-gray-700">
                 Confirm New Password*
               </label>
               <div className="relative mt-1">
