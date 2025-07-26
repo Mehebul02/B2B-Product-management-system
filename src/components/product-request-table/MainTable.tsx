@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Input,
@@ -77,7 +77,7 @@ export default function QuotationTable() {
   const [dataSource, setDataSource] = useState<ProductRow[]>(
     Array.from({ length: 20 }, (_, i) => ({
       key: String(i + 1),
-      id: i + 1,
+      id: 1+i,
       productName: "",
       brand: "",
       quantity: "",
@@ -92,12 +92,51 @@ export default function QuotationTable() {
     }))
   );
 
- const deleteRow = (key: string) => {
-    setDataSource(dataSource.filter((row) => row.key !== key));
-  };
+//  const deleteRow = (key: string) => {
+//     setDataSource(prev => prev.filter(item => item.key !== key));
+//   };
+
+// const handleDataDelete = (key: string) => {
+//   console.log("Before delete:", dataSource);
+//   console.log("Trying to delete:", key);
+
+//   setDataSource((prev) => prev.filter((item) => item.key !== key));
+  
+//   console.log("Deleted:", key);
+// };
+const deleteRow = (key: string) => {
+  setDataSource((prev) => {
+    const updated = prev.filter(item => item.key !== key);
+    return updated.map((item, index) => ({
+      ...item,
+      id: index + 1
+    }));
+  });
+};
+
+const handleDataDelete = (key: string) => {
+  console.log("Before delete:", dataSource);
+  console.log("Trying to delete:", key);
+
+  setDataSource((prev) => {
+    const updated = prev.filter((item) => item.key !== key);
+    return updated.map((item, index) => ({
+      ...item,
+      id: index + 1
+    }));
+  });
+
+  console.log("Deleted:", key);
+};
 
 
 
+  useEffect(() => {
+    const saved = localStorage.getItem("products");
+    if (saved) {
+      setDataSource(JSON.parse(saved));
+    }
+  }, []);
 
   const updateRow = (key: string, field: string, value: any) => {
     setDataSource((prev) =>
@@ -155,7 +194,7 @@ export default function QuotationTable() {
   };
 
   const columns: TableColumnsType<ProductRow> = [
-    // { title: "#", dataIndex: "id", width: 50, align: "center" },
+    { title: "#", dataIndex: "id", width: 50, align: "center" },
     {
       title: "Brand",
       dataIndex: "brand",
@@ -185,7 +224,7 @@ export default function QuotationTable() {
       width: 250,
       align: "center",
       render: (text: string, record: ProductRow) => (
-     <div style={{ position: "relative", fontSize: 16, fontFamily: "Roboto" }}>
+     <div style={{ position: "relative", fontSize: 16, fontFamily: "Roboto",cursor: "pointer" }}>
   <Input
     value={text}
     size="small"
@@ -199,9 +238,11 @@ export default function QuotationTable() {
           : record.isProductValid
           ? "#B2DBC1"
           : undefined,
-      cursor: record.isProductValid === false ? "pointer" : "default",
+      cursor: "pointer",
+      // record.isProductValid === false ? "pointer" : "default"
       border: "1px solid transparent",
       padding: "4px 11px",
+      
       paddingRight:
         record.isProductValid !== undefined ? 30 : undefined, 
     }}
@@ -220,7 +261,7 @@ export default function QuotationTable() {
         fontWeight: "bold",
       }}
     >
-      {record.isProductValid ? <TbCheck /> : <X className="!text-sm"/>}
+      {record.isProductValid ? <TbCheck /> : <X onClick={() => handleDataDelete(record.key)} className="!text-sm"/>}
     </span>
   )}
 
@@ -269,6 +310,8 @@ export default function QuotationTable() {
 
       ),
     },
+
+
     {
       title: "Quantity",
       dataIndex: "quantity",
@@ -317,7 +360,7 @@ export default function QuotationTable() {
   return (
     <div className="lg:max-w-[1500px] mx-auto mb-6 px-4">
       <div style={{ background: "#fff", paddingBottom: 24 }} className="mb-10 px-4">
-      <TopBar dataSource={dataSource} setDataSource={setDataSource}/>
+      <TopBar dataSource={dataSource} setDataSource={setDataSource} />
     
       <TablePage columns={columns} dataSource={dataSource} />
 

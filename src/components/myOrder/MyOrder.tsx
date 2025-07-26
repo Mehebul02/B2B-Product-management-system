@@ -168,13 +168,13 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
   const getStatusBgColor = (status: string) => {
     switch (status) {
       case "New":
-        return "#dbeafe" // blue background
+        return "#dbeafe" 
       case "Processing":
-        return "#fef3c7" // orange background
+        return "#fef3c7" 
       case "Completed":
-        return "#d1fae5" // green background
+        return "#d1fae5" 
       default:
-        return "#f3f4f6" // gray background
+        return "#f3f4f6" 
     }
   }
 

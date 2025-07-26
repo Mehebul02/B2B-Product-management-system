@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Typography } from "antd";
+import { Badge, Button, Typography } from "antd";
 import {
   UserOutlined,
   ShoppingCartOutlined,
@@ -16,6 +16,7 @@ import Container from "../Container";
 
 import { IoMdMail } from "react-icons/io";
 import { FaPhoneAlt } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
 const { Text } = Typography;
 
@@ -30,6 +31,25 @@ const navLinks = [
 
 export default function ForPc() {
   const pathname = usePathname();
+const [cartCount, setCartCount] = useState(0);
+
+  // localStorage theke initial value load koro
+  useEffect(() => {
+    const storedCount = localStorage.getItem("clickCount");
+    setCartCount(storedCount ? parseInt(storedCount, 10) : 0);
+
+    // Listener add koro event er jonno
+    const handleCartUpdated = () => {
+      const updatedCount = localStorage.getItem("clickCount");
+      setCartCount(updatedCount ? parseInt(updatedCount, 10) : 0);
+    };
+
+    window.addEventListener("cartUpdated", handleCartUpdated);
+
+    return () => {
+      window.removeEventListener("cartUpdated", handleCartUpdated);
+    };
+  }, []);
 
   return (
     <div className="hidden lg:block w-full font-roboto">
@@ -107,21 +127,22 @@ export default function ForPc() {
               </div>
 
               {/* Navigation links */}
-              <div className="flex items-center space-x-8">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className={`text-white text-[19px] hover:font-bold transition-colors  font-roboto ${isActive ? "underline" : ""
-                        }`}
-                    >
-                      {link.name}
-                    </Link>
-                  );
-                })}
-              </div>
+    <div className="flex items-center space-x-8">
+  {navLinks.map((link) => {
+    const isActive = pathname === link.href;
+    return (
+      <Link
+        key={link.name}
+        href={link.href}
+        className={`text-white text-[19px] font-roboto transition-colors hover:font-bold ${isActive ? "font-bold underline" : ""
+          }`}
+      >
+        {link.name}
+      </Link>
+    );
+  })}
+</div>
+
             
 
             {/* Right side buttons */}
@@ -159,21 +180,21 @@ export default function ForPc() {
                   </button>
                 </div>
               </div>
-              <Link href="/add-to-cart">
-                <Button
-                  icon={<ShoppingCartOutlined className="text-xl" />}
-                  className="!bg-yellow-400 !text-black hover:!text-[#222934] hover:!bg-white font-medium px-5 h-10 flex font-roboto text-base items-center"
-                  style={{
-                    borderRadius: "6px",
-                    boxShadow: "none",
-                    border: "none",
-                  }}
-                >
-                  Cart
-                </Button>
-
-
-              </Link>
+             <Link href="/add-to-cart">
+      <Badge count={cartCount} offset={[5, 0]}>
+        <Button
+          icon={<ShoppingCartOutlined className="text-xl" />}
+          className="!bg-yellow-400 !text-black hover:!text-[#222934] hover:!bg-white font-medium px-5 h-10 flex font-roboto text-base items-center"
+          style={{
+            borderRadius: "6px",
+            boxShadow: "none",
+            border: "none",
+          }}
+        >
+          Cart
+        </Button>
+      </Badge>
+    </Link>
 
             </div>
           </div>

@@ -54,27 +54,31 @@ export default function AllOrdersPage() {
       title: "Order ID",
       dataIndex: "id",
       key: "id",
-      className: "text-gray-900 font-medium",
+      className: " text-center ",
     },
     {
       title: "Customer",
       dataIndex: "customer",
       key: "customer",
+      className: " text-center ",
     },
     {
       title: "Date",
       dataIndex: "date",
       key: "date",
+      className: " text-center ",
     },
     {
       title: "Total",
       dataIndex: "total",
       key: "total",
+      className: " text-center ",
     },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
+      className: " text-center ",
       render: (status: "Shipped" | "Processing" | "Delivered", record: Order) => (
         <Select
           value={status}
@@ -112,6 +116,7 @@ export default function AllOrdersPage() {
     {
       title: "Actions",
       key: "actions",
+      className: " text-center ",
       render: (_: any, record: Order) => (
         <Dropdown
           overlay={

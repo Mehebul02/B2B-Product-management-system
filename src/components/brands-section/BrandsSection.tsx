@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { DownloadOutlined } from "@ant-design/icons";
-import { Button } from "antd";
+
 import type { StaticImageData } from "next/image";
 import image1 from "@/assets/home/image.png";
 import { useState } from "react";
 import { logo1, logo2, logo3, logo4, logo5 } from "@/assets";
 import Container from "../shared/Container";
+import PdfDownloadButton from "./ProductPrice";
 
 interface Brand {
   id: number;
@@ -18,7 +18,7 @@ interface Brand {
 }
 
 const brandsData: Brand[] = [
-  { id: 1, name: "ABB", logo: image1, availabilityDate: "Avail. till - 23 April, 2023", pdfUrl: "/path/to/abb-price-list.pdf" },
+  { id: 1, name: "ABB", logo: image1, availabilityDate: "Avail. till - 23 April, 2023", pdfUrl: "/public/fdfs/Product_Price_List.pdf" },
   { id: 2, name: "AECO", logo: logo3, availabilityDate: "Avail. till - 29 April, 2023",pdfUrl: "/path/to/abb-price-list.pdf"  },
   { id: 3, name: "Aventics", logo: logo2, availabilityDate: "Avail. till - 29 April, 2023",pdfUrl: "/path/to/abb-price-list.pdf"  },
   { id: 4, name: "AB", logo: logo1, availabilityDate: "Avail. till - 29 April, 2023",pdfUrl: "/path/to/abb-price-list.pdf"  },
@@ -45,12 +45,16 @@ const brandsData: Brand[] = [
   { id: 25, name: "FAN", logo: "/placeholder.svg?height=60&width=120", availabilityDate: "Avail. till - 29 April, 2023" ,pdfUrl: "/path/to/abb-price-list.pdf"  },
 ];
 
+
 export default function BrandsPage() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
+
+
+
   return (
     <Container>
-      <div className="px-4 py-11 font-roboto">
+      <div className="px-4 py-11 font-roboto mt-10 lg:mt-0">
         <div className="text-center mb-6 font-roboto">
           <h1 className="text-[32px] font-bold text-[#383538]">
             Our <span className="text-[#BA3437]">Brands</span>
@@ -93,24 +97,9 @@ export default function BrandsPage() {
                     {brand.availabilityDate}
                   </span>
 
-                  {/* Only show download if PDF is available */}
-                  {brand.pdfUrl && (
-                    <a
-                      href={brand.pdfUrl}
-                      download
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Button
-                        type="primary"
-                        size="small"
-                        icon={<DownloadOutlined />}
-                        className="w-[100px] h-[28px] pt-[10px] pb-[10px] pl-[36px] pr-[36px] text-[12px] !bg-gray-900 mt-2 !border-gray-900 !text-white text-xs rounded-md shadow-[#0000001A] font-roboto"
-                      >
-                        Price List
-                      </Button>
-                    </a>
-                  )}
+                 
+                 
+                <PdfDownloadButton/>
                 </div>
               </div>
             </div>
