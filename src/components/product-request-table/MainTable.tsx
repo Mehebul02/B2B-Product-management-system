@@ -77,7 +77,7 @@ export default function QuotationTable() {
   const [dataSource, setDataSource] = useState<ProductRow[]>(
     Array.from({ length: 20 }, (_, i) => ({
       key: String(i + 1),
-      id: i + 1,
+      id: 1+i,
       productName: "",
       brand: "",
       quantity: "",
@@ -92,14 +92,43 @@ export default function QuotationTable() {
     }))
   );
 
- const deleteRow = (key: string) => {
-   
-    setDataSource(prev => prev.filter(item => item.key !== key));
-  };
+//  const deleteRow = (key: string) => {
+//     setDataSource(prev => prev.filter(item => item.key !== key));
+//   };
+
+// const handleDataDelete = (key: string) => {
+//   console.log("Before delete:", dataSource);
+//   console.log("Trying to delete:", key);
+
+//   setDataSource((prev) => prev.filter((item) => item.key !== key));
+  
+//   console.log("Deleted:", key);
+// };
+const deleteRow = (key: string) => {
+  setDataSource((prev) => {
+    const updated = prev.filter(item => item.key !== key);
+    return updated.map((item, index) => ({
+      ...item,
+      id: index + 1
+    }));
+  });
+};
 
 const handleDataDelete = (key: string) => {
-setDataSource(prev => prev.filter(item => item.key !== key));
-}
+  console.log("Before delete:", dataSource);
+  console.log("Trying to delete:", key);
+
+  setDataSource((prev) => {
+    const updated = prev.filter((item) => item.key !== key);
+    return updated.map((item, index) => ({
+      ...item,
+      id: index + 1
+    }));
+  });
+
+  console.log("Deleted:", key);
+};
+
 
 
   useEffect(() => {
@@ -108,15 +137,6 @@ setDataSource(prev => prev.filter(item => item.key !== key));
       setDataSource(JSON.parse(saved));
     }
   }, []);
-
-  // যখন dataSource বদলাবে তখন localStorage-এ সেভ করো
-  // useEffect(() => {
-  //   localStorage.setItem("products", JSON.stringify(dataSource));
-  // }, [dataSource]);
-
-  // const addToCart = (newProduct: ProductRow) => {
-  //   setDataSource(prev => [...prev, newProduct]);
-  // };
 
   const updateRow = (key: string, field: string, value: any) => {
     setDataSource((prev) =>
@@ -290,6 +310,8 @@ setDataSource(prev => prev.filter(item => item.key !== key));
 
       ),
     },
+
+
     {
       title: "Quantity",
       dataIndex: "quantity",
