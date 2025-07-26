@@ -166,7 +166,7 @@ const [cartCount, setCartCount] = useState(0);
                   >
                     <div className="flex items-center">
                       <UserOutlined className="mr-2 text-gray-500" />
-                      My Profile
+                      Manage Profile
                     </div>
                   </Link>
                   <button

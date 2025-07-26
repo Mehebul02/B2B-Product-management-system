@@ -1,7 +1,7 @@
 "use client"
 
-import AccountSettings from "@/components/accountSetting/AccountSettings"
-import CompanyBillingTab from "@/components/myProfile/CompanyDataTab"
+import AccountSettings from "@/components/myProfile/accountSetting/AccountSettings"
+import CompanyBillingTab from "@/components/myProfile/BillingInformation"
 import CompanyInformation from "@/components/myProfile/CompanyInformation"
 
 import ShippingAddressesTab from "@/components/myProfile/ShippingAddressTab"

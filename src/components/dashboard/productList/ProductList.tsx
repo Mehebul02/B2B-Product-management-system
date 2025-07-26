@@ -4,11 +4,14 @@ import React, { useState } from "react";
 import { Input, Table, Image } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import "../../shared/layout/custom-Sidebar.css"
+import img1 from '../../../assets/home/image.png'
 const { Search } = Input;
+
+import type { StaticImageData } from "next/image";
 
 interface Product {
   key: string;
-  logo: string;
+  logo: string | StaticImageData;
   brandName: string;
   name: string;
   price: string;
@@ -19,7 +22,7 @@ interface Product {
 const productData: Product[] = [
   {
     key: "1",
-    logo: "/logos/sick.png",
+    logo: img1,
     brandName: "Sick",
     name: "Eco-Friendly Bamboo Toothbrushes",
     price: "$4.99",

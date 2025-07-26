@@ -144,7 +144,6 @@ console.log('order data',orderData);
 
   const columns = [
     { title: "Product Name", dataIndex: "productName", key: "productName" },
-    { title: "Description", dataIndex: "description", key: "description" },
     { title: "Quantity", dataIndex: "quantity", key: "quantity" },
     { title: "Unit Price", dataIndex: "unitPrice", key: "unitPrice" },
     { title: "Total", dataIndex: "total", key: "total" }

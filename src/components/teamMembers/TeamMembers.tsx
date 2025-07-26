@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import { Table, Button, Dropdown, Menu, Tag } from "antd";
-import { EditOutlined, DeleteOutlined, PlusOutlined, MoreOutlined } from "@ant-design/icons";
+import {
+  EditOutlined,
+  DeleteOutlined,
+  PlusOutlined,
+  MoreOutlined,
+} from "@ant-design/icons";
+import Swal from "sweetalert2";
 import AddUserModal from "./AddUserModal";
 import EditUserModal from "./EditUserModal";
 
@@ -43,8 +49,21 @@ const TeamMembers: React.FC = () => {
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
   const [editingUser, setEditingUser] = useState<UserData | null>(null);
 
-  const handleDelete = (key: string) => {
-    setUsers(users.filter((user) => user.key !== key));
+  const handleDelete = async (key: string) => {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "Do you really want to delete this user?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    });
+
+    if (result.isConfirmed) {
+      setUsers(users.filter((user) => user.key !== key));
+      Swal.fire("Deleted!", "The user has been deleted.", "success");
+    }
   };
 
   const handleAddUser = (data: Omit<UserData, "key">) => {
@@ -59,7 +78,11 @@ const TeamMembers: React.FC = () => {
   const handleEditUser = (data: Omit<UserData, "key">) => {
     if (editingUser) {
       const updatedUser: UserData = { ...editingUser, ...data };
-      setUsers(users.map((user) => (user.key === editingUser.key ? updatedUser : user)));
+      setUsers(
+        users.map((user) =>
+          user.key === editingUser.key ? updatedUser : user
+        )
+      );
       setEditingUser(null);
     }
     setIsEditModalVisible(false);
@@ -124,10 +147,15 @@ const TeamMembers: React.FC = () => {
   ];
 
   return (
-    <div className="shadow-sm">
-      <div className="flex justify-end mb-4">
+    <div className="max-w-8xl mx-auto bg-white p-6 shadow-2xl">
+      <h1 className="text-3xl font-bold text-center">Team Members</h1>
+      <div className="flex justify-end mb-6">
         <Button
-          style={{ backgroundColor: "#000", borderColor: "#4F46E5", color: "#fff" }}
+          style={{
+            backgroundColor: "#000",
+            borderColor: "#4F46E5",
+            color: "#fff",
+          }}
           icon={<PlusOutlined />}
           onClick={() => setIsAddModalVisible(true)}
         >

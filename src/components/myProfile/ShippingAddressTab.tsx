@@ -46,9 +46,9 @@ export default function ShippingAddressesTab() {
   }
 
   return (
-    <div className="bg-white rounded-lg px-8 py-8 shadow-lg max-w-8xl mx-auto">
+    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto">
       {/* Header */}
-      <h1 className="text-xl font-semibold text-center text-gray-900 mb-8">Shipping Addresses</h1>
+      <h1 className="text-[32px] font-bold text-center text-gray-900 mb-8">Shipping Addresses</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Country */}

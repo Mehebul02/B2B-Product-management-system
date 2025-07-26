@@ -85,7 +85,7 @@ const AddUserModal: React.FC<AddUserModalProps> = ({ visible, onClose, onSubmit 
           <Button onClick={onClose} danger>
             Cancel
           </Button>
-          <Button type="primary" htmlType="submit">
+          <Button className="px-4 py-2 bg-black text-white rounded  transition" htmlType="submit">
             Save
           </Button>
         </div>
