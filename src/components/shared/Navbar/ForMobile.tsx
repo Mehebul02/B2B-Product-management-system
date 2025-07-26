@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Typography, Drawer } from "antd";
+import { Button, Typography, Drawer, Badge } from "antd";
 import {
   UserOutlined,
   PhoneOutlined,
@@ -23,11 +23,13 @@ const navLinks = [
   { name: "Product Catalogue", href: "/" },
   { name: "Saved Quotes", href: "/saveOrder" },
   { name: "Order History", href: "/myOrder" },
+  { name: "Contact Us", href: "/contactUs" },
 ];
 
 export default function ForMobile() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+const [cartCount, setCartCount] = useState(0);
 
   const showDrawer = () => {
     setOpen(true);
@@ -36,7 +38,23 @@ export default function ForMobile() {
   const onClose = () => {
     setOpen(false);
   };
+ // localStorage theke initial value load koro
+  useEffect(() => {
+    const storedCount = localStorage.getItem("clickCount");
+    setCartCount(storedCount ? parseInt(storedCount, 10) : 0);
 
+    // Listener add koro event er jonno
+    const handleCartUpdated = () => {
+      const updatedCount = localStorage.getItem("clickCount");
+      setCartCount(updatedCount ? parseInt(updatedCount, 10) : 0);
+    };
+
+    window.addEventListener("cartUpdated", handleCartUpdated);
+
+    return () => {
+      window.removeEventListener("cartUpdated", handleCartUpdated);
+    };
+  }, []);
   return (
     <div className="lg:hidden w-full fixed top-0 left-0 z-50 bg-white shadow-sm">
       {/* Top section - white background */}
@@ -57,7 +75,8 @@ export default function ForMobile() {
           {/* Right side buttons */}
           <div className="flex items-center gap-3">
             <Link href="/add-to-cart">
-              <Button
+              <Badge count={cartCount} offset={[5, 0]}>
+<Button
                 icon={<ShoppingCartOutlined className="text-lg" />}
                 className="bg-yellow-400 text-black hover:bg-gray-100 hover:text-gray-900 font-medium px-3 h-9 flex items-center justify-center"
                 style={{
@@ -66,6 +85,8 @@ export default function ForMobile() {
                   minWidth: "40px",
                 }}
               />
+              </Badge>
+              
             </Link>
 
             {/* Menu button */}
@@ -136,8 +157,8 @@ export default function ForMobile() {
                 key={link.name}
                 href={link.href}
                 onClick={onClose}
-                className={`block py-3 px-2 text-white font-medium rounded transition-colors ${
-                  pathname === link.href ? "bg-gray-700" : "hover:bg-gray-700"
+                className={`block py-3 px-2 text-white font-medium rounded transition-colors font-roboto ${
+                  pathname === link.href ? "bg-gray-700 font-bold" : "hover:bg-gray-700"
                 }`}
               >
                 {link.name}
@@ -146,8 +167,8 @@ export default function ForMobile() {
           </div>
 
           {/* Contact information */}
-          <div className="px-4 py-4 border-t border-gray-700">
-            <Text strong className="text-white block mb-3">Contact Via:</Text>
+          <div className="px-4 py-4 border-t border-gray-700 font-roboto">
+            <Text strong className="text-white block mb-3 font-roboto text-xl">Contact Via:</Text>
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <PhoneOutlined className="text-white" />
@@ -180,7 +201,7 @@ export default function ForMobile() {
         </div>
 
         {/* User section */}
-        <div className="px-4 py-4 border-t border-gray-700">
+        <div className="px-4 py-4 border-t border-gray-700 font-roboto">
           <div className="flex flex-col items-center mb-3">
             <UserOutlined className="text-xl text-white" />
             <div className="text-white text-sm mt-1">Username</div>
@@ -192,13 +213,13 @@ export default function ForMobile() {
               onClick={onClose}
               className="block w-full text-left p-2 text-white hover:bg-gray-700 rounded transition-colors"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 font-roboto">
                 <UserOutlined />
-                My Profile
+               Manage Account
               </div>
             </Link>
             <button
-              className="block w-full text-left p-2 text-white hover:bg-gray-700 rounded transition-colors"
+              className="block w-full text-left p-2 text-white hover:bg-gray-700 rounded transition-colors font-roboto"
               onClick={() => {
                 // logout logic
                 onClose();

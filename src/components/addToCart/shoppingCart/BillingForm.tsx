@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 export default function BillingForm({ setShowForm }: { setShowForm: (show: boolean) => void }) {
   return (
     <div className=" flex items-center justify-center p-4 font-roboto">
-      <Card className="w-full max-w-7xl">
+      <Card className="w-full lg:max-w-7xl">
         <CardHeader className="text-center pb-6">
           <CardTitle className="text-3xl font-bold text-gray-900">Billing Information</CardTitle>
         </CardHeader>

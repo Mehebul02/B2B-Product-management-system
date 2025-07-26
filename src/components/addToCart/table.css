@@ -1,0 +1,19 @@
+.ant-table-thead > tr > th {
+  background-color: #000000 !important;
+  color: white !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid #475569 !important;
+font-family: "roboto" !important;
+text-align: center !important;
+}
+
+.ant-table-thead > tr > th::before {
+  display: none !important;
+  font-family: "roboto" !important;
+}
+
+ .ant-table-tbody > tr > td {
+  background-color: #f9fafb !important;
+  color: black !important;
+  text-align: center !important;
+}

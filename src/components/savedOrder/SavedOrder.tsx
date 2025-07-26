@@ -219,7 +219,7 @@ export default function SavedOrder() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
+        <div style={{ overflowX: "auto" }}  className="!max-w-[85vw] bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
           <Table
             columns={columns}
             dataSource={filteredData}
@@ -228,9 +228,11 @@ export default function SavedOrder() {
             className="custom-saved-order-table"
             size="middle"
           />
+<div className="mt-14">
 
+</div>
           {/* Pagination */}
-          <div className="flex justify-center py-6 bg-white border-t border-gray-100">
+          {/* <div className="flex justify-center py-6 bg-white border-t border-gray-100">
             <div className="flex items-center gap-2">
               <Button type="text" className="text-gray-400 hover:text-gray-600">
                 {"<"}
@@ -254,7 +256,7 @@ export default function SavedOrder() {
                 {">"}
               </Button>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 

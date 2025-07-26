@@ -148,7 +148,7 @@ const TeamMembers: React.FC = () => {
 
   return (
     <div className="max-w-8xl mx-auto bg-white p-6 shadow-2xl">
-      <h1 className="text-3xl font-bold text-center">Team Members</h1>
+      <h1 className="text-3xl font-bold text-center mb-4 lg:mb-0">Team Members</h1>
       <div className="flex justify-end mb-6">
         <Button
           style={{
@@ -163,12 +163,17 @@ const TeamMembers: React.FC = () => {
         </Button>
       </div>
 
-      <Table
-        columns={columns}
-        dataSource={users}
-        pagination={false}
-        className="custom-ant-table"
-      />
+    <div style={{ overflowX: "auto" }} className='!max-w-[85vw]' >
+  <Table
+    columns={columns}
+    dataSource={users}
+    pagination={false}
+    className="custom-ant-table"
+    scroll={{ x: true }}
+    style={{ minWidth: 900 }}
+  />
+</div>
+
 
       <AddUserModal
         visible={isAddModalVisible}

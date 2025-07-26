@@ -76,7 +76,7 @@ export default function CompanyInformation() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {/* Basic Company Information Section */}
         <div>
-          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center font-roboto">
             <span className="w-1 h-1 bg-black text-[22px] rounded-full mr-2"></span>
             Basic Company Information
           </h2>
@@ -84,7 +84,7 @@ export default function CompanyInformation() {
           <div className="space-y-4">
             {/* Company Name */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Company Name</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto ">Company Name</label>
               <Controller
                 name="companyName"
                 control={control}
@@ -98,7 +98,7 @@ export default function CompanyInformation() {
 
             {/* Company Registration Number */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Company Registration Number</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Company Registration Number</label>
               <Controller
                 name="companyRegistrationNumber"
                 control={control}
@@ -120,7 +120,7 @@ export default function CompanyInformation() {
 
             {/* VAT Number */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">VAT Number</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">VAT Number</label>
               <Controller
                 name="vatNumber"
                 control={control}
@@ -134,7 +134,7 @@ export default function CompanyInformation() {
 
             {/* EORI Number */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">EORI Number</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">EORI Number</label>
               <Controller
                 name="eoriNumber"
                 control={control}
@@ -150,7 +150,7 @@ export default function CompanyInformation() {
 
         {/* Registered Business Address Section */}
         <div>
-          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center font-roboto">
             <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
             Registered Business Address
           </h2>
@@ -158,7 +158,7 @@ export default function CompanyInformation() {
           <div className="space-y-4">
             {/* Company Name */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Company Name</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Company Name</label>
               <Controller
                 name="registeredCompanyName"
                 control={control}
@@ -174,7 +174,7 @@ export default function CompanyInformation() {
 
             {/* Address Line 1 */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Address Line 1</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Address Line 1</label>
               <Controller
                 name="addressLine1"
                 control={control}
@@ -194,7 +194,7 @@ export default function CompanyInformation() {
 
             {/* Address Line 2 */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Address Line 2</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Address Line 2</label>
               <Controller
                 name="addressLine2"
                 control={control}
@@ -212,7 +212,7 @@ export default function CompanyInformation() {
 
             {/* City */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">City</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">City</label>
               <Controller
                 name="city"
                 control={control}
@@ -226,7 +226,7 @@ export default function CompanyInformation() {
 
             {/* County/State */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">County/State</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">County/State</label>
               <Controller
                 name="countyState"
                 control={control}
@@ -240,7 +240,7 @@ export default function CompanyInformation() {
 
             {/* Postal Code */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Postal Code</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Postal Code</label>
               <Controller
                 name="postalCode"
                 control={control}
@@ -254,7 +254,7 @@ export default function CompanyInformation() {
 
             {/* Country */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Country</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Country</label>
               <Controller
                 name="country"
                 control={control}
@@ -270,7 +270,7 @@ export default function CompanyInformation() {
 
         {/* Primary Business Contact Section */}
         <div>
-          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center">
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-4 flex items-center font-roboto">
             <span className="w-1 h-1 bg-black rounded-full mr-2"></span>
             Primary Business Contact
           </h2>
@@ -278,7 +278,7 @@ export default function CompanyInformation() {
           <div className="space-y-4">
             {/* Contact Name */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Contact Name</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Contact Name</label>
               <Controller
                 name="contactName"
                 control={control}
@@ -292,7 +292,7 @@ export default function CompanyInformation() {
 
             {/* Email Address */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Email Address</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Email Address</label>
               <Controller
                 name="emailAddress"
                 control={control}
@@ -318,7 +318,7 @@ export default function CompanyInformation() {
 
             {/* Phone Number */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Phone Number</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Phone Number</label>
               <Controller
                 name="phoneNumber"
                 control={control}
@@ -332,7 +332,7 @@ export default function CompanyInformation() {
 
             {/* WhatsApp Number */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">WhatsApp Number</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">WhatsApp Number</label>
               <Controller
                 name="whatsappNumber"
                 control={control}
@@ -344,7 +344,7 @@ export default function CompanyInformation() {
 
             {/* Website */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Website</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Website</label>
               <Controller
                 name="website"
                 control={control}
@@ -362,7 +362,7 @@ export default function CompanyInformation() {
 
             {/* Industry */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Industry</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Industry</label>
               <Controller
                 name="industry"
                 control={control}
@@ -380,7 +380,7 @@ export default function CompanyInformation() {
 
             {/* Company Size */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Company Size</label>
+              <label className="block text-xs font-medium text-gray-700 mb-2 font-roboto">Company Size</label>
               <Controller
                 name="companySize"
                 control={control}
@@ -398,7 +398,7 @@ export default function CompanyInformation() {
             type="primary"
             htmlType="submit"
             size="large"
-            className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900"
+            className="bg-gray-800 hover:!bg-[#45546d] border-gray-800 hover:border-gray-900 font-roboto"
             style={{
               backgroundColor: "#374151",
               borderColor: "#374151",

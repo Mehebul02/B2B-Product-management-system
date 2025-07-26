@@ -179,7 +179,7 @@ export default function AccountSettingsPage() {
 
             <button
               type="submit"
-              className="bg-black text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+              className="bg-black text-white px-6 py-2 rounded-md hover:!bg-[#45546d] transition"
             >
               Change Password
             </button>
