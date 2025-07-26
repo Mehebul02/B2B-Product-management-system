@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {  useState } from 'react';
 import { union } from '@/assets';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Row, Space, Typography } from 'antd';
@@ -12,14 +12,30 @@ const { Title, Text } = Typography;
 
 import { FaRegTrashAlt } from 'react-icons/fa';
 import Link from 'next/link';
+import { toast } from 'sonner';
 
 type TopBarProps = {
   dataSource: ProductRow[];
   setDataSource: React.Dispatch<React.SetStateAction<ProductRow[]>>;
 };
 
-const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource }) => {
+const TopBar: React.FC<TopBarProps> = ({ dataSource, setDataSource,  }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+ 
+const handleAddToCart = () => {
+  const storedCount = localStorage.getItem("clickCount");
+  const currentCount = storedCount ? parseInt(storedCount, 10) : 0;
+  const newCount = currentCount + 1;
+
+  localStorage.setItem("clickCount", newCount.toString());
+toast.success("Product added to cart successfully!");
+  // Custom event fire koro jate onno component jana jai count update holo
+  window.dispatchEvent(new Event("cartUpdated"));
+};
+
+
+
+
 console.log(dataSource);
   return (
     <div>
@@ -121,7 +137,7 @@ console.log(dataSource);
                       <RFQModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
                      </div>
 
-                      <Button
+                      <Button   onClick={handleAddToCart}
                         className="!text-[17px] font-roboto p-2 px-4 h-[41px]"
                         type="primary"
                         icon={<MdAddCircleOutline />}
