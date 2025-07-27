@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Table, Image } from "antd";
+import { Input, Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import "../../shared/layout/custom-Sidebar.css"
 import img1 from '../../../assets/home/image.png'
@@ -9,6 +9,7 @@ import img1 from '../../../assets/home/image.png'
 const { Search } = Input;
 
 import type { StaticImageData } from "next/image";
+import Image from "next/image";
 
 interface Product {
   key: string;
@@ -70,7 +71,7 @@ const columns: ColumnsType<Product> = [
     dataIndex: "logo",
     key: "logo",
     render: (logo: string) => (
-      <Image src={logo} alt="logo" width={30} preview={false} />
+      <Image src={logo} alt="logo" width={30}  />
     ),
   },
   {

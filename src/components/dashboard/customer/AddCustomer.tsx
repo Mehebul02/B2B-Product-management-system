@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Eye, EyeOff } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 interface Props {
     open: boolean
@@ -39,14 +40,14 @@ export default function AddCustomerForm({ open, onClose }: Props) {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 font-roboto">
                     {/* Left Side */}
                     <div >
-                       <div className="mb-2">
-                         <Label>Company Name</Label>
-                        <Input placeholder="Company name" />
-                       </div>
-                      <div className="mb-2">
-                          <Label>Company Email</Label>
-                        <Input placeholder="Company email" />
-                      </div>
+                        <div className="mb-2">
+                            <Label>Company Name</Label>
+                            <Input placeholder="Company name" />
+                        </div>
+                        <div className="mb-2">
+                            <Label>Company Email</Label>
+                            <Input placeholder="Company email" />
+                        </div>
                         <Label>Company Number</Label>
                         <Input placeholder="Company number" />
                         <Label>Password</Label>
@@ -106,9 +107,17 @@ export default function AddCustomerForm({ open, onClose }: Props) {
 
                 {/* Submit Button */}
                 <div className="mt-6">
-                    <Button disabled={!termsAccepted || !ndaAccepted} className="w-full">
+                    <Button
+                        disabled={!termsAccepted || !ndaAccepted}
+                        className="w-full"
+                        onClick={() => {
+                            toast.success("Customer added successfully!");
+                            onClose(); // close the modal after success
+                        }}
+                    >
                         Create Account
                     </Button>
+
                 </div>
             </DialogContent>
         </Dialog>

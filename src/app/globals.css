@@ -50,13 +50,42 @@ input[type="number"] {
   font-weight: 500;
 }
 /* globals.css */
-.custom-ant-table .ant-table-thead > tr > th {
-  background-color: #000; /* Tailwind slate-800 */
+/* .custom-ant-table .ant-table-thead > tr > th {
+  background-color: #000; 
   color: #ffffff;
   font-weight: 600;
   text-transform: uppercase;
   margin-left: 0px;
   
+} */
+
+/* File Management Table Styles */
+.file-management-table .ant-table-thead > tr > th {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+  padding: 16px 24px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.file-management-table .ant-table-tbody > tr > td {
+  padding: 16px 24px !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  background-color: #ffffff !important;
+}
+
+.file-management-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+.file-management-table .ant-table-tbody > tr:hover > td {
+  background-color: #f9fafb !important;
+}
+
+.file-management-table .ant-table-cell {
+  white-space: nowrap;
 }
 
 
