@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "ubb-client",
+      name: "mmengserv-client",
       script: "node_modules/next/dist/bin/next",
       args: "start",
       env: {
