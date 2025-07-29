@@ -9,10 +9,9 @@ import { RootState } from "../store";
 import { logout, setAccessToken } from "../features/auth";
 
 const baseQuery = fetchBaseQuery({
-  // baseUrl: "https://pamelam.code-commando.com/api",
+  
   baseUrl: "https://roof-cost.onrender.com/api/v1",
-  // baseUrl: "https://arcroofs.com/api/v1",
-  // baseUrl: "http://localhost:3000/api",
+  
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth?.accessToken;
     if (token) {
@@ -20,7 +19,7 @@ const baseQuery = fetchBaseQuery({
     }
     return headers;
   },
-  credentials: "include", // ✅ includes HttpOnly cookies like refresh token
+  credentials: "include", 
 });
 
 const baseQueryWithReauth: BaseQueryFn<
