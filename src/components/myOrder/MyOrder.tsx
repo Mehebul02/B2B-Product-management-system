@@ -334,7 +334,7 @@ export default function MyOrder() {
       </div>
 
       {/* Table Section */}
-      <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2>
+      {/* <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2> */}
       <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
         <Table
           columns={columns}

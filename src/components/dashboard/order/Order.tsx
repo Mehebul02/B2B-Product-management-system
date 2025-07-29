@@ -1,11 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-"use client"
-
+'use client'
 import { Input, Button, Table, Select, Dropdown, Menu, Pagination } from "antd"
 import { SearchOutlined, DownloadOutlined, MoreOutlined } from "@ant-design/icons"
-import { useState } from "react"
-// import { useRouter } from "next/navigation"
+import { useState, useRef } from "react"
 import Link from "next/link"
+// @ts-expect-error: No type definitions available for html2pdf.js
+import html2pdf from 'html2pdf.js'
+
+
+
+
 
 const { Option } = Select
 
@@ -18,11 +22,12 @@ interface Order {
 }
 
 export default function AllOrdersPage() {
-  // const router = useRouter()
   const [searchText, setSearchText] = useState("")
   const [statusFilter, setStatusFilter] = useState<string | undefined>(undefined)
   const [dateFilter, setDateFilter] = useState<string | undefined>(undefined)
   const [customerFilter, setCustomerFilter] = useState<string | undefined>(undefined)
+
+  const pageRef = useRef<HTMLDivElement>(null) // 👈 Add reference
 
   const initialOrders: Order[] = [
     { id: "ORD12345", customer: "Tech Solutions Inc.", date: "2023-08-15", total: "$5,000", status: "Shipped" },
@@ -45,40 +50,24 @@ export default function AllOrdersPage() {
     )
   }
 
-  // const handleOrderDetailsClick = (orderId: string) => {
-  //   router.push(`/dashboard/order/${orderId}`)
-  // }
+  const handleDownload = () => {
+    if (pageRef.current) {
+      html2pdf()
+        .from(pageRef.current)
+        .save("orders-page.pdf")
+    }
+  }
 
   const columns = [
-    {
-      title: "Order ID",
-      dataIndex: "id",
-      key: "id",
-      className: " text-center ",
-    },
-    {
-      title: "Customer",
-      dataIndex: "customer",
-      key: "customer",
-      className: " text-center ",
-    },
-    {
-      title: "Date",
-      dataIndex: "date",
-      key: "date",
-      className: " text-center ",
-    },
-    {
-      title: "Total",
-      dataIndex: "total",
-      key: "total",
-      className: " text-center ",
-    },
+    { title: "Order ID", dataIndex: "id", key: "id", className: "text-center" },
+    { title: "Customer", dataIndex: "customer", key: "customer", className: "text-center" },
+    { title: "Date", dataIndex: "date", key: "date", className: "text-center" },
+    { title: "Total", dataIndex: "total", key: "total", className: "text-center" },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
-      className: " text-center ",
+      className: "text-center",
       render: (status: "Shipped" | "Processing" | "Delivered", record: Order) => (
         <Select
           value={status}
@@ -91,21 +80,16 @@ export default function AllOrdersPage() {
                 ? "#dcfce7"
                 : status === "Processing"
                   ? "#fef9c3"
-                  : status === "Delivered"
-                    ? "#dbeafe"
-                    : "#f3f4f6",
-            borderRadius: "9999px", // Full rounded
+                  : "#dbeafe",
+            borderRadius: "9999px",
             color:
               status === "Shipped"
                 ? "#16a34a"
                 : status === "Processing"
                   ? "#d97706"
-                  : status === "Delivered"
-                    ? "#2563eb"
-                    : "#4b5563",
+                  : "#2563eb",
             fontWeight: 500,
           }}
-          dropdownStyle={{ backgroundColor: "#ffffff", borderRadius: "8px", boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}
         >
           <Option value="Shipped">Shipped</Option>
           <Option value="Processing">Processing</Option>
@@ -116,15 +100,13 @@ export default function AllOrdersPage() {
     {
       title: "Actions",
       key: "actions",
-      className: " text-center ",
+      className: "text-center",
       render: (_: any, record: Order) => (
         <Dropdown
           overlay={
             <Menu>
               <Link href={`/dashboard/order/${record.id}`}>
-              <Menu.Item key="details" >
-                Order Details
-              </Menu.Item>
+                <Menu.Item key="details">Order Details</Menu.Item>
               </Link>
             </Menu>
           }
@@ -141,13 +123,12 @@ export default function AllOrdersPage() {
       order.id.toLowerCase().includes(searchText.toLowerCase()) ||
       order.customer.toLowerCase().includes(searchText.toLowerCase())
     const matchesStatus = statusFilter ? order.status === statusFilter : true
-    // Add more filter logic for date and customer if needed
     return matchesSearch && matchesStatus
   })
 
   return (
-    <div className="bg-gray-100  min-h-screen">
-      <div className="max-w-8xl mx-auto bg-white rounded-lg  p-6">
+    <div className="bg-gray-100 min-h-screen" ref={pageRef}>
+      <div className="max-w-8xl mx-auto bg-white rounded-lg p-6">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-center mb-6 space-y-4 md:space-y-0">
           <Input
@@ -158,33 +139,18 @@ export default function AllOrdersPage() {
             onChange={(e) => setSearchText(e.target.value)}
           />
           <div className="flex items-center space-x-4">
-            <Select
-              placeholder="Status"
-              className="w-32 h-10 rounded-lg"
-              onChange={(value) => setStatusFilter(value)}
-              value={statusFilter}
-            >
+            <Select placeholder="Status" className="w-32 h-10 rounded-lg" onChange={setStatusFilter} value={statusFilter}>
               <Option value={undefined}>All Statuses</Option>
               <Option value="Shipped">Shipped</Option>
               <Option value="Processing">Processing</Option>
               <Option value="Delivered">Delivered</Option>
             </Select>
-            <Select
-              placeholder="Date"
-              className="w-32 h-10 rounded-lg"
-              onChange={(value) => setDateFilter(value)}
-              value={dateFilter}
-            >
+            <Select placeholder="Date" className="w-32 h-10 rounded-lg" onChange={setDateFilter} value={dateFilter}>
               <Option value={undefined}>All Dates</Option>
               <Option value="today">Today</Option>
               <Option value="last7days">Last 7 Days</Option>
             </Select>
-            <Select
-              placeholder="Customer"
-              className="w-32 h-10 rounded-lg"
-              onChange={(value) => setCustomerFilter(value)}
-              value={customerFilter}
-            >
+            <Select placeholder="Customer" className="w-32 h-10 rounded-lg" onChange={setCustomerFilter} value={customerFilter}>
               <Option value={undefined}>All Customers</Option>
               <Option value="techsolutions">Tech Solutions</Option>
               <Option value="globalinnovations">Global Innovations</Option>
@@ -193,6 +159,7 @@ export default function AllOrdersPage() {
               type="primary"
               icon={<DownloadOutlined />}
               className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900 text-white h-10 rounded-lg font-medium px-6"
+              onClick={handleDownload}
             >
               Download
             </Button>
