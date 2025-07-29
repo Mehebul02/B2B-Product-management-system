@@ -12,11 +12,12 @@
 
 # testing
 /coverage
-
+.history
 # next.js
 /.next/
 /out/
-
+.history/src
+.history
 # production
 /build
 

@@ -1,0 +1,32 @@
+/* custom-table.css */
+.custom-table .ant-table-thead > tr > th {
+  background-color: #222934 !important;
+  color: #ffff !important;
+  font-weight: 600;
+  text-align: center;
+  font-family: "Roboto", sans-serif !important;
+  border-radius: none !important;
+  font-size: 16px;
+}
+.custom-table .ant-table-thead > tr > th,
+.custom-table .ant-table-tbody > tr > td {
+  border: 0.5px solid rgb(173, 172, 172) !important;
+  font-family: "Roboto", sans-serif !important;
+  font-size: 16px;
+}
+.custom-table .ant-table-thead > tr > th{
+  border-radius: 1px !important;
+}
+.custom-table .ant-table table {
+  border-collapse: collapse;
+  font-family: "Roboto", sans-serif !important;
+  font-size: 16px;
+}
+
+.custom-table-wrapper {
+  overflow: hidden;
+}
+
+.custom-table-wrapper {
+  overflow-x: auto;
+}

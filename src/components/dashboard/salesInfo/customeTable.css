@@ -1,0 +1,8 @@
+/* custom-table.css */
+.custom-table .ant-table-thead > tr > th {
+  background-color: #222934; 
+  color: #ffff !important;
+  font-weight: 600;
+  text-align: center;
+  font-family: var(--font-roboto); 
+}

@@ -1,12 +1,15 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 "use client"
 
-import { Button, Input, Select, Table } from "antd"
-import { ArrowLeftOutlined } from "@ant-design/icons"
+
+import { Button, Input, Table, Row, Col, Typography, Form } from "antd"
+import { useRouter } from "next/navigation"
 import type { ColumnsType } from "antd/es/table"
 
-const { Option } = Select
+const { Title, Text } = Typography
 
-interface ProductDataType {
+interface ProductType {
   key: string
   position: number
   brand: string
@@ -17,13 +20,13 @@ interface ProductDataType {
   total: string
 }
 
-const productData: ProductDataType[] = [
+const productData: ProductType[] = [
   {
     key: "1",
     position: 1,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -32,8 +35,8 @@ const productData: ProductDataType[] = [
     key: "2",
     position: 2,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -42,8 +45,8 @@ const productData: ProductDataType[] = [
     key: "3",
     position: 3,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -52,8 +55,8 @@ const productData: ProductDataType[] = [
     key: "4",
     position: 4,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -62,8 +65,8 @@ const productData: ProductDataType[] = [
     key: "5",
     position: 5,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -72,8 +75,8 @@ const productData: ProductDataType[] = [
     key: "6",
     position: 6,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -82,8 +85,8 @@ const productData: ProductDataType[] = [
     key: "7",
     position: 7,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -92,8 +95,8 @@ const productData: ProductDataType[] = [
     key: "8",
     position: 8,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -102,8 +105,8 @@ const productData: ProductDataType[] = [
     key: "9",
     position: 9,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -112,8 +115,8 @@ const productData: ProductDataType[] = [
     key: "10",
     position: 10,
     brand: "ALLEN BRADLEY",
-    product: "140MT-D6E-C20",
-    leadTime: "est. 04-OCT-2025",
+    product: "1756F-PNT2 C01",
+    leadTime: "est. 04-OCT2025",
     quantity: 1,
     price: "39.58 EUR",
     total: "39.58 EUR",
@@ -121,200 +124,251 @@ const productData: ProductDataType[] = [
 ]
 
 export default function OrderDetails() {
-  const columns: ColumnsType<ProductDataType> = [
+  const router = useRouter()
+  // const [, setSelectedPeriod] = useState<string | undefined>(undefined)
+
+  const productColumns: ColumnsType<ProductType> = [
     {
       title: "Position",
       dataIndex: "position",
       key: "position",
-      width: 80,
       align: "center",
-      render: (text) => <span className="text-xs">{text}</span>,
+      width: 80,
     },
     {
       title: "Brand",
       dataIndex: "brand",
       key: "brand",
-      width: 140,
-      align: "center",
-      render: (text) => <span className="text-xs font-medium">{text}</span>,
+      width: 120,
     },
     {
       title: "Product",
       dataIndex: "product",
       key: "product",
-      width: 140,
-      align: "center",
-      render: (text) => <span className="text-xs">{text}</span>,
+      width: 150,
     },
     {
       title: "Lead Time",
       dataIndex: "leadTime",
       key: "leadTime",
-      width: 140,
-      align: "center",
-      render: (text) => <span className="text-xs">{text}</span>,
+      width: 120,
     },
     {
       title: "Quantity",
       dataIndex: "quantity",
       key: "quantity",
-      width: 80,
       align: "center",
-      render: (text) => <span className="text-xs">{text}</span>,
+      width: 80,
     },
     {
       title: "Price",
       dataIndex: "price",
       key: "price",
-      width: 100,
       align: "center",
-      render: (text) => <span className="text-xs">{text}</span>,
+      width: 100,
     },
     {
       title: "Total",
       dataIndex: "total",
       key: "total",
-      width: 100,
       align: "center",
-      render: (text) => <span className="text-xs font-medium">{text}</span>,
+      width: 100,
     },
   ]
 
   return (
-    <>
-      <div className="min-h-screen p-6 my-10">
-        <div className="">
-          {/* Header */}
-          <div className="flex justify-between items-center mb-4">
-            <h1 className="text-lg font-medium text-red-600">Orders Details</h1>
-            <Button
-              type="primary"
-              icon={<ArrowLeftOutlined />}
-              className="bg-gray-700 border-gray-700 hover:bg-gray-600 text-sm px-4 h-8"
-            >
-              Back
-            </Button>
+    <div style={{ minHeight: "100vh", padding: "24px" }}>
+      {/* Header */}
+      <Row justify="space-between" align="top" style={{ marginBottom: "24px" }}>
+        <Col>
+          <Title level={4} style={{ color: "#dc2626", marginBottom: "8px" }}>
+            Orders Details
+          </Title>
+          <Text style={{ fontSize: "14px", color: "#666", display: "block", marginBottom: "8px" }}>
+            PC/RE/IJ915011/2506 / 24/06/2025 15:47 - PO-Number: P18473
+          </Text>
+          <Text strong style={{ fontSize: "16px", color: "#2563eb" }}>
+            Total: 731.77 EUR
+          </Text>
+        </Col>
+        <Col>
+          <Button
+            size="small"
+            style={{
+              backgroundColor: "#374151",
+              borderColor: "#374151",
+              color: "white",
+              padding: "0 16px",
+            }}
+            onClick={() => router.back()}
+          >
+            ← Back
+          </Button>
+        </Col>
+      </Row>
+
+      {/* Main Content - Customer Details and Delivery Address */}
+      <Row gutter={32} style={{ marginBottom: "32px" }}>
+        {/* Left Column - Customer Details */}
+        <Col span={12}>
+          <Title level={5} style={{ marginBottom: "16px", color: "#374151" }}>
+            Customer Details
+          </Title>
+          <Form layout="vertical">
+            <Form.Item label="Your Full Name">
+              <Input placeholder="Anil Gupta" />
+            </Form.Item>
+            <Form.Item label="Company Name/ Business Name">
+              <Input placeholder="AMT engineering Services Ltd" />
+            </Form.Item>
+            <Form.Item label="Contact Email Address">
+              <Input placeholder="anil@amtengineering.com" />
+            </Form.Item>
+            <Form.Item label="Business Email Address">
+              <Input placeholder="anil@amtengineering.com" />
+            </Form.Item>
+            <Form.Item label="Business Phone Number">
+              <Input placeholder="+44 1234 567" />
+            </Form.Item>
+          </Form>
+        </Col>
+
+        {/* Right Column - Delivery Address */}
+        <Col span={12}>
+          <Title level={5} style={{ marginBottom: "16px", color: "#374151" }}>
+            Delivery Address
+          </Title>
+          <Form layout="vertical">
+            <Form.Item label="Address">
+              <Input placeholder="1-10 Praed Street, Paddington" />
+            </Form.Item>
+            <Form.Item label="City">
+              <Input placeholder="Prague" />
+            </Form.Item>
+            <Row gutter={16}>
+              <Col span={12}>
+                <Form.Item label="ZIP Code">
+                  <Input placeholder="NW2 5NG W2 1NY" />
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item label="City">
+                  <Input placeholder="United Kingdom" />
+                </Form.Item>
+              </Col>
+            </Row>
+          </Form>
+
+          {/* Financial Summary */}
+          <div style={{ marginTop: "24px" }}>
+            <Row justify="space-between" style={{ marginBottom: "8px" }}>
+              <Col>
+                <Text strong>Shipping charge</Text>
+              </Col>
+              <Col>
+                <Text>: N/A</Text>
+              </Col>
+            </Row>
+            <Row justify="space-between" style={{ marginBottom: "8px" }}>
+              <Col>
+                <Text strong>VAT</Text>
+              </Col>
+              <Col>
+                <Text>: $1,239.58 EUR</Text>
+              </Col>
+            </Row>
+            <Row justify="space-between">
+              <Col>
+                <Text strong>Sub Total</Text>
+              </Col>
+              <Col>
+                <Text>: $3,239.58 EUR</Text>
+              </Col>
+            </Row>
           </div>
+        </Col>
+      </Row>
 
-          {/* Order Reference */}
-          <div className="mb-2">
-            <p className="text-sm text-gray-800 font-medium">
-              PC/RE/II915011/2506 / 24/06/2025 15:47 - PO-Number: P18473
-            </p>
+      {/* Payment and Order Details Section */}
+      <Row gutter={32} style={{ marginBottom: "32px" }}>
+        {/* Left Column - Payment and Order Info */}
+        <Col span={12}>
+          <Title level={5} style={{ marginBottom: "16px", color: "#374151" }}>
+            Payment
+          </Title>
+          <Form layout="vertical">
+            <Form.Item label="Payment method" style={{ marginBottom: "24px" }}>
+              <Input placeholder="Bank" />
+            </Form.Item>
+            <Form.Item label="Order Number">
+              <Input placeholder="PC/RE/IJ915011/2506" />
+            </Form.Item>
+            <Form.Item label="PO Number">
+              <Input placeholder="P18473" />
+            </Form.Item>
+            <Form.Item label="Order Date">
+              <Input placeholder="24/06/2025 15:47" />
+            </Form.Item>
+          </Form>
+        </Col>
+
+        {/* Right Column - Client and Status */}
+        <Col span={12}>
+          <div style={{ paddingTop: "45px" }}>
+            <Form layout="vertical">
+              <Form.Item label="Client">
+                <Input placeholder="AMT engineering Services Ltd" />
+              </Form.Item>
+              <Form.Item label="Order by">
+                <Input placeholder="SHK" />
+              </Form.Item>
+              <Form.Item label="Status">
+                <Input placeholder="New" />
+              </Form.Item>
+            </Form>
           </div>
+        </Col>
+      </Row>
 
-          {/* Total */}
-          <div className="mb-8">
-            <p className="text-base font-medium text-blue-600">Total: 731.77 EUR</p>
-          </div>
-
-          {/* Order Information Section */}
-          <div className="grid grid-cols-2 gap-8 mb-8">
-            {/* Left Column - Form Fields */}
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Order ID</label>
-                <Input value="PC/RE/II915011/2506" className="h-9 text-sm" readOnly />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">PO-Number</label>
-                <Input value="P18473" className="h-9 text-sm" readOnly />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Order Date</label>
-                <Input value="24/06/2025 15:47" className="h-9 text-sm" readOnly />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Client</label>
-                <Input value="MM Engineering Services Ltd" className="h-9 text-sm" readOnly />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Order by</label>
-                <Select value="Since" className="w-full custom-select" size="middle">
-                  <Option value="Since">Since</Option>
-                  <Option value="Other">Other</Option>
-                </Select>
-              </div>
-            </div>
-
-            {/* Right Column - Status */}
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-3">Status</h3>
-              <ul className="space-y-2">
-                <li className="flex items-center text-sm text-gray-700">
-                  <span className="w-1.5 h-1.5 bg-gray-700 rounded-full mr-3"></span>
-                  New
-                </li>
-                <li className="flex items-center text-sm text-gray-700">
-                  <span className="w-1.5 h-1.5 bg-gray-700 rounded-full mr-3"></span>
-                  Your order is registered
-                </li>
-                <li className="flex items-center text-sm text-gray-700">
-                  <span className="w-1.5 h-1.5 bg-gray-700 rounded-full mr-3"></span>
-                  Products that are already send/invoiced
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Products Table */}
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-200">
-              <h2 className="text-base font-medium text-gray-900">Open Orders Products</h2>
-            </div>
-
-            <Table
-              columns={columns}
-              dataSource={productData}
-              pagination={false}
-              className="custom-products-table"
-              size="small"
-            />
-          </div>
-        </div>
+      {/* If You're Outside of UK Section */}
+      <div style={{ marginBottom: "32px" }}>
+        <Title level={5} style={{ marginBottom: "8px", color: "#374151" }}>
+          If You&apos;re Outside of UK
+        </Title>
+        <Text style={{ color: "#666" }}>Collection from MM Warehouse</Text>
       </div>
 
-      <style jsx global>{`
-        .custom-products-table .ant-table-thead > tr > th {
-          background-color: #374151 !important;
-          color: white !important;
-          font-weight: 500 !important;
-          font-size: 13px !important;
-          padding: 12px 8px !important;
-          border: none !important;
-          text-align: center !important;
-        }
-        
-        .custom-products-table .ant-table-tbody > tr > td {
-          padding: 10px 8px !important;
-          font-size: 12px !important;
-          border-bottom: 1px solid #f0f0f0 !important;
-          text-align: center !important;
-        }
-        
-        .custom-products-table .ant-table-tbody > tr:nth-child(even) {
-          background-color: #fafafa !important;
-        }
-        
-        .custom-products-table .ant-table-tbody > tr:hover > td {
-          background-color: #f0f9ff !important;
-        }
-        
-        .custom-select .ant-select-selector {
-          height: 36px !important;
-          font-size: 14px !important;
-          border: 1px solid #d1d5db !important;
-        }
-        
-        .custom-select .ant-select-selection-item {
-          font-size: 14px !important;
-          line-height: 34px !important;
-        }
-      `}</style>
-    </>
+      {/* Products Table */}
+      <div>
+        <Title level={5} style={{ marginBottom: "16px", color: "#374151" }}>
+          Open Orders Products
+        </Title>
+        <Table
+          columns={productColumns}
+          dataSource={productData}
+          pagination={false}
+          size="small"
+          style={{ backgroundColor: "white", borderRadius: "8px" }}
+          components={{
+            header: {
+              cell: (props: any) => (
+                <th
+                  {...props}
+                  style={{
+                    ...props.style,
+                    backgroundColor: "#374151",
+                    color: "white",
+                    fontWeight: 500,
+                    fontSize: "13px",
+                    padding: "12px 8px",
+                    borderBottom: "1px solid #4b5563",
+                  }}
+                />
+              ),
+            },
+          }}
+        />
+      </div>
+    </div>
   )
 }

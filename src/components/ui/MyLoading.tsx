@@ -1,6 +1,8 @@
 "use client";
 import Lottie from "lottie-react";
-import blogLoading from "@/assets";
+
+// @ts-expect-error: JSON import for Lottie animation, TypeScript does not recognize JSON modules by default
+import blogLoading from "@/assets/BlogLoading.json";
 import { useEffect, useState } from "react";
 
 const MyLoading = () => {

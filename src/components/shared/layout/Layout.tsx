@@ -5,14 +5,15 @@ import React, { ReactNode, useState } from "react";
 
 import { usePathname } from "next/navigation";
 
-import logo from "@/assets/logo/redTextLogo.png";
-import { MenuOutlined } from "@ant-design/icons";
+import logo from "@/assets/logo/MM Engineering Services logo EDIT 2.png";
+import { MenuOutlined, UserOutlined } from "@ant-design/icons";
 import type { MenuProps } from "antd";
-import { Layout, Menu, theme } from "antd";
+import { Avatar, Layout, Menu, Space, theme } from "antd";
 import Image from "next/image";
 import Link from "next/link";
+import "./custom-Sidebar.css"
 
-const { Header, Content, Footer, Sider } = Layout;
+const { Header, Content, Sider } = Layout;
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -54,9 +55,8 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
     <Layout style={{ height: "100vh" }}>
       <Sider
         width={220}
-        className={`!bg-[#EDE8DF] !overflow-y-auto !fixed lg:!static h-full z-50 ${
-          open ? "translate-x-0" : "-translate-x-full"
-        } lg:translate-x-0`}
+        className={`!bg-[#FFFFFF] !text-white !overflow-y-auto !fixed lg:!static h-full z-50 ${open ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0`}
         theme="dark"
         collapsed={false}
       >
@@ -73,7 +73,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
           onClick={handleClick}
           items={menu}
           style={{
-            backgroundColor: "#EDE8DF",
+            backgroundColor: "#FFFFFF",
             fontWeight: "500",
           }}
           inlineIndent={16}
@@ -93,9 +93,20 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
             paddingLeft: "24px",
           }}
         >
-          <h2 className="text-xl hidden lg:block  sm:text-2xl lg:text-3xl font-semibold w-full ">
-            Welcome back!
-          </h2>
+          <div className="flex items-center justify-between w-full">
+            <h2 className="text-xl hidden lg:block  sm:text-2xl lg:text-3xl font-semibold w-full ">
+             Welcome Back, John Doe!
+            </h2>
+            <div className="flex items-center gap-4">
+              {/* Notification */}
+            
+              <Space direction="vertical" size={16}>
+                <Space wrap size={16}>
+                  <Avatar size={45} icon={<UserOutlined />} />
+                </Space>
+              </Space>
+            </div>
+          </div>
 
           <MenuOutlined
             onClick={() => setOpen(!open)}
@@ -109,7 +120,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
         >
           {children}
         </Content>
-        <Footer
+        {/* <Footer
           style={{
             textAlign: "start",
             background: "white",
@@ -117,7 +128,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, menu }) => {
           }}
         >
           @Copy Dubai Art Events all rights reserve.
-        </Footer>
+        </Footer> */}
       </Layout>
     </Layout>
   );

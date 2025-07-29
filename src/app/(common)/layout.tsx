@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "ARC (Allied Restoration Contractors)",
+  title: "Engineering Services",
   description:
-    "Award Winning Service Allied Restoration Contractors, Repairs & Replacement",
+    "Engineering Services",
 };
 
 export default function RootLayout({
