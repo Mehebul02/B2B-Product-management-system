@@ -48,9 +48,22 @@ console.log(dataSource);
 
         }}
       >
-        <Title level={4} style={{ margin: 0, color: '#00698C', background: "#D4E0F6", marginBottom: '12px', padding: '12px 24px', borderRadius: '8px' }} className="font-roboto p-3 rounded-xl ">
-         Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
-        </Title>
+        <Title
+  level={4}
+  style={{
+    margin: 0,
+    color: '#00698C',
+    background: "#D4E0F6",
+    marginBottom: '12px',
+    padding: '12px 24px',
+    borderRadius: '8px',
+    fontSize: 'clamp(14px, 2vw, 18px)', // responsive size
+  }}
+  className="font-roboto p-3 rounded-xl"
+>
+  Total: 1,282 EUR | Pricing Excludes Shipping Cost: 2,200 EUR | Order Total: 3,482 EUR (Exc. Vat)
+</Title>
+
 
         <p
           className="flex gap-2 items-center font-roboto text-base border border-black"

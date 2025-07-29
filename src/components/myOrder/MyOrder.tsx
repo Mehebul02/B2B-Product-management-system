@@ -278,11 +278,7 @@ export default function MyOrder() {
   ]
 
   return (
-<<<<<<< HEAD
-    <div className=" min-h-screen p-6 mt-16 md:mt-4">
-=======
     <div className="min-h-screen p-6">
->>>>>>> 387d99c0549651d9384e17506ce1bf3734f8c29e
       <h1 className="text-2xl font-bold mb-6 text-center text-gray-800 font-roboto">Orders</h1>
 
       {/* Filter Section */}
@@ -373,9 +369,9 @@ export default function MyOrder() {
       {/* Pagination */}
       <div className="flex justify-center mt-6">
         <Pagination
-          current={1}
-          total={50}
-          pageSize={10}
+          // current={1}
+          // total={50}
+          // pageSize={10}
           showSizeChanger={false}
           showQuickJumper={false}
           className="custom-pagination"

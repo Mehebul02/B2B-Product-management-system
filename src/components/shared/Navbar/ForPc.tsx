@@ -180,7 +180,7 @@ const [cartCount, setCartCount] = useState(0);
                   </button>
                 </div>
               </div>
-             <Link href="/add-to-cart">
+             <Link href="/add-to-cart/shipping-cart">
       <Badge count={cartCount} offset={[5, 0]}>
         <Button
           icon={<ShoppingCartOutlined className="text-xl" />}

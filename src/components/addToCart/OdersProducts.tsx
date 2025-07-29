@@ -1,8 +1,7 @@
 "use client"
 
-import { Table, Button, Checkbox, Row, Col } from "antd"
+import { Table, Checkbox, Row, Col } from "antd"
 import { InfoCircleOutlined } from "@ant-design/icons"
-import Link from "next/link"
 import { ColumnsType } from "antd/es/table"
 import Container from "../shared/Container"
 import "./table.css"
@@ -72,7 +71,7 @@ const columns: ColumnsType<typeof orderItems[0]> = [
 export default function OrderProducts() {
   return (
     <Container>
-      <div className="   ">
+      <div className=" mb-10  ">
         <h1 className="text-2xl font-bold px-2 py-2 font-roboto"> Open Orders Products</h1>
         <div className="bg-white shadow-md rounded-md p-4">
           {/* Scrollable wrapper */}
@@ -129,7 +128,7 @@ export default function OrderProducts() {
               Agree to our Terms & Conditions
             </Checkbox>
 
-            <div className="pt-4">
+            {/* <div className="pt-4">
               <Link href="/add-to-cart/shipping-cart">
                 <Button
                   type="primary"
@@ -138,7 +137,7 @@ export default function OrderProducts() {
                   Check Out
                 </Button>
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

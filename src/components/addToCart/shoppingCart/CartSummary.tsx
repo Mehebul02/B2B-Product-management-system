@@ -1,10 +1,13 @@
 import { Info } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import Link from "next/link"
+import { Button } from "antd"
 
 export default function CartSummary() {
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white border rounded-lg shadow-sm mb-5 font-roboto -mt-14 ">
+    <div>
+      <div className="max-w-4xl mx-auto p-6 bg-white border rounded-lg shadow-sm mb-5 font-roboto -mt-14 ">
       <h1 className="text-2xl font-semibold text-gray-900 mb-8">Cart Summary</h1>
 
       {/* Payment and Shipping Info Grid */}
@@ -62,7 +65,23 @@ export default function CartSummary() {
             <Info className="h-4 w-4 text-blue-500" />
           </div>
         </div>
+
+        
       </div>
+
+      
+    </div>
+
+     <div className="pt-4 flex justify-center mb-10">
+              <Link href="/add-to-cart">
+                <Button
+                  type="primary"
+                  className="text-[20px]  bg-yellow-400 hover:!bg-yellow-500 text-black font-medium px-8 py-5 rounded "
+                >
+                  Check Out
+                </Button>
+              </Link>
+            </div>
     </div>
   )
 }
