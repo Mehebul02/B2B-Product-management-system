@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
-
 "use client"
 
 import { useState } from "react"
@@ -8,18 +6,17 @@ import { Table, Select, DatePicker, Button, Pagination, Tag, Tooltip } from "ant
 import {
   CalendarOutlined,
   FilterOutlined,
-  PrinterOutlined,
-  FilePdfOutlined,
-  
   FileTextOutlined,
   MailOutlined,
 } from "@ant-design/icons"
 import type { ColumnsType } from "antd/es/table"
 import { useRouter } from "next/navigation"
+import PrintOrderButton from "./PrintOrderButton"
+import DownloadOrderButton from "./DownloadOrderButton"
 
 const { Option } = Select
 
-interface DataType {
+export interface DataType {
   key: string
   number: number
   id: string
@@ -145,36 +142,36 @@ const data: DataType[] = [
 ]
 
 export default function MyOrder() {
-  const [selectedPeriod, setSelectedPeriod] = useState<string | undefined>(undefined) // ✅ Placeholder will show
+  const [selectedPeriod, setSelectedPeriod] = useState<string | undefined>(undefined)
   const [startDate, setStartDate] = useState(null)
   const [endDate, setEndDate] = useState(null)
- const [referencePo, setReferencePo] = useState<string | undefined>(undefined)
-const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
+  const [referencePo, setReferencePo] = useState<string | undefined>(undefined)
+  const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
   const router = useRouter()
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case "New":
-        return "#3b82f6" // blue
+        return "#3b82f6"
       case "Processing":
-        return "#f59e0b" // orange
+        return "#f59e0b"
       case "Completed":
-        return "#10b981" // green
+        return "#10b981"
       default:
-        return "#6b7280" // gray
+        return "#6b7280"
     }
   }
 
   const getStatusBgColor = (status: string) => {
     switch (status) {
       case "New":
-        return "#dbeafe" 
+        return "#dbeafe"
       case "Processing":
-        return "#fef3c7" 
+        return "#fef3c7"
       case "Completed":
-        return "#d1fae5" 
+        return "#d1fae5"
       default:
-        return "#f3f4f6" 
+        return "#f3f4f6"
     }
   }
 
@@ -256,46 +253,48 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
       align: "center",
       render: (_: any, record: DataType) => (
         <div className="flex justify-center gap-1">
-          <Tooltip title="Print">
-            <PrinterOutlined className="text-blue-600 text-base cursor-pointer hover:text-blue-800 p-1" />
-          </Tooltip>
-          <Tooltip title="Download">
-            <FilePdfOutlined className="text-green-600 text-base cursor-pointer hover:text-green-800 p-1" />
-          </Tooltip>
-          {/* <Tooltip title="Verify">
-            <CheckCircleOutlined className="text-cyan-600 text-base cursor-pointer hover:text-cyan-800 p-1" />
-          </Tooltip> */}
-            <Tooltip title="Details">
-            <FileTextOutlined
-              className="text-blue-500 text-base cursor-pointer hover:text-blue-700 p-1"
+          <PrintOrderButton record={record} />
+          <DownloadOrderButton record={record} />
+          <Tooltip title="Details">
+            <Button
+              type="text"
+              icon={<FileTextOutlined />}
+              className="text-blue-500 hover:text-blue-700 p-1"
               onClick={() => router.push(`/orderDetails/${record.key}`)}
             />
-            </Tooltip>
-          <Tooltip title="Send Email">
-            <MailOutlined className="text-red-500 text-base cursor-pointer hover:text-red-700 p-1" />
           </Tooltip>
+          <Tooltip title="Send Email">
+            <Button
+              type="text"
+              icon={<MailOutlined />}
+              className="text-red-500 hover:text-red-700 p-1"
+              onClick={() => window.location.href = "mailto:mme@gmail.com"}
+            />
+          </Tooltip>
+
         </div>
       ),
     },
   ]
 
   return (
+<<<<<<< HEAD
     <div className=" min-h-screen p-6 mt-16 md:mt-4">
+=======
+    <div className="min-h-screen p-6">
+>>>>>>> 387d99c0549651d9384e17506ce1bf3734f8c29e
       <h1 className="text-2xl font-bold mb-6 text-center text-gray-800 font-roboto">Orders</h1>
 
       {/* Filter Section */}
       <div className="bg-[#222934] max-w-5xl mx-auto p-6 rounded-xl shadow-lg mb-6">
         <div className="flex flex-wrap gap-4 items-center mb-4">
           <div className="flex items-center gap-2">
-            <CalendarOutlined className="text-white font-roboto
-            " />
+            <CalendarOutlined className="text-white font-roboto" />
             <Select
-              placeholder={
-              <span style={{ color: "#222934" }}>Choose a Period</span>
-              }
+              placeholder={<span style={{ color: "#222934" }}>Choose a Period</span>}
               value={selectedPeriod}
               onChange={setSelectedPeriod}
-              className="w-48 "
+              className="w-48"
               style={{ width: 250 }}
             >
               <Option value="this-week">This Week</Option>
@@ -340,37 +339,36 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
 
       {/* Table Section */}
       <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2>
-     <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
-       <Table
-        columns={columns}
-        dataSource={data}
-        pagination={false}
-        scroll={{ x: true }}
-      
-        className="bg-white rounded-lg shadow-sm"
-        style={{
-          borderRadius: "8px",
-          overflow: "hidden",
-          minWidth: 900 
-        }}
-        components={{
-          header: {
-            cell: (props: any) => (
-              <th
-                {...props}
-                style={{
-                  ...props.style,
-                  backgroundColor: "#222934",
-                  color: "white",
-                  fontWeight: 500,
-                  borderBottom: "1px solid #475569",
-                }}
-              />
-            ),
-          },
-        }}
-      />
-     </div>
+      <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
+        <Table
+          columns={columns}
+          dataSource={data}
+          pagination={false}
+          scroll={{ x: true }}
+          className="bg-white rounded-lg shadow-sm"
+          style={{
+            borderRadius: "8px",
+            overflow: "hidden",
+            minWidth: 900
+          }}
+          components={{
+            header: {
+              cell: (props: any) => (
+                <th
+                  {...props}
+                  style={{
+                    ...props.style,
+                    backgroundColor: "#222934",
+                    color: "white",
+                    fontWeight: 500,
+                    borderBottom: "1px solid #475569",
+                  }}
+                />
+              ),
+            },
+          }}
+        />
+      </div>
 
       {/* Pagination */}
       <div className="flex justify-center mt-6">

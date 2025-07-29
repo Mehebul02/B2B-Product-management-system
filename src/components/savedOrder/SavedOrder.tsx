@@ -2,16 +2,18 @@
 
 import { useState } from "react"
 import { Table, Select, Button, DatePicker, Space, Grid } from "antd"
-import { SearchOutlined, EditOutlined, DownloadOutlined, PrinterOutlined, DownOutlined } from "@ant-design/icons"
+import { SearchOutlined, EditOutlined, DownOutlined } from "@ant-design/icons"
 import type { ColumnsType } from "antd/es/table"
 import dayjs from "dayjs"
-
 import EditInfoModal from "./EditModal"
+import DownloadButton from "./DownloadButton"
+import PrintButton from "./PrintButton"
+
 
 const { Option } = Select
 const { useBreakpoint } = Grid
 
-interface DataType {
+export interface DataType {
   key: string
   ourQuoteReference: string
   customerReference: string
@@ -53,6 +55,13 @@ export default function SavedOrder() {
     setIsModalVisible(false)
   }
 
+  const handleSearch = () => {
+    console.log("Search clicked", { referenceNumber, startDate, endDate, statusFilter })
+  }
+
+  const filteredData = statusFilter 
+    ? data.filter(item => item.status === statusFilter)
+    : data
 
   const columns: ColumnsType<DataType> = [
     {
@@ -65,7 +74,7 @@ export default function SavedOrder() {
       title: "Customer Reference",
       dataIndex: "customerReference",
       key: "customerReference",
-      render: (text) => <span className="text-[15px]  text-[#E96600]   font-roboto">{text}</span>,
+      render: (text) => <span className="text-[15px] text-[#E96600] font-roboto">{text}</span>,
     },
     {
       title: "Requestor",
@@ -73,7 +82,7 @@ export default function SavedOrder() {
       key: "requestor",
       render: (_, record) => (
         <div className="text-[16px]">
-          <div className="font-medium text-gray-700 font-roboto ">{record.requestorName}</div>
+          <div className="font-medium text-gray-700 font-roboto">{record.requestorName}</div>
           <div className="text-gray-600 font-roboto">{record.requestorEmail}</div>
         </div>
       ),
@@ -124,18 +133,8 @@ export default function SavedOrder() {
             className="text-blue-500 p-0 h-auto min-w-0 hover:text-blue-600 font-roboto"
             onClick={() => showModal(record)}
           />
-          <Button
-            type="link"
-            icon={<DownloadOutlined />}
-            size="small"
-            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
-          />
-          <Button
-            type="link"
-            icon={<PrinterOutlined />}
-            size="small"
-            className="text-gray-500 p-0 h-auto min-w-0 hover:text-gray-600 font-roboto"
-          />
+          <DownloadButton record={record} />
+          <PrintButton record={record} />
           <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center font-roboto">
             <span className="text-white text-xs font-roboto">✓</span>
           </div>
@@ -143,14 +142,6 @@ export default function SavedOrder() {
       ),
     },
   ]
-
-  const handleSearch = () => {
-    console.log("Search clicked", { referenceNumber, startDate, endDate, statusFilter })
-  }
-
-  const filteredData = statusFilter 
-    ? data.filter(item => item.status === statusFilter)
-    : data
 
   return (
     <div className="min-h-screen p-4">
@@ -203,7 +194,13 @@ export default function SavedOrder() {
 
               <div className="flex flex-col">
                 <label className="text-white text-sm mb-2 text-left">End Date</label>
-                <DatePicker value={endDate} onChange={setEndDate} format="DD/M/YYYY" className="w-64" size="large" />
+                <DatePicker 
+                  value={endDate} 
+                  onChange={setEndDate} 
+                  format="DD/M/YYYY" 
+                  className="w-64" 
+                  size="large" 
+                />
               </div>
 
               <div className="flex flex-col justify-end">
@@ -219,7 +216,7 @@ export default function SavedOrder() {
         </div>
 
         {/* Table */}
-        <div style={{ overflowX: "auto" }}  className="!max-w-[85vw] bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
+        <div style={{ overflowX: "auto" }} className="!max-w-[85vw] bg-white rounded-lg shadow-sm overflow-hidden font-roboto">
           <Table
             columns={columns}
             dataSource={filteredData}
@@ -228,56 +225,27 @@ export default function SavedOrder() {
             className="custom-saved-order-table"
             size="middle"
           />
-<div className="mt-14">
-
-</div>
-          {/* Pagination */}
-          {/* <div className="flex justify-center py-6 bg-white border-t border-gray-100">
-            <div className="flex items-center gap-2">
-              <Button type="text" className="text-gray-400 hover:text-gray-600">
-                {"<"}
-              </Button>
-              <Button type="primary" className="bg-gray-800 border-gray-800 min-w-[32px] h-8 text-sm">
-                1
-              </Button>
-              <Button type="text" className="text-gray-600 hover:text-gray-800 min-w-[32px] h-8 text-sm">
-                2
-              </Button>
-              <Button type="text" className="text-gray-600 hover:text-gray-800 min-w-[32px] h-8 text-sm">
-                3
-              </Button>
-              <Button type="text" className="text-gray-600 hover:text-gray-800 min-w-[32px] h-8 text-sm">
-                4
-              </Button>
-              <Button type="text" className="text-gray-600 hover:text-gray-800 min-w-[32px] h-8 text-sm">
-                5
-              </Button>
-              <Button type="text" className="text-gray-400 hover:text-gray-600">
-                {">"}
-              </Button>
-            </div>
-          </div> */}
+          <div className="mt-14"></div>
         </div>
       </div>
 
       {/* Edit Modal */}
-    {selectedRecord && (
-  <EditInfoModal
-    visible={isModalVisible}
-    onCancel={handleCancel}
-    onSubmit={(values) => {
-      console.log("Submitted values:", values)
-      setIsModalVisible(false)
-    }}
-    initialValues={{
-      ourQuoteReference: selectedRecord.ourQuoteReference,
-      customerReference: selectedRecord.customerReference,
-      requestor: selectedRecord.requestorName, 
-      currency: selectedRecord.currency,
-    }}
-  />
-)}
-
+      {selectedRecord && (
+        <EditInfoModal
+          visible={isModalVisible}
+          onCancel={handleCancel}
+          onSubmit={(values) => {
+            console.log("Submitted values:", values)
+            setIsModalVisible(false)
+          }}
+          initialValues={{
+            ourQuoteReference: selectedRecord.ourQuoteReference,
+            customerReference: selectedRecord.customerReference,
+            requestor: selectedRecord.requestorName, 
+            currency: selectedRecord.currency,
+          }}
+        />
+      )}
 
       <style jsx global>{`
         .custom-saved-order-table .ant-table-thead > tr > th {

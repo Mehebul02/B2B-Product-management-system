@@ -35,6 +35,21 @@ const navItems: MenuItem[] = [
     "/dashboard/supplier",
     <UserOutlined />
   ),
+   getItem(
+    "Provider",
+    "/dashboard/provider",
+    <ProductFilled />,
+    [
+      getItem(
+        <Link href="/dashboard/provider/file" className="font-roboto">File</Link>,
+        "/dashboard/provider/file"
+      ),
+      getItem(
+        <Link href="/dashboard/provider/api" className="font-roboto">Api</Link>,
+        "/dashboard/provider/api"
+      ),
+    ]
+  ),
   getItem(
     <Link href="/dashboard/request" className="text-[15px] font-roboto mb-4">Request Quotes</Link>,
     "/dashboard/request",

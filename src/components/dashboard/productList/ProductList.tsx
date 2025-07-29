@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Table, Image } from "antd";
+import { Input, Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import "../../shared/layout/custom-Sidebar.css"
 import img1 from '../../../assets/home/image.png'
+
 const { Search } = Input;
 
 import type { StaticImageData } from "next/image";
+import Image from "next/image";
 
 interface Product {
   key: string;
@@ -30,7 +32,7 @@ const productData: Product[] = [
   },
   {
     key: "2",
-    logo: "/logos/dsv.png",
+    logo: img1,
       brandName: "Sick",
     name: "Organic Cotton T-shirts",
     price: "$19.99",
@@ -38,7 +40,7 @@ const productData: Product[] = [
   },
   {
     key: "3",
-    logo: "/logos/canada.png",
+    logo: img1,
       brandName: "Sick",
     name: "Recycled Paper Notebooks",
     price: "$2.49",
@@ -46,7 +48,7 @@ const productData: Product[] = [
   },
   {
     key: "4",
-    logo: "/logos/dhl.png",
+    logo: img1,
       brandName: "Sick",
     name: "Stainless Steel Water Bottles",
     price: "$9.99",
@@ -54,7 +56,7 @@ const productData: Product[] = [
   },
   {
     key: "5",
-    logo: "/logos/gls.png",
+    logo: img1,
       brandName: "Sick",
     name: "Reusable Shopping Bags",
     price: "$1.99",
@@ -69,7 +71,7 @@ const columns: ColumnsType<Product> = [
     dataIndex: "logo",
     key: "logo",
     render: (logo: string) => (
-      <Image src={logo} alt="logo" width={30} preview={false} />
+      <Image src={logo} alt="logo" width={30}  />
     ),
   },
   {
