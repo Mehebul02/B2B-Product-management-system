@@ -1,26 +1,33 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { Modal, Button, Checkbox } from "antd"
-import { useState } from "react"
+import type React from "react";
+import { Modal, Button, Checkbox } from "antd";
+import { useState } from "react";
+import { useRouter } from "next/navigation"; // ✅ Import router
 
 interface LegalAgreementModalProps {
-  visible: boolean
-  onCancel: () => void
-  onCreateAccount: () => void
+  visible: boolean;
+  onCancel: () => void;
+  onCreateAccount: () => void;
 }
 
-const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({ visible, onCancel, onCreateAccount }) => {
-  const [termsAccepted, setTermsAccepted] = useState(false)
-  const [ndaAccepted, setNdaAccepted] = useState(false)
+const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({
+  visible,
+  onCancel,
+  onCreateAccount,
+}) => {
+  const router = useRouter(); // ✅ Initialize router
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [ndaAccepted, setNdaAccepted] = useState(false);
 
   const handleCreateAccount = () => {
     if (termsAccepted && ndaAccepted) {
-      onCreateAccount()
+      onCreateAccount(); // Keep your callback
+      router.push("/login"); // ✅ Navigate to login page
     }
-  }
+  };
 
-  const isButtonEnabled = termsAccepted && ndaAccepted
+  const isButtonEnabled = termsAccepted && ndaAccepted;
 
   return (
     <Modal
@@ -32,31 +39,18 @@ const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({ visible, onCa
       centered
       className="legal-agreement-modal"
       styles={{
-        header: {
-          borderBottom: "none",
-          paddingBottom: 0,
-        },
-        body: {
-          paddingTop: 0,
-        },
+        header: { borderBottom: "none", paddingBottom: 0 },
+        body: { paddingTop: 0 },
       }}
     >
       <div className="space-y-6">
         {/* Legal Text Content */}
         <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
           <p>
-            Norem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestae, dictum est a, mattis
-            tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin luctus, ut interdum tellus elit
-            sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora
-            torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus quis egestas, ac
-            scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel
-            bibendum lorem. Morbi convallis convallis diam at amet lacinia. Aliquam in elementum tellus.
+            Norem ipsum dolor sit amet, consectetur adipiscing elit...
           </p>
-
           <p>
-            Curabitur tempor quis eros tempus lacinia. Nam bibendum pellentesque quam a convallis. Sed ut vulputate
-            nisl. Integer in felis sed leo vestibulum venenatis. Suspendisse quis eros quis. Aenean feugiat ex eu
-            vestibulum vestibulum. Morbi a eleifend magna. Nam metus lacus, p
+            Curabitur tempor quis eros tempus lacinia...
           </p>
         </div>
 
@@ -66,9 +60,7 @@ const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({ visible, onCa
             <Checkbox checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-0.5" />
             <span className="text-sm text-gray-700">
               I have read and agree to the Terms & Conditions with{" "}
-              <a href="#" className="text-blue-600 hover:text-blue-800 underline">
-                Link to T & Cs
-              </a>
+              <a href="#" className="text-blue-600 hover:text-blue-800 underline">Link to T & Cs</a>
             </span>
           </div>
 
@@ -76,9 +68,7 @@ const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({ visible, onCa
             <Checkbox checked={ndaAccepted} onChange={(e) => setNdaAccepted(e.target.checked)} className="mt-0.5" />
             <span className="text-sm text-gray-700">
               I acknowledge and agree to the Non-Disclosure Agreement (NDA) -{" "}
-              <a href="#" className="text-blue-600 hover:text-blue-800 underline">
-                Link to NDA
-              </a>
+              <a href="#" className="text-blue-600 hover:text-blue-800 underline">Link to NDA</a>
             </span>
           </div>
         </div>
@@ -107,7 +97,7 @@ const LegalAgreementModal: React.FC<LegalAgreementModalProps> = ({ visible, onCa
         </div>
       </div>
     </Modal>
-  )
-}
+  );
+};
 
-export default LegalAgreementModal
+export default LegalAgreementModal;
