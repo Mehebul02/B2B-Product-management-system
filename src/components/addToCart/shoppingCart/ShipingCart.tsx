@@ -1,5 +1,4 @@
 "use client"
-
 import { ChevronDown, } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -10,24 +9,19 @@ import ProductSection from "./ProductSection"
 import { useState } from "react"
 import BillingForm from "./BillingForm"
 import ShippingAddressesForm from "./ShippingAddressForm"
-
 export default function ShippingCart() {
 const [showForm, setShowForm] = useState(false);
-
-
   return (
-    <div className="max-w-7xl mx-auto p-6  min-h-screen">
+    <div className="max-w-7xl mx-auto   min-h-screen mt-10">
       <div className="bg-white rounded-lg shadow-sm p-8 font-roboto ">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-8">My Shopping Cart</h1>
-
+        <h1 className="text-2xl font-semibold text-gray-900 mb-8 text-center lg:text-start mt-4">My Shopping Cart</h1>
         <div className="space-y-6 mb-8">
           {/* Billing Information */}
         <Dialog>
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="w-full justify-between h-14 px-6 text-left font-normal text-gray-700 border-gray-300 rounded-lg hover:bg-gray-50 bg-transparent"
-        >
+          className="w-full justify-between h-14 px-6 text-left font-normal text-gray-700 border-gray-300 rounded-lg hover:bg-gray-50 bg-transparent">
           My Billing Information
           <ChevronDown className="h-4 w-4" />
         </Button>

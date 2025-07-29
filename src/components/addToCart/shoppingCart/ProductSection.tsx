@@ -1,8 +1,12 @@
-import { Check, X } from "lucide-react";
+"use client"
 
+import { Table, Card, Tag, Space } from "antd"
+import { CheckOutlined, CloseOutlined } from "@ant-design/icons"
+import "../table.css"
 const ProductSection = () => {
-     const products = [
+  const products = [
     {
+      key: "1",
       brand: "Allen-Bradly",
       partNumber: "Part Number",
       quantity: 1,
@@ -12,6 +16,7 @@ const ProductSection = () => {
       country: "USA",
     },
     {
+      key: "2",
       brand: "Allen-Bradly",
       partNumber: "Part Number",
       quantity: 1,
@@ -21,6 +26,7 @@ const ProductSection = () => {
       country: "USA",
     },
     {
+      key: "3",
       brand: "Allen-Bradly",
       partNumber: "Part Number",
       quantity: 1,
@@ -30,6 +36,7 @@ const ProductSection = () => {
       country: "USA",
     },
     {
+      key: "4",
       brand: "Allen-Bradly",
       partNumber: "Part Number",
       quantity: 1,
@@ -39,6 +46,7 @@ const ProductSection = () => {
       country: "USA",
     },
     {
+      key: "5",
       brand: "Allen-Bradly",
       partNumber: "Part Number",
       quantity: 1,
@@ -53,62 +61,114 @@ const ProductSection = () => {
     { email: "Abcdhash565@gmail.com", active: true },
     { email: "safaazam56@gmail.com", active: false },
   ]
-    return (
-        <section>
-             {/* Products Section */}
-        <div className="mb-8 font-roboto">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Products</h2>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse rounded-lg overflow-hidden shadow-sm">
-              <thead>
-                <tr className="bg-slate-700 text-white text-center">
-                  <th className=" py-4 px-6 font-medium text-center">Brand</th>
-                  <th className=" py-4 px-6 font-medium text-center">Part Number</th>
-                  <th className=" py-4 px-6 font-medium text-center">Quantity</th>
-                  <th className=" py-4 px-6 font-medium text-center">Unit Price</th>
-                  <th className=" py-4 px-6 font-medium text-center">Total</th>
-                  <th className=" py-4 px-6 font-medium text-center">ETA</th>
-                  <th className=" py-4 px-6 font-medium text-center">Country of Origin</th>
-                </tr>
-              </thead>
-              <tbody className="bg-white">
-                {products.map((product, index) => (
-                  <tr key={index} className="border-b border-gray-200 last:border-b-0 text-center">
-                    <td className="py-4 px-6 text-gray-900">{product.brand}</td>
-                    <td className="py-4 px-6 text-gray-700">{product.partNumber}</td>
-                    <td className="py-4 px-6 text-gray-700 text-center">{product.quantity}</td>
-                    <td className="py-4 px-6 text-gray-700">${product.unitPrice}</td>
-                    <td className="py-4 px-6 text-gray-700">{product.total}</td>
-                    <td className="py-4 px-6 text-gray-700">{product.eta}</td>
-                    <td className="py-4 px-6 text-gray-700">{product.country}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+  const productColumns = [
+    {
+      title: "Brand",
+      dataIndex: "brand",
+      key: "brand",
+      width: 120,
+      className: "text-black font-roboto text-[13px]",
+    },
+    {
+      title: "Part Number",
+      dataIndex: "partNumber",
+      key: "partNumber",
+      width: 140,
+      className: "text-black font-roboto text-[13px]",
+    },
+    {
+      title: "Quantity",
+      dataIndex: "quantity",
+      key: "quantity",
+      width: 100,
+      className: "text-black font-roboto text-[13px]",
+    },
+    {
+      title: "Unit Price",
+      dataIndex: "unitPrice",
+      key: "unitPrice",
+      width: 120,
+      className: "text-black font-roboto text-[13px]",
+      render: (text: number) => `$${text}`,
+    },
+    {
+      title: "Total",
+      dataIndex: "total",
+      key: "total",
+      width: 120,
+      className: "text-black font-roboto text-[13px]",
+    },
+    {
+      title: "ETA",
+      dataIndex: "eta",
+      key: "eta",
+      width: 100,
+      className: "text-black font-roboto text-[13px]",
+    },
+    {
+      title: "Country of Origin",
+      dataIndex: "country",
+      key: "country",
+      width: 140,
+      className: "text-black font-roboto text-[13px]",
+    },
+  ]
+
+  return (
+    <section >
+      {/* Products Table */}
+
+      <h1 className="text-2xl font-bold px-2 py-2 font-roboto">Products</h1>
+      <div
+        className="bg-white shadow-md rounded-md p-4"
+        style={{ overflowX: "auto" }}
+      >
+        <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
+          <Table
+            dataSource={products}
+            columns={productColumns}
+            pagination={false}
+            scroll={{ x: true }}
+            bordered
+            style={{ minWidth: 900 }}
+          />
         </div>
+      </div>
 
-         {/* Contact Agents Section */}
-        <div className="mb-8 font-roboto">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4 ">Contact Agents for this Request/Order</h2>
+      {/* Contact Agents */}
+      <h1 className="text-2xl font-bold px-2 py-2 font-roboto mt-4">
+        Contact Agents for this Request/Order
+      </h1>
+      <Card
+        title=""
+        className="mb-8"
+        headStyle={{ fontWeight: 600, fontSize: 18 }}
+      >
+        <Space wrap>
+          {contactAgents.map((agent, index) => (
+            <Tag
+              key={index}
+              color={agent.active ? "geekblue" : "default"}
+              style={{
+                padding: "8px 16px",
+                fontSize: "14px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              {agent.email}
+              {agent.active ? (
+                <CheckOutlined className="ml-2 text-green-500" />
+              ) : (
+                <CloseOutlined className="ml-2 text-red-500" />
+              )}
+            </Tag>
+          ))}
+        </Space>
+      </Card>
+    </section>
+  )
+}
 
-          <div className="flex flex-wrap gap-4">
-            {contactAgents.map((agent, index) => (
-              <div
-                key={index}
-                className={`flex items-center gap-2 px-4 py-3 rounded-lg border ${
-                  agent.active ? "bg-slate-700 text-white border-slate-700" : "bg-white text-gray-700 border-gray-300"
-                }`}
-              >
-                <span className="text-sm">{agent.email}</span>
-                {agent.active ? <Check className="h-4 w-4" /> : <X className="h-4 w-4 text-red-500" />}
-              </div>
-            ))}
-          </div>
-        </div>
-        </section>
-    );
-};
-
-export default ProductSection;
+export default ProductSection

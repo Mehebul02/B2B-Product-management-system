@@ -340,14 +340,18 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
 
       {/* Table Section */}
       <h2 className="text-lg font-semibold mb-4 text-gray-800 font-roboto">Order History</h2>
-      <Table
+     <div style={{ overflowX: "auto" }} className='!max-w-[85vw]'>
+       <Table
         columns={columns}
         dataSource={data}
         pagination={false}
+        scroll={{ x: true }}
+      
         className="bg-white rounded-lg shadow-sm"
         style={{
           borderRadius: "8px",
           overflow: "hidden",
+          minWidth: 900 
         }}
         components={{
           header: {
@@ -366,6 +370,7 @@ const [poNumber, setPoNumber] = useState<string | undefined>(undefined)
           },
         }}
       />
+     </div>
 
       {/* Pagination */}
       <div className="flex justify-center mt-6">

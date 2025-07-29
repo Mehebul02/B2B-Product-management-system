@@ -46,7 +46,7 @@ export default function ShippingAddressesTab() {
   }
 
   return (
-    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto">
+    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto font-roboto">
       {/* Header */}
       <h1 className="text-[32px] font-bold text-center text-gray-900 mb-8">Shipping Addresses</h1>
 
@@ -191,7 +191,7 @@ export default function ShippingAddressesTab() {
             type="primary"
             htmlType="submit"
             size="large"
-            className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900"
+            className="bg-gray-800 hover:!bg-[#45546d] border-gray-800 hover:border-gray-900"
             style={{
               backgroundColor: "#374151",
               borderColor: "#374151",

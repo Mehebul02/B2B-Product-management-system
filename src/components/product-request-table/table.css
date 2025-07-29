@@ -1,6 +1,6 @@
 /* custom-table.css */
 .custom-table .ant-table-thead > tr > th {
-  background-color: #222934;
+  background-color: #222934 !important;
   color: #ffff !important;
   font-weight: 600;
   text-align: center;

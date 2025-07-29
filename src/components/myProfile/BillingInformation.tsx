@@ -53,13 +53,13 @@ export default function CompanyBillingTab() {
   }
 
   return (
-    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto">
+    <div className="bg-white rounded-lg px-8 py-6 shadow-2xl max-w-8xl mx-auto font-roboto">
       {/* Header */}
-      <h1 className="text-[32px] font-bold text-center text-gray-900 mb-8">Billing Information</h1>
+      <h1 className="text-[32px] font-bold text-center text-gray-900 mb-8 font-roboto">Billing Information</h1>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         {/* Billing Details Section */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center mb-6 font-roboto">
           <h2 className="text-[22px] font-semibold text-gray-900 flex items-center">
             <span className="w-1 h-1 text-[22px] bg-black rounded-full mr-2"></span>
             Billing Details
@@ -79,7 +79,7 @@ export default function CompanyBillingTab() {
         <div className="space-y-4">
           {/* Accounts Payable Contact */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Accounts Payable Contact</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Accounts Payable Contact</label>
             <Controller
               name="accountsPayableContact"
               control={control}
@@ -101,7 +101,7 @@ export default function CompanyBillingTab() {
 
           {/* Email Address */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Email Address</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Email Address</label>
             <Controller
               name="emailAddress"
               control={control}
@@ -127,7 +127,7 @@ export default function CompanyBillingTab() {
 
           {/* Phone Number */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Phone Number</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Phone Number</label>
             <Controller
               name="phoneNumber"
               control={control}
@@ -141,7 +141,7 @@ export default function CompanyBillingTab() {
 
           {/* Payment Terms */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Payment Terms</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Payment Terms</label>
             <Controller
               name="paymentTerms"
               control={control}
@@ -155,7 +155,7 @@ export default function CompanyBillingTab() {
 
           {/* Credit Limit */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Credit Limit</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Credit Limit</label>
             <Controller
               name="creditLimit"
               control={control}
@@ -169,7 +169,7 @@ export default function CompanyBillingTab() {
 
           {/* Payment Type */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Payment Type</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Payment Type</label>
             <Controller
               name="paymentType"
               control={control}
@@ -194,7 +194,7 @@ export default function CompanyBillingTab() {
 
           {/* Shipping Responsibility */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Shipping Responsibility</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Shipping Responsibility</label>
             <Controller
               name="shippingResponsibility"
               control={control}
@@ -221,7 +221,7 @@ export default function CompanyBillingTab() {
 
           {/* Shipping Service Type */}
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">Shipping Service Type</label>
+            <label className="block text-xs font-medium text-gray-700 mb-2">Shipping Service Type</label>
             <Controller
               name="shippingServiceType"
               control={control}
@@ -264,7 +264,7 @@ export default function CompanyBillingTab() {
             type="primary"
             htmlType="submit"
             size="large"
-            className="bg-gray-800 hover:bg-gray-900 border-gray-800 hover:border-gray-900"
+            className="bg-gray-800 hover:!bg-[#45546d] border-gray-800 hover:border-gray-900"
             style={{
               backgroundColor: "#374151",
               borderColor: "#374151",
@@ -272,6 +272,7 @@ export default function CompanyBillingTab() {
               fontWeight: 500,
               paddingLeft: "24px",
               paddingRight: "24px",
+              
             }}
           >
             Add Information
