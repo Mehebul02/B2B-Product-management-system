@@ -220,7 +220,7 @@ const handleDataDelete = (key: string) => {
     },
     {
       title: "Part Number",
-      dataIndex: "Part Number",
+      dataIndex: "productName",
       width: 250,
       align: "center",
       render: (text: string, record: ProductRow) => (

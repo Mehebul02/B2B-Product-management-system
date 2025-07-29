@@ -95,13 +95,13 @@ export default function Footer() {
                   </Title>
 
                   <div className="space-y-2">
-                    <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
+                    <Link href="/myProfile" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
                       My Profile
                     </Link>
                     <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
                       Offers
                     </Link>
-                    <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
+                    <Link href="/myOrder" style={{ color: 'white' }} className="block  leading-relaxed text-[14px]  font-roboto font-[300] text-[#FFF]">
                       Orders
                     </Link>
                     <Link href="#" style={{ color: 'white' }} className="block  leading-relaxed text-[15px]  font-roboto font-[300] text-[#FFF]">

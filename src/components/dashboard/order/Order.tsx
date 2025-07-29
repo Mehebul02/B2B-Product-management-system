@@ -4,6 +4,7 @@ import { Input, Button, Table, Select, Dropdown, Menu, Pagination } from "antd"
 import { SearchOutlined, DownloadOutlined, MoreOutlined } from "@ant-design/icons"
 import { useState, useRef } from "react"
 import Link from "next/link"
+
 // @ts-expect-error: No type definitions available for html2pdf.js
 import html2pdf from 'html2pdf.js'
 
@@ -27,7 +28,7 @@ export default function AllOrdersPage() {
   const [dateFilter, setDateFilter] = useState<string | undefined>(undefined)
   const [customerFilter, setCustomerFilter] = useState<string | undefined>(undefined)
 
-  const pageRef = useRef<HTMLDivElement>(null) // 👈 Add reference
+  const pageRef = useRef<HTMLDivElement>(null) 
 
   const initialOrders: Order[] = [
     { id: "ORD12345", customer: "Tech Solutions Inc.", date: "2023-08-15", total: "$5,000", status: "Shipped" },
