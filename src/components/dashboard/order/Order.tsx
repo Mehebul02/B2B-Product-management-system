@@ -33,13 +33,13 @@ export default function AllOrdersPage() {
   const initialOrders: Order[] = [
     { id: "ORD12345", customer: "Tech Solutions Inc.", date: "2023-08-15", total: "$5,000", status: "Shipped" },
     { id: "ORD12346", customer: "Global Innovations Ltd.", date: "2023-08-16", total: "$10,000", status: "Processing" },
-    { id: "ORD12347", customer: "Future Systems Corp.", date: "2023-08-17", total: "$2,500", status: "Delivered" },
+    { id: "ORD123347", customer: "Future Systems Corp.", date: "2023-08-17", total: "$2,500", status: "Delivered" },
     { id: "ORD12348", customer: "Apex Industries", date: "2023-08-18", total: "$7,500", status: "Processing" },
     { id: "ORD12349", customer: "Pinnacle Enterprises", date: "2023-08-19", total: "$12,000", status: "Shipped" },
     { id: "ORD12350", customer: "Summit Technologies", date: "2023-08-20", total: "$3,000", status: "Delivered" },
     { id: "ORD12351", customer: "Horizon Dynamics", date: "2023-08-21", total: "$6,000", status: "Shipped" },
     { id: "ORD12352", customer: "Zenith Solutions", date: "2023-08-22", total: "$9,000", status: "Processing" },
-    { id: "ORD12353", customer: "Vanguard Systems", date: "2023-08-23", total: "$4,500", status: "Delivered" },
+    { id: "ORD12353", customer: "Vanguard Systeass", date: "2023-08-23", total: "$4,500", status: "Delivered" },
     { id: "ORD12354", customer: "Nexus Innovations", date: "2023-08-24", total: "$11,000", status: "Shipped" },
   ]
 
