@@ -63,7 +63,7 @@ const FAQPage: FC = () => {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className="max-w-8xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
         {faqCategories.map((category) => {
           const items: CollapseProps['items'] = category.faqs.map((item) => ({
             key: item.key,
