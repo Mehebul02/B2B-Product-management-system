@@ -37,7 +37,7 @@ export default function CreatePasswordForm() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Header */}
         <div className="mb-4 text-center">
-          <h1 className="text-2xl font-bold text-[#001F5B] mb-2 font-roboto">MMCONNECT</h1>
+          <h1 className="text-3xl font-bold text-[#001F5B] mb-4 font-roboto">MMCONNECT</h1>
           <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 

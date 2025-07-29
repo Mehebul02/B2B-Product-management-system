@@ -1,35 +1,39 @@
-"use client"
+"use client";
 
-import React from "react"
-import { useForm, Controller } from "react-hook-form"
+import React from "react";
+import { useForm, Controller } from "react-hook-form";
 import logo from "@/assets/logo/MM Engineering Services logo EDIT 1.png";
-import { Input, Button } from "antd"
+import { Input, Button } from "antd";
 import Image from "next/image";
+import { useRouter } from "next/navigation"; // ✅ Import router
 
 interface FormData {
-  name: string
-  email: string
-  phone: string
+  name: string;
+  email: string;
+  phone: string;
 }
 
 const BusinessRegistration: React.FC = () => {
+  const router = useRouter(); // ✅ Initialize router
+
   const {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>()
+  } = useForm<FormData>();
 
   const onSubmit = (data: FormData) => {
-    console.log(data)
-    alert("Form submitted successfully!")
-  }
+    console.log(data);
+    // ✅ Navigate to next page
+    router.push("/businessRegistration1");
+  };
 
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-center relative overflow-hidden">
       {/* Top Logo */}
       <div className="text-center mb-6">
-        <h1 className="text-xl font-bold text-blue-900 tracking-wide">MMCONNECT</h1>
-        <Image src={logo.src} alt="Company Logo" className="mx-auto h-12 mt-2" width={160} height={60} />
+        <h1 className="text-3xl font-bold text-blue-900 tracking-wide mb-4">MMCONNECT</h1>
+        <Image src={logo.src} alt="Company Logo" width={160} height={60} />
       </div>
 
       {/* Form Container */}
@@ -43,7 +47,7 @@ const BusinessRegistration: React.FC = () => {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="text-white font-semibold text-md">Personal Info</label>
+            <label className="text-white font-semibold text-lg">Personal Info</label>
           </div>
 
           {/* Name */}
@@ -97,25 +101,24 @@ const BusinessRegistration: React.FC = () => {
           </div>
 
           {/* Submit Button */}
-           <Button
-                        type="primary"
-                        htmlType="submit"
-                        size="large"
-                        className="w-full mt-4"
-                        style={{
-                          backgroundColor: "#FFD02C",
-                          borderColor: "#FFD02C",
-                          color: "#000",
-                          borderRadius: "6px",
-                          height: "48px",
-                          fontSize: "16px",
-                          fontWeight: "600",
-                          fontFamily:"Roboto"
-                        }}
-                      >
-                        Continue
-                      </Button>
-        
+          <Button
+            type="primary"
+            htmlType="submit"
+            size="large"
+            className="w-full mt-4"
+            style={{
+              backgroundColor: "#FFD02C",
+              borderColor: "#FFD02C",
+              color: "#000",
+              borderRadius: "6px",
+              height: "48px",
+              fontSize: "16px",
+              fontWeight: "600",
+              fontFamily: "Roboto",
+            }}
+          >
+            Continue
+          </Button>
 
           {/* Login Link */}
           <p className="text-center text-sm text-white mt-3 font-roboto">
@@ -135,7 +138,7 @@ const BusinessRegistration: React.FC = () => {
         }}
       ></div>
     </div>
-  )
-}
+  );
+};
 
-export default BusinessRegistration
+export default BusinessRegistration;

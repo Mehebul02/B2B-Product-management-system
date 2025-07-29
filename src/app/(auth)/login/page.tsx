@@ -36,13 +36,13 @@ export default function LoginPage() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Title and Logo */}
         <div className="mb-4 text-center">
-          <h1 className="text-2xl font-bold text-[#001F5B] mb-2 font-roboto">MMCONNECT</h1>
+          <h1 className="text-3xl font-bold text-[#001F5B] mb-4 font-roboto">MMCONNECT</h1>
           <Image src={image1} alt="Company Logo" width={160} height={60} />
         </div>
 
         {/* Login Box */}
         <div className="bg-[#1D232A] rounded-md shadow-xl p-8 w-full max-w-md font-roboto">
-          <h2 className="text-white text-2xl font-semibold text-center mb-8">Login</h2>
+          <h2 className="text-white text-3xl font-semibold text-center mb-8">Login</h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Email */}
