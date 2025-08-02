@@ -10,7 +10,7 @@ import { logout, setAccessToken } from "../features/auth";
 
 const baseQuery = fetchBaseQuery({
   
-  baseUrl: "https://roof-cost.onrender.com/api/v1",
+  baseUrl: "http://localhost:6565/api/v1",
   
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth?.accessToken;
@@ -58,7 +58,7 @@ const baseQueryWithReauth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["auth", "roofing", "window"],
+  tagTypes: ["auth", "roofing", "window",'Customer'],
   endpoints: () => ({}),
 });
 
